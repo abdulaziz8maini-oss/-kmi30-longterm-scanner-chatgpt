@@ -554,14 +554,32 @@ def derive_fundamentals_from_secondary(company):
                                   "status": rec.get("status")})
         return found
     values = {}
+    scoring_values = {}
     details = {}
     def put(key, result, years_used, formula, specs):
         if result is None or not isinstance(result, (int, float)) or not __import__("math").isfinite(result):
             return
         values[key] = round(float(result), 4)
+        source_facts = refs(years_used, specs)
+        # Only the upstream admitted annual-floor/reconciled tier can affect
+        # ranking. collected_checked remains visible for research but is not
+        # independent audit assurance and must not increase score coverage.
+        scoring_eligible = bool(source_facts) and all(
+            str(item.get("status") or "").lower() == "admitted_checked"
+            for item in source_facts
+        )
+        if scoring_eligible:
+            scoring_values[key] = values[key]
         details[key] = {"value": values[key], "formula": formula,
                         "fiscal_years": list(years_used), "basis": basis,
-                        "source_facts": refs(years_used, specs)}
+                        "scoring_eligible": scoring_eligible,
+                        "confidence_note": (
+                            "Admitted-check tier; still verify the original filing."
+                            if scoring_eligible else
+                            "Display only: at least one source fact is collected_checked; "
+                            "structural/source checks are not independent audit assurance."
+                        ),
+                        "source_facts": source_facts}
 
     # Average-balance ratios use consecutive audited fiscal years, never a single closing balance.
     for year in reversed(years):
@@ -673,7 +691,8 @@ def derive_fundamentals_from_secondary(company):
                 f"count of positive basic EPS values in {horizon} consecutive fiscal years",
                 [("income_statement", ("basic_eps",))])
 
-    return {"basis": basis, "values": values, "details": details,
+    return {"basis": basis, "values": values, "scoring_values": scoring_values,
+            "details": details,
             "status": "derived" if values else "no_derivable_metrics",
             "years_available": years}
 
@@ -1131,7 +1150,9 @@ def main():
         row["secondary_financials"]=secondary_data.get("companies",{}).get(sym,{"status":"no_data","basis":None,"years_available":[],"latest_period":None,"record_count":0,"records":[]})
         derived = derive_fundamentals_from_secondary(row["secondary_financials"])
         row["secondary_derived_fundamentals"] = derived
-        for metric, derived_value in derived.get("values", {}).items():
+        # Display all source-linked derived metrics, but only admitted_checked
+        # observations may fill a missing scoring input.
+        for metric, derived_value in derived.get("scoring_values", {}).items():
             if row["fundamentals"].get(metric) is None:
                 row["fundamentals"][metric] = derived_value
         row["open_doors_financials"]=open_doors_data.get("companies",{}).get(sym,[])
