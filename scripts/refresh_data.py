@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
-import os
+#/usr/bin/env python3
 """KMI-30 long-horizon research data refresh. Never fabricates unavailable fundamentals."""
+import os
 import json, time, datetime as dt, re, csv, io
 from pathlib import Path
 import requests
