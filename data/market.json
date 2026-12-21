@@ -1,6 +1,4570 @@
 {
-  "updated_at": null,
-  "market_date": null,
-  "source": "Waiting for first GitHub Actions refresh",
-  "stocks": []
+  "updated_at": "2026-12-21T06:58:56+00:00",
+  "market_date": "2026-12-21",
+  "source": "PSX Lens documented public API endpoints (schema-dependent; validate against PSX filings)",
+  "universe_source": "Provider KMI-30 constituents endpoint",
+  "provider_errors": [],
+  "model": "Long-term quality + sector-adjusted fundamentals v3",
+  "stocks": [
+    {
+      "symbol": "NCPL",
+      "name": "Nishat ChunPower",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 3,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 3,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 3
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 3,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "OGDC",
+      "name": "Oil & Gas Dev",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "MEBL",
+      "name": "Meezan Bank Ltd",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "FFC",
+      "name": "Fauji Fert",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "MARI",
+      "name": "Mari Energies Ltd.",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "LUCK",
+      "name": "Lucky Cement",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "PPL",
+      "name": "Pak Petroleum",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "FATIMA",
+      "name": "Fatima Fert",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "EFERT",
+      "name": "Engro Fertert",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "HUBC",
+      "name": "Hub Power Co.",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "SYS",
+      "name": "Systems Limited",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "PSO",
+      "name": "P.S.O.",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 1,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "FCCL",
+      "name": "Fauji Cement",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "MTL",
+      "name": "Millat Tractors",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "ATRL",
+      "name": "Attock Refinery",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "DGKC",
+      "name": "D.G.K.Cement",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "SNGP",
+      "name": "Sui North Gas",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 2,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "GHNI",
+      "name": "Ghandhara Ind.",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 1,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "NML",
+      "name": "Nishat Mills Ltd",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 1,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "AIRLINK",
+      "name": "Air Link Commun",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 1,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 1,
+      "coverage_pct": 6,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 6,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "ENGROH",
+      "name": "Engro Holdings",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "MLCF",
+      "name": "Maple Leaf",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "CNERGY",
+      "name": "Cnergyico PK",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "PRL",
+      "name": "Pak Refinery",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "SEARL",
+      "name": "The Searle Company",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "FFL",
+      "name": "Fauji Foods Ltd",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "NRL",
+      "name": "National Refinery",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "PAEL",
+      "name": "Pak Elektron",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    },
+    {
+      "symbol": "PIBTL",
+      "name": "Pak Int.Bulk",
+      "sector": null,
+      "price": null,
+      "market_cap": null,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": null,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": null,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": null,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null
+      },
+      "source_records": {
+        "stock": false,
+        "financials": true,
+        "dividends": true
+      },
+      "score": 0,
+      "coverage_pct": 0,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 0,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_5y": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "eps_cagr_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "positive_eps_years_5y": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pe": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "Unclassified",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "trend_context": "See price history / 200-day average if supplied",
+        "ema200": null
+      }
+    }
+  ]
 }
