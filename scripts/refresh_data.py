@@ -197,7 +197,7 @@ def norm_stock(symbol, stock, financials, dividends):
         amount=num(pick(d,"amount","cash_amount","dividend","dps","cash_dividend","dividend_per_share","cash_per_share"))
         if match and current_year-4<=int(match.group())<=current_year and amount is not None and amount>0:
             years.add(match.group())
-    if f["dividend_years_5y"] is None and years:f["dividend_years_5y"]=len(years)
+    if years:f["dividend_years_5y"]=len(years)
     return f
 
 # Point bands. Percentages are expressed as percentage points; leverage ratios as multiples.
@@ -273,11 +273,13 @@ def main():
         except Exception as e:
             errors.append(f"{sym} research package unavailable; using legacy endpoints: {e}")
         if research:
-            profile=find_section(research,("profile","company")) or research
-            financials=find_section(research,("financials","financial_statements","statements")) or research
-            dividends=find_section(research,("dividends","dividend_history","payout_history")) or research
-            quote=find_section(research,("quote","latest_quote")) or research
+            profile_data=find_section(research,("profile","company"))
+            profile=profile_data or research
+            financials=find_section(research,("financials","financial_statements","statements")) or {}
+            dividends=find_section(research,("dividends","dividend_history","payout_history")) or {}
+            quote=find_section(research,("quote","latest_quote")) or {}
         else:
+            profile_data=None
             try:
                 profile=unwrap(get(f"/stocks/{sym}"))
                 if not isinstance(profile,dict) or not profile:raise ValueError("empty stock payload")
@@ -303,7 +305,7 @@ def main():
             if fundamentals.get(key) is None:
                 value=num(deep_find(screen,aliases))
                 fundamentals[key]=norm_pct(value) if key in ("dividend_yield","payout_ratio") else value
-        row={"symbol":sym,"name":str(deep_find(combined,("name","company_name","company")) or name),"sector":sector,"price":num(deep_find(combined,("price","current_price","close","last_price"))),"market_cap":num(deep_find(combined,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+        row={"symbol":sym,"name":str(deep_find(combined,("name","company_name","company")) or name),"sector":sector,"price":num(deep_find(combined,("price","current_price","close","last_price"))),"market_cap":num(deep_find(combined,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
         freshness=find_section(research,("freshness","data_freshness")) if research else None
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
