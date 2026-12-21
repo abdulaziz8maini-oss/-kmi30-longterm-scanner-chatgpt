@@ -210,9 +210,17 @@ def sector_model(sector):
     # Only actual commercial-bank sectors use bank accounting. Investment/holding
     # companies must not be classified as banks merely because their sector says "investment".
     s=re.sub(r"[^a-z]+"," ",(sector or "").lower()).strip()
-    return "bank" if s in ("commercial banks","commercial banking") else "non_bank"
+    if s in ("commercial banks","commercial banking"):return "bank"
+    if "investment" in s or "securities" in s or "inv banks" in s or "inv cos" in s:return "investment_company"
+    return "non_bank"
 def score(row):
-    f=row["fundamentals"]; bank=sector_model(row.get("sector"))=="bank"
+    f=row["fundamentals"]; model=sector_model(row.get("sector"))
+    if model=="investment_company":
+        row.update(score=None,raw_score=0,available_weight=0,coverage_pct=0,ranking_eligible=False,score_breakdown={},metric_details={},peer_model="Investment / holding company — specialist model required")
+        row["signal"]="INSUFFICIENT DATA"
+        row["ranking_block_reason"]="A specialist investment-company / holding-company model is required; industrial ratios are not applied."
+        return
+    bank=model=="bank"
     if bank:
         # Banks are not assessed with industrial debt/equity, current ratio or FCF tests.
         specs={"profitability":{"roe":(10,[(lambda x:x>=20,10),(lambda x:x>=15,8),(lambda x:x>=10,5),(lambda x:x>=5,2)]),"nim":(5,[(lambda x:x>=5,5),(lambda x:x>=4,4),(lambda x:x>=3,2)]),"roa":(5,[(lambda x:x>=2,5),(lambda x:x>=1.5,4),(lambda x:x>=1,2)])},
