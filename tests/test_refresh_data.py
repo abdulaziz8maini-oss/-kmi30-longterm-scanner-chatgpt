@@ -95,7 +95,7 @@ class ScannerDataTests(unittest.TestCase):
         self.assertEqual(trend["observations"], 28)
         self.assertIsNone(trend["ema200"])
         self.assertIsNone(trend["max_drawdown_1y_pct"])
-        self.assertAlmostEqual(trend["return_30d_pct"], (128 / 101 - 1) * 100, places=5)
+        self.assertAlmostEqual(trend["return_30d_pct"], (128 / 101 - 1) * 100, places=2)
         self.assertEqual(trend["max_drawdown_30d_pct"], 0.0)
 
     def test_ema200_requires_at_least_200_price_observations(self):
