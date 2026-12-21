@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """KMI-30 long-horizon research data refresh. Never fabricates unavailable fundamentals."""
 import json, time, datetime as dt, re, csv, io
 from pathlib import Path
@@ -761,6 +762,54 @@ def load_psxdata_market(symbols):
     return meta
 
 
+
+# Optional pyPSX Trading API source. A free paper API key pair is required.
+PYPSX_PAPER_BASE="https://paper-api.pypsx.com"
+PYPSX_DOCS="https://docs.pypsx.com/data-coverage/"
+
+def _record_count(value):
+    if isinstance(value,list):return len(value)
+    if isinstance(value,dict):
+        for key in ("statements","financials","records","items","results","data"):
+            if isinstance(value.get(key),(list,dict)):return _record_count(value[key])
+        return len(value)
+    return 0
+
+def load_pypsx_financials(symbols):
+    key_id=os.getenv("PYPSX_API_KEY_ID","").strip()
+    secret=os.getenv("PYPSX_API_SECRET_KEY","").strip()
+    companies={str(s).upper():{"status":"not_configured","record_count":0,"data":None} for s in symbols}
+    meta={"source":"pyPSX Trading API (paper data key)","docs":PYPSX_DOCS,
+          "base_url":PYPSX_PAPER_BASE,"status":"requires_credentials",
+          "company_count":len(symbols),"available_companies":0,"record_count":0,
+          "retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+          "companies":companies}
+    if not key_id or not secret:return meta
+    headers={"PYPSX-API-KEY-ID":key_id,"PYPSX-API-SECRET-KEY":secret,"Accept":"application/json"}
+    errors=[]
+    for symbol in symbols:
+        try:
+            response=S.get(f"{PYPSX_PAPER_BASE}/v1/fundamentals/{symbol}",headers=headers,timeout=35)
+            response.raise_for_status()
+            body=response.json()
+            data=_api_data(body)
+            count=_record_count(data)
+            companies[str(symbol).upper()]={"status":"available" if count else "no_data",
+                "record_count":count,"data":data,"source_url":f"{PYPSX_PAPER_BASE}/v1/fundamentals/{symbol}",
+                "retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        except Exception as exc:
+            companies[str(symbol).upper()]={"status":"unavailable","record_count":0,"data":None,
+                "error":str(exc)[:180],"source_url":f"{PYPSX_PAPER_BASE}/v1/fundamentals/{symbol}"}
+            errors.append(f"{symbol}: {str(exc)[:100]}")
+        time.sleep(1.05)
+    available=sum(x["status"]=="available" for x in companies.values())
+    meta.update({"status":"available" if available else "unavailable","available_companies":available,
+                 "record_count":sum(x["record_count"] for x in companies.values()),"errors":errors[:12],
+                 "retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
+    meta["companies"]=companies
+    return meta
+
+
 def main():
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); universe=[]; errors=[]
     # Official PSX index feed if exposed by provider; otherwise clearly identify fallback.
@@ -889,6 +938,7 @@ def main():
     open_doors_data=load_open_doors_financials(symbols)
     superx_data=load_superx_financials(symbols)
     psxdata_market=load_psxdata_market(symbols)
+    pypsx_data=load_pypsx_financials(symbols)
     for row in stocks:
         sym=row["symbol"]
         row["secondary_financials"]=secondary_data.get("companies",{}).get(sym,{"status":"no_data","basis":None,"years_available":[],"latest_period":None,"record_count":0,"records":[]})
@@ -896,11 +946,13 @@ def main():
         row["superx_financials"]=superx_data.get("companies",{}).get(sym,{"status":"no_data","record_count":0,"records":[]})
         row["psxdata_crosscheck"]=psxdata_market.get("companies",{}).get(sym,{"status":"no_data","screener":None,"reports":[]})
         row["psxdata_crosscheck"]["kmi30_member"]=sym in set(psxdata_market.get("kmi30_symbols",[]))
+        row["pypsx_financials"]=pypsx_data.get("companies",{}).get(sym,{"status":"not_configured","record_count":0,"data":None})
     data_audit=build_data_audit(stocks)
     payload={"additional_sources":{
         "psxdata":{"source":psxdata_market.get("source"),"base_url":psxdata_market.get("base_url"),"docs":psxdata_market.get("docs"),"status":psxdata_market.get("status"),"retrieved_at":psxdata_market.get("retrieved_at"),"kmi30_count":len(psxdata_market.get("kmi30_symbols",[])),"screener_count":psxdata_market.get("screener_count",0),"report_link_companies":psxdata_market.get("report_link_companies",0),"errors":psxdata_market.get("errors",[])},
         "superx":{"source":"SuperX","status":superx_data.get("status"),"retrieved_at":superx_data.get("retrieved_at"),"available_companies":superx_data.get("available_companies",0),"company_count":superx_data.get("company_count",len(stocks)),"record_count":superx_data.get("record_count",0),"errors":superx_data.get("errors",[])},
-        "open_doors":{"source":"Open Doors for All","url":OPENDOORS_URL,"status":open_doors_data.get("status"),"retrieved_at":open_doors_data.get("retrieved_at"),"available_companies":open_doors_data.get("available_companies",0),"company_count":open_doors_data.get("company_count",len(stocks)),"record_count":open_doors_data.get("record_count",0),"error":open_doors_data.get("error")}
+        "open_doors":{"source":"Open Doors for All","url":OPENDOORS_URL,"status":open_doors_data.get("status"),"retrieved_at":open_doors_data.get("retrieved_at"),"available_companies":open_doors_data.get("available_companies",0),"company_count":open_doors_data.get("company_count",len(stocks)),"record_count":open_doors_data.get("record_count",0),"error":open_doors_data.get("error")},
+        "pypsx":{"source":"pyPSX Trading API","docs":PYPSX_DOCS,"status":pypsx_data.get("status"),"retrieved_at":pypsx_data.get("retrieved_at"),"available_companies":pypsx_data.get("available_companies",0),"company_count":pypsx_data.get("company_count",len(stocks)),"record_count":pypsx_data.get("record_count",0),"errors":pypsx_data.get("errors",[])}
     },"secondary_financials":{"source":secondary_data.get("source"),"facts_url":secondary_data.get("facts_url"),"license_note":secondary_data.get("license_note"),"status":secondary_data.get("status"),"retrieved_at":secondary_data.get("retrieved_at"),"available_companies":secondary_data.get("available_companies",0),"company_count":secondary_data.get("company_count",len(stocks)),"record_count":secondary_data.get("record_count",0),"error":secondary_data.get("error")},"data_audit":data_audit,"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
     coverage_values=[x.get("coverage_pct") for x in stocks if isinstance(x.get("coverage_pct"),(int,float))]
