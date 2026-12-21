@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T08:59:28+00:00",
+  "updated_at": "2026-12-21T09:02:00+00:00",
   "market_date": "2026-12-21",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
@@ -131,7 +131,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -377,7 +377,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 27,
@@ -617,7 +617,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 34.0,
@@ -861,7 +861,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -1107,7 +1107,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -1352,7 +1352,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 20.0,
@@ -1598,7 +1598,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": null,
@@ -1750,7 +1750,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 29.0,
@@ -1994,7 +1994,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 30.0,
@@ -2238,7 +2238,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 21.0,
@@ -2477,7 +2477,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 23,
@@ -2721,7 +2721,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 17.0,
@@ -2967,7 +2967,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 32.0,
@@ -3212,7 +3212,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -3452,7 +3452,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 18,
@@ -3697,7 +3697,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 18.0,
@@ -3943,7 +3943,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 24,
@@ -4183,7 +4183,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 37,
@@ -4423,7 +4423,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 14.0,
@@ -4664,7 +4664,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -4910,7 +4910,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 9.0,
@@ -5151,7 +5151,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 31,
@@ -5391,7 +5391,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 7,
@@ -5626,7 +5626,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 14.0,
@@ -5870,7 +5870,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -6114,7 +6114,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 11,
@@ -6349,7 +6349,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 13,
@@ -6590,7 +6590,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -6830,7 +6830,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 8,
@@ -7065,7 +7065,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:59:28+00:00"
+        "checked_at": "2026-12-21T09:02:00+00:00"
       },
       "score": null,
       "raw_score": 19,
