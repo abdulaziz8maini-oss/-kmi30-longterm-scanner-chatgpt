@@ -38,7 +38,7 @@ Only actual commercial-bank sectors use the bank model. Investment holding compa
 
 ## Score and coverage interpretation
 - Metric percentages expressed as fractions by the provider are normalized to percentage points before scoring (for example, 0.0545 yield becomes 5.45%).
-- The quality score is normalized over the model weights for which sourced metrics are available.
+- The quality score is normalized over the model weights for which sourced metrics are available. Revenue/EPS growth uses a true 5Y CAGR when six annual observations exist; where only four annual periods are available, the scanner uses a clearly labelled 3Y CAGR and four-year positive-EPS count instead.
 - Below 60% metric-weight coverage, the quality score is suppressed and the company is not ranked. Its raw points and available model weight remain visible for transparency.
 - 60–69% coverage is partial; 70%+ is stronger data coverage. A 75+ score with at least 60% coverage is a **HIGH QUALITY CANDIDATE**, not an automatic buy.
 - A missing metric is not the same as a zero metric. Missing values reduce coverage; a sourced metric that fails a threshold can receive zero points while still counting as available.
@@ -46,7 +46,7 @@ Only actual commercial-bank sectors use the bank model. Investment holding compa
 - Five-year CAGR is only calculated when six annual observations are available (five year-to-year intervals) and every included value is positive. The positive-EPS-years count is separate.
 
 ## Long-term price context
-The research package's historical bars are used, where supplied, to calculate EMA200, price versus EMA200, 1-year return, 5-year CAGR and 1-year maximum drawdown. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
+The separate five-year price-history endpoint is used, where available, to calculate EMA200, price versus EMA200, 1-year return, 5-year CAGR and 1-year maximum drawdown. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
 
 ## Sector context
 - Cement: gross/EBITDA margins, net debt/EBITDA, capacity utilisation.
