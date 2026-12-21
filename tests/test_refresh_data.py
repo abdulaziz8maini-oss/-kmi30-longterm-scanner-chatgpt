@@ -190,5 +190,20 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertEqual(result["companies"]["OGDC"]["status"], "not_configured")
 
 
+    def test_open_doors_loader_uses_company_profile_page(self):
+        from unittest.mock import patch, Mock
+        html = """<table><tr><th>Symbol</th><th>Year</th><th>Year End</th><th>Share Capital</th><th>Face Value</th><th>Shares</th><th>Equity</th><th>Assets</th><th>Sales</th><th>Interest Ex.</th><th>EBT</th><th>Net Income</th><th>EPS</th><th>Dividend %</th></tr>
+        <tr><td>FFC</td><td>2018</td><td>2018-12-31</td><td>100</td><td>10</td><td>10</td><td>200</td><td>300</td><td>250</td><td>2</td><td>80</td><td>60</td><td>6</td><td>50</td></tr></table>"""
+        response = Mock()
+        response.text = html
+        response.raise_for_status.return_value = None
+        with patch.object(MOD.S, "get", return_value=response) as get_mock, patch.object(MOD.time, "sleep"):
+            result = MOD.load_open_doors_financials(["FFC"], {"FFC": "Fauji Fertilizer Company Limited"})
+        self.assertEqual(result["available_companies"], 1)
+        self.assertEqual(result["companies"]["FFC"][0]["fiscal_year"], 2018)
+        self.assertIn("symbol=FFC", get_mock.call_args.args[0])
+        self.assertIn("Fauji+Fertilizer+Company+Limited", get_mock.call_args.args[0])
+
+
 if __name__ == "__main__":
     unittest.main()
