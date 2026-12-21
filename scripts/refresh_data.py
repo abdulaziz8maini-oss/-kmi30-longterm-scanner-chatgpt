@@ -134,13 +134,15 @@ def trend_from_bars(bars):
     for b in bars:
         close=num(pick(b,"close","price"))
         adj=num(pick(b,"adjusted_close","adj_close")) or close
-        date=str(pick(b,"date","session_date","timestamp") or "")
+        date=str(pick(b,"date","trade_date","session_date","timestamp") or "")
         if close is not None and close>0:rows.append((date,close,adj))
     rows.sort(key=lambda x:x[0])
     if not rows:return {"ema200":None,"price_vs_ema200_pct":None,"return_1y_pct":None,"return_5y_cagr_pct":None,"max_drawdown_1y_pct":None,"observations":0}
     closes=[x[1] for x in rows]
-    ema=None;alpha=2/(200+1)
-    for value in closes:ema=value if ema is None else alpha*value+(1-alpha)*ema
+    ema=None
+    if len(closes)>=200:
+        alpha=2/(200+1)
+        for value in closes:ema=value if ema is None else alpha*value+(1-alpha)*ema
     latest=rows[-1][1];adj_latest=rows[-1][2]
     def period_return(days):
         if len(rows)<2:return None
@@ -320,8 +322,13 @@ def main():
             except Exception as e:quote={};errors.append(f"{sym} quote: {e}")
             try:dividends=get(f"/dividends/{sym}")
             except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
+        try:
+            price_history=get(f"/prices/{sym}?range=5Y")
+        except Exception as e:
+            price_history={}
+            errors.append(f"{sym} 5Y price history: {e}")
         screen=screener_map.get(sym,{})
-        combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"screener":screen,"quote":quote}
+        combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"price_history":price_history,"screener":screen,"quote":quote}
         sector=deep_find(profile,("sector","sector_name","industry")) or deep_find(research,("sector","sector_name","industry"))
         fundamentals=norm_stock(sym,combined,financials,dividends)
         if sym in ("FFC","MEBL"):
@@ -338,7 +345,7 @@ def main():
         current_price=num(deep_find(quote,("price","current_price","close","last_price"))) or num(deep_find(profile,("price","current_price","close","last_price")))
         market_cap=num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))) or num(deep_find(research,("market_cap","market_capitalization","market_cap_rs")))
         company_name=deep_find(profile,("name","company_name","company")) or deep_find(research,("name","company_name")) or name
-        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"price_history":bool(price_history),"screener":bool(screen)}}
         freshness=find_section(research,("freshness","data_freshness")) if research else None
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
@@ -365,7 +372,7 @@ def main():
                 row["sector_context_metrics"]["metrics"]={k:fundamentals.get(k) for k in keys}
                 break
         # Price history is context only and never adds to the fundamental quality score.
-        bars=price_bars(research) if research else []
+        bars=price_bars(price_history) or (price_bars(research) if research else [])
         trend=trend_from_bars(bars)
         trend["trend_context"]="Historical price context; not a buy/sell signal"
         row["long_term_trend"]=trend
