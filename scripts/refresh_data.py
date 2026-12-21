@@ -17,7 +17,7 @@ def get(path):
     for attempt in range(6):
         try:
             r=S.get(BASE+path,timeout=40)
-            if r.status_code == 429 or r.status_code in (500,502,503,504):
+            if r.status_code in (408,425,429,500,502,503,504):
                 retry=r.headers.get("Retry-After")
                 try: wait=max(2.0,float(retry)) if retry else min(45.0,2.0*(2**attempt))
                 except Exception: wait=min(45.0,2.0*(2**attempt))
@@ -30,6 +30,10 @@ def get(path):
                 raise ValueError(str(body.get("error") or body.get("detail"))[:240])
             time.sleep(0.7)
             return body
+        except requests.HTTPError:
+            # Permanent 4xx responses (notably 404) are not transient; do not
+            # waste a minute retrying an unsupported/missing endpoint.
+            raise
         except requests.RequestException as e:
             last=e
             if attempt < 5:
