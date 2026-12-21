@@ -1,5 +1,9 @@
 name: Refresh PSX KMI-30 data
 on:
+  push:
+    paths:
+      - "scripts/refresh_data.py"
+      - ".github/workflows/refresh.yml"
   workflow_dispatch:
   schedule:
     # 11:30 and 15:30 Pakistan time (UTC+5), weekdays
