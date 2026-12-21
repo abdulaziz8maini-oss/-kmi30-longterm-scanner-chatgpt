@@ -44,6 +44,23 @@ class ScannerDataTests(unittest.TestCase):
         self.assertAlmostEqual(f["net_margin"], 10.0, places=5)
         self.assertAlmostEqual(f["gross_margin"], 30.0, places=5)
 
+    def test_three_year_growth_is_used_when_only_four_annual_rows_exist(self):
+        rows = []
+        for i, year in enumerate(range(2022, 2026)):
+            revenue = 100.0 * (1.10 ** i)
+            rows.append({"period_type": "annual", "period_label": str(year),
+                         "revenue": revenue, "eps": 10.0 * (1.10 ** i),
+                         "net_profit": revenue * 0.10})
+        f = MOD.norm_stock("TEST", {}, rows, [])
+        self.assertIsNone(f["revenue_cagr_5y"])
+        self.assertAlmostEqual(f["revenue_cagr_3y"], 10.0, places=5)
+        self.assertAlmostEqual(f["eps_cagr_3y"], 10.0, places=5)
+        self.assertEqual(f["positive_eps_years_4y"], 4)
+        row = {"sector": "FERTILIZER", "fundamentals": f}
+        MOD.score(row)
+        self.assertTrue(row["metric_details"]["revenue_cagr_3y"]["available"])
+        self.assertNotIn("revenue_cagr_5y", row["metric_details"])
+
     def test_dividend_years_are_distinct_and_limited_to_five_years(self):
         current = MOD.dt.datetime.now(MOD.dt.timezone.utc).year
         records = [{"fiscal_year": y, "cash_per_share": 2.0} for y in range(current - 5, current + 1)]
