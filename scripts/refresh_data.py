@@ -181,13 +181,13 @@ def norm_stock(symbol, stock, financials, dividends):
             if any(n in label for n in names):
                 val=num(pick(row,"value","amount","total","current_year","reported_value"))
                 if val is not None: vals.append(val)
-        return vals[-5:]
+        return vals[-6:]
     if f["revenue_cagr_5y"] is None:
-        v=annual_values(("revenue","net sales","sales")); f["revenue_cagr_5y"]=cagr(v) if len(v)>=2 else None
+        v=annual_values(("revenue","net sales","sales")); f["revenue_cagr_5y"]=cagr(v) if len(v)>=6 else None
     if f["eps_cagr_5y"] is None:
-        v=annual_values(("earnings per share","eps")); f["eps_cagr_5y"]=cagr(v) if len(v)>=2 else None
+        v=annual_values(("earnings per share","eps")); f["eps_cagr_5y"]=cagr(v) if len(v)>=6 else None
     if f["positive_eps_years_5y"] is None:
-        v=annual_values(("earnings per share","eps")); f["positive_eps_years_5y"]=sum(x>0 for x in v) if v else None
+        v=annual_values(("earnings per share","eps")); f["positive_eps_years_5y"]=sum(x>0 for x in v[-5:]) if v else None
     # Dividend years are calculated only from explicit dated dividend records.
     divrows=rows_from(unwrap(dividends)); years=set()
     current_year=dt.datetime.now(dt.timezone.utc).year
@@ -317,7 +317,8 @@ def main():
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
         row["source_status"]=str(status) if status is not None else "not reported"
-        row["shariah_screening"]={"basis":"KMI-30 constituent universe","status":"Index-membership basis only; verify latest PSX/Meezan screening notice","universe_source":universe_source,"checked_at":now}
+        verified_universe=universe_source.startswith("Provider KMI-30")
+        row["shariah_screening"]={"basis":"Provider KMI-30 constituents" if verified_universe else "Fallback list — not verified against latest KMI-30 notice","status":"Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice" if verified_universe else "Not verified — fallback universe only; do not assume current Shariah status","universe_source":universe_source,"checked_at":now}
         score(row)
         sec=(sector or "").lower()
         sector_keys=(
