@@ -13,10 +13,11 @@ permissions:
   contents: write
 concurrency:
   group: refresh-psx-data
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
