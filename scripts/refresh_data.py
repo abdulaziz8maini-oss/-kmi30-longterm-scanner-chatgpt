@@ -326,6 +326,7 @@ def main():
         fundamentals=norm_stock(sym,combined,financials,dividends)
         if sym in ("FFC","MEBL"):
             print("RESEARCH SCHEMA",sym,json.dumps({"research":shape_summary(research),"profile":shape_summary(profile),"financials":shape_summary(financials),"dividends":shape_summary(dividends),"quote":shape_summary(quote),"fundamentals":fundamentals},ensure_ascii=False)[:12000])
+            print("FINANCIAL SAMPLE",sym,json.dumps(financials[:8] if isinstance(financials,list) else financials,ensure_ascii=False,default=str)[:7000])
         # Screener fallbacks are normalized to percentage points too.
         for key,aliases in {
           "pe":("pe_ttm","pe","pe_ratio"),"dividend_yield":("dividend_yield","yield"),
@@ -371,7 +372,8 @@ def main():
         stocks.append(row);time.sleep(0.7)
     payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
-    avg=round(sum(x.get("coverage_pct",0) for x in stocks)/len(stocks),1) if stocks else 0
+    coverage_values=[x.get("coverage_pct") for x in stocks if isinstance(x.get("coverage_pct"),(int,float))]
+    avg=round(sum(coverage_values)/len(coverage_values),1) if coverage_values else 0
     prof=sum(bool(x.get("source_records",{}).get("profile")) for x in stocks)
     research_count=sum(bool(x.get("source_records",{}).get("research_package")) for x in stocks)
     ranked=sum(bool(x.get("ranking_eligible")) for x in stocks)
