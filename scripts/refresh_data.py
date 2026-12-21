@@ -644,7 +644,7 @@ def derive_fundamentals_from_secondary(company):
     # Fill growth/earnings consistency only when the required uninterrupted annual history exists.
     for field, line in (("revenue", "revenue"), ("eps", "basic_eps")):
         series = [(y, value(y, "income_statement", line)) for y in years]
-        series = [(y, v) for y, v in series if v is not None and v > 0]
+        series = [(y, v) for y, v in series if v is not None]
         for horizon, intervals in ((5, 5), (3, 3)):
             needed = intervals + 1
             if len(series) >= needed:
