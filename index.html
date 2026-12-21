@@ -69,7 +69,7 @@ const f=(r,k)=>r.fundamentals?.[k];
 function signal(r,stale){return stale?'INSUFFICIENT DATA':(r.signal||'INSUFFICIENT DATA')}
 
 function renderAdditionalSources(x){
- const od=x.open_doors_financials||[], sx=x.superx_financials||{}, px=x.psxdata_crosscheck||{};
+ const od=x.open_doors_financials||[], sx=x.superx_financials||{}, px=x.psxdata_crosscheck||{}, py=x.pypsx_financials||{};
  const escv=v=>v===null||v===undefined||v===''?'—':esc(v);
  let out='<b>Independent data-source checks</b>';
  out+='<div>PSXData KMI-30 membership: '+(px.kmi30_member===true?'member':px.kmi30_member===false?'not in returned index list':'not verified')+'</div>';
@@ -89,6 +89,9 @@ function renderAdditionalSources(x){
      return '<div>'+esc(r.fiscal_year)+': EPS '+escv(v.earnings_per_share_rs??v.earnings_per_share)+' · Sales '+escv(v.sales)+' · Net margin '+escv(v.net_profit_as_a_share_of_sales)+' · Gross margin '+escv(v.gross_margin)+' · Current ratio '+escv(v.current_ratio)+' · ROE '+escv(v.return_on_equity)+'</div>';
    }).join('');
  }else out+='<div>SuperX: '+escv(sx.status||'not loaded')+'</div>';
+ out+='<div><b>pyPSX annual statements:</b> '+escv(py.status||'not configured')+' · '+escv(py.record_count||0)+' records';
+ if(py.source_url)out+=' · <a target="_blank" rel="noopener" href="'+esc(py.source_url)+'">source API</a>';
+ out+='</div>';
  return out+'<div>These source checks are shown separately and do not change the quality score. Confirm important figures against the original PSX/company filing.</div>';
 }
 
@@ -108,7 +111,7 @@ function render(){
    }).join(' | ');
    $('audit').textContent='Data audit: '+audit.ranking_eligible+'/'+audit.company_count+' ranking-eligible · coverage bands '+bucket+'. '+models;
    const secondary=DATA.secondary_financials||{}; $('audit').textContent+=' · Secondary filing dataset: '+(secondary.available_companies??0)+'/'+(secondary.company_count??DATA.stocks.length)+' companies; '+(secondary.record_count??0)+' source-linked facts';
-   const sources=DATA.additional_sources||{},sx=sources.superx||{},od=sources.open_doors||{},pd=sources.psxdata||{};
+   const sources=DATA.additional_sources||{},sx=sources.superx||{},od=sources.open_doors||{},pd=sources.psxdata||{},py=sources.pypsx||{};
    $('audit').textContent+=' · SuperX '+(sx.available_companies??0)+'/'+(sx.company_count??0)+' companies · OpenDoors '+(od.available_companies??0)+'/'+(od.company_count??0)+' companies · PSXData screener '+(pd.screener_count??0)+' rows / '+(pd.report_link_companies??0)+' report-link companies';
  }else{$('audit').textContent='Data-gap audit will be available after the next successful refresh.'}
  let a=DATA.stocks.map(x=>({...x,signal:signal(x,stale)}));const q=$('search').value.toLowerCase(),sig=$('signal').value,sec=$('sector').value;
