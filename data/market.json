@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T08:52:25+00:00",
+  "updated_at": "2026-12-21T08:53:53+00:00",
   "market_date": "2026-12-21",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
@@ -75,7 +75,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -132,7 +131,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -247,13 +246,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 304.4,
+        "price_vs_ema200_pct": -7.77,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -11.53,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -319,7 +319,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -376,7 +375,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 27,
@@ -485,13 +484,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 523.5,
+        "price_vs_ema200_pct": 2.37,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -7.11,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -557,7 +557,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -614,7 +613,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 35.0,
@@ -727,13 +726,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 551.03,
+        "price_vs_ema200_pct": 4.71,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -1.44,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -799,7 +799,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -856,7 +855,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -971,13 +970,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 673.86,
+        "price_vs_ema200_pct": -0.19,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -8.38,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -1043,7 +1043,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -1100,7 +1099,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -1214,13 +1213,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 430.72,
+        "price_vs_ema200_pct": -4.91,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -9.18,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -1286,7 +1286,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -1343,7 +1342,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 20.0,
@@ -1458,13 +1457,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 220.57,
+        "price_vs_ema200_pct": -9.45,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -11.94,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -1530,7 +1530,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -1587,7 +1586,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": null,
@@ -1608,13 +1607,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 270.11,
+        "price_vs_ema200_pct": 10.8,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -4.34,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -1680,7 +1680,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -1737,7 +1736,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 30.0,
@@ -1850,13 +1849,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 147.42,
+        "price_vs_ema200_pct": -1.3,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -5.34,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -1922,7 +1922,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -1979,7 +1978,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 30.0,
@@ -2092,13 +2091,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 205.47,
+        "price_vs_ema200_pct": 8.74,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -2.97,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -2164,7 +2164,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -2221,7 +2220,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 21.0,
@@ -2329,13 +2328,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 210.32,
+        "price_vs_ema200_pct": -1.58,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -2.72,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -2401,7 +2401,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": false
       },
       "data_freshness": {
@@ -2458,7 +2457,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 23,
@@ -2571,13 +2570,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 129.31,
+        "price_vs_ema200_pct": -9.91,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -8.36,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -2643,7 +2643,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -2700,7 +2699,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 17.0,
@@ -2815,13 +2814,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 374.14,
+        "price_vs_ema200_pct": -7.66,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -7.33,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -2887,7 +2887,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -2944,7 +2943,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 32.0,
@@ -3058,13 +3057,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 55.1,
+        "price_vs_ema200_pct": 4.66,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -9.95,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -3130,7 +3130,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -3187,7 +3186,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -3296,13 +3295,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 365.47,
+        "price_vs_ema200_pct": -19.97,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -4.02,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -3368,7 +3368,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -3425,7 +3424,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 18,
@@ -3539,13 +3538,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 98.87,
+        "price_vs_ema200_pct": 0.22,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -7.57,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -3611,7 +3611,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -3668,7 +3667,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 18.0,
@@ -3783,13 +3782,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 942.8,
+        "price_vs_ema200_pct": -10.69,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -13.87,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -3855,7 +3855,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -3912,7 +3911,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 24,
@@ -4021,13 +4020,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 203.62,
+        "price_vs_ema200_pct": -5.31,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -8.36,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -4093,7 +4093,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -4150,7 +4149,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 37,
@@ -4259,13 +4258,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 1703.91,
+        "price_vs_ema200_pct": -26.17,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -18.29,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -4331,7 +4331,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -4388,7 +4387,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 14.0,
@@ -4498,13 +4497,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 10.79,
+        "price_vs_ema200_pct": 1.02,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -8.1,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -4570,7 +4570,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -4627,7 +4626,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -4742,13 +4741,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 99.6,
+        "price_vs_ema200_pct": -19.04,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": -12.03,
+        "max_drawdown_1y_pct": -14.47,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -4814,7 +4814,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -4871,7 +4870,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 9.0,
@@ -4981,13 +4980,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 67.54,
+        "price_vs_ema200_pct": 8.38,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -9.69,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -5053,7 +5053,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -5110,7 +5109,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 31,
@@ -5219,13 +5218,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 1057.22,
+        "price_vs_ema200_pct": 1.21,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -16.28,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -5291,7 +5291,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -5348,7 +5347,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 7,
@@ -5452,13 +5451,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 88.21,
+        "price_vs_ema200_pct": -16.11,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -9.52,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -5524,7 +5524,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -5581,7 +5580,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 14.0,
@@ -5694,13 +5693,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 141.1,
+        "price_vs_ema200_pct": -16.52,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -11.5,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -5766,7 +5766,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -5823,7 +5822,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -5936,13 +5935,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 132.97,
+        "price_vs_ema200_pct": -28.19,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -15.3,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -6008,7 +6008,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -6065,7 +6064,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 11,
@@ -6169,13 +6168,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 16.03,
+        "price_vs_ema200_pct": -14.91,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -8.18,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -6241,7 +6241,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -6298,7 +6297,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 13,
@@ -6408,13 +6407,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 461.75,
+        "price_vs_ema200_pct": -10.88,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -11.15,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -6480,7 +6480,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -6537,7 +6536,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -6646,13 +6645,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 39.85,
+        "price_vs_ema200_pct": -28.01,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -18.07,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -6718,7 +6718,6 @@
         "financials": true,
         "dividends": false,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -6775,7 +6774,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 8,
@@ -6879,13 +6878,14 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 15.04,
+        "price_vs_ema200_pct": -19.41,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -14.0,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     },
@@ -6951,7 +6951,6 @@
         "financials": true,
         "dividends": true,
         "quote": true,
-        "price_history": true,
         "screener": true
       },
       "data_freshness": {
@@ -7008,7 +7007,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T08:52:25+00:00"
+        "checked_at": "2026-12-21T08:53:53+00:00"
       },
       "score": null,
       "raw_score": 19,
@@ -7116,13 +7115,14 @@
         }
       },
       "long_term_trend": {
-        "ema200": null,
-        "price_vs_ema200_pct": null,
+        "ema200": 52.62,
+        "price_vs_ema200_pct": -22.08,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": -24.22,
         "observations": 30,
         "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
         "trend_context": "Historical price context; not a buy/sell signal"
       }
     }
