@@ -30,6 +30,20 @@ class ScannerDataTests(unittest.TestCase):
         self.assertIsNone(MOD.cagr([10, -2, 20]))
         self.assertAlmostEqual(MOD.cagr([100, 110, 121]), 10.0)
 
+    def test_annual_statement_rows_produce_five_year_growth_and_margin(self):
+        rows = []
+        for i, year in enumerate(range(2021, 2027)):
+            revenue = 100.0 * (1.10 ** i)
+            rows.append({"period_type": "annual", "period_label": f"FY {year}",
+                         "revenue": revenue, "eps": 10.0 * (1.10 ** i),
+                         "net_profit": revenue * 0.10, "gross_profit": revenue * 0.30})
+        f = MOD.norm_stock("TEST", {}, rows, [])
+        self.assertAlmostEqual(f["revenue_cagr_5y"], 10.0, places=5)
+        self.assertAlmostEqual(f["eps_cagr_5y"], 10.0, places=5)
+        self.assertEqual(f["positive_eps_years_5y"], 5)
+        self.assertAlmostEqual(f["net_margin"], 10.0, places=5)
+        self.assertAlmostEqual(f["gross_margin"], 30.0, places=5)
+
     def test_dividend_years_are_distinct_and_limited_to_five_years(self):
         current = MOD.dt.datetime.now(MOD.dt.timezone.utc).year
         records = [{"fiscal_year": y, "cash_per_share": 2.0} for y in range(current - 5, current + 1)]
