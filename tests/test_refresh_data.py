@@ -207,3 +207,81 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_secondary_psx_facts_derive_only_verified_same_basis_ratios(self):
+        records = []
+        rows = {
+            2024: {
+                "balance_sheet": {"total_equity": 200, "total_assets": 500,
+                                  "total_current_assets": 180, "total_current_liabilities": 90,
+                                  "short_term_borrowings": 20, "long_term_borrowings": 30},
+                "income_statement": {"profit_after_tax": 30, "revenue": 200,
+                                     "profit_before_tax": 40, "finance_cost": -5},
+                "cash_flow": {"operating_cash_flow": 50, "capital_expenditure": -20}},
+            2025: {
+                "balance_sheet": {"total_equity": 220, "total_assets": 550,
+                                  "total_current_assets": 210, "total_current_liabilities": 100,
+                                  "short_term_borrowings": 25, "long_term_borrowings": 35},
+                "income_statement": {"profit_after_tax": 36, "revenue": 240,
+                                     "profit_before_tax": 50, "finance_cost": -4},
+                "cash_flow": {"operating_cash_flow": 60, "capital_expenditure": -25}}
+        }
+        for year, sections in rows.items():
+            for statement, items in sections.items():
+                for line, value in items.items():
+                    records.append({
+                        "fiscal_year": year, "period_end": f"{year}-12-31",
+                        "statement": statement, "line_item": line, "value": value,
+                        "unit": "PKR", "basis": "consolidated",
+                        "status": "admitted_checked",
+                        "source_url": f"https://dps.psx.com.pk/download/document/{year}.pdf",
+                        "page": "10"
+                    })
+        company = {"status": "available", "basis": "consolidated",
+                   "years_available": [2024, 2025], "records": records}
+        result = MOD.derive_fundamentals_from_secondary(company)
+        self.assertAlmostEqual(result["values"]["roe"], 36 / 210 * 100, places=3)
+        self.assertAlmostEqual(result["values"]["roa"], 36 / 525 * 100, places=3)
+        self.assertAlmostEqual(result["values"]["current_ratio"], 2.1, places=3)
+        self.assertAlmostEqual(result["values"]["debt_to_equity"], 60 / 220, places=3)
+        self.assertAlmostEqual(result["values"]["interest_coverage"], 13.5, places=3)
+        self.assertAlmostEqual(result["values"]["fcf_to_net_income"], 35 / 36, places=3)
+        self.assertIn("source_facts", result["details"]["roe"])
+        self.assertTrue(all(x["source_url"].startswith("https://dps.psx.com.pk/") for x in result["details"]["roe"]["source_facts"]))
+        self.assertNotIn("fcf_positive_years_5y", result["values"])
+
+    def test_secondary_facts_reject_unverified_units_and_mixed_basis(self):
+        base = {"fiscal_year": 2025, "period_end": "2025-12-31",
+                "statement": "balance_sheet", "line_item": "total_equity",
+                "value": 100, "unit": "unknown", "basis": "consolidated",
+                "status": "admitted_checked",
+                "source_url": "https://dps.psx.com.pk/download/document/1.pdf"}
+        company = {"status": "available", "basis": "consolidated", "records": [base]}
+        result = MOD.derive_fundamentals_from_secondary(company)
+        self.assertEqual(result["status"], "no_derivable_metrics")
+        base["unit"] = "PKR"
+        base["basis"] = "standalone"
+        result = MOD.derive_fundamentals_from_secondary(company)
+        self.assertEqual(result["status"], "no_derivable_metrics")
+        base["basis"] = "consolidated"
+        base["status"] = "unverified"
+        result = MOD.derive_fundamentals_from_secondary(company)
+        self.assertEqual(result["status"], "no_derivable_metrics")
+
+    def test_total_liabilities_are_not_misused_as_interest_bearing_debt(self):
+        records = [
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "balance_sheet", "line_item": "total_liabilities",
+             "value": 900, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "balance_sheet", "line_item": "total_equity",
+             "value": 100, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"}
+        ]
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertNotIn("debt_to_equity", result["values"])
