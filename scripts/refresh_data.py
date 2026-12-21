@@ -214,5 +214,10 @@ def main():
         row["long_term_trend"]={"trend_context":"See price history / 200-day average if supplied","ema200":num(pick(tech or {},"ema200","sma200")) if isinstance(tech,dict) else None}
         stocks.append(row);time.sleep(.12)
     payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed market data; validate financial statements against PSX filings","universe_source":universe_source,"provider_errors":errors[:30],"data_limitations":["PSX Lens documents that balance-sheet line items are not available through its API; ROE, debt/equity and P/B may remain unavailable.","Financial coverage is the proportion of score metrics with sourced values, not an estimate of overall company quality."],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
-    OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False));print(f"Wrote {len(stocks)} company rows; {len(errors)} source warnings")
+    OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
+    avg=round(sum(x.get("coverage_pct",0) for x in stocks)/len(stocks),1) if stocks else 0
+    prof=sum(bool(x.get("source_records",{}).get("stock")) for x in stocks)
+    screen=sum(bool(x.get("source_records",{}).get("screener")) for x in stocks)
+    print(f"Wrote {len(stocks)} company rows; average metric coverage={avg}%; profile records={prof}; screener records={screen}; source warnings={len(errors)}")
+    for warning in errors[:12]:print("SOURCE WARNING:",warning)
 if __name__=="__main__":main()
