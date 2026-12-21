@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: refresh-psx-data
+  group: refresh-psx-data-v2
   cancel-in-progress: true
 jobs:
   refresh:
