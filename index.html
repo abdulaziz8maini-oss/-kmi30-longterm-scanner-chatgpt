@@ -69,7 +69,7 @@ function renderSecondary(sf,derived){
    }).filter(Boolean).join(' · ');
    return '<div><b>'+esc(key.replaceAll('_',' '))+': '+fmt(item.value,3)+'</b> · '+esc(item.formula||'')+' · FY '+esc((item.fiscal_years||[]).join(', '))+' · '+links+'</div>';
  }).join('');
- const derivedPanel=derivedRows?'<div><b>Verified filing-derived metrics used where primary values are missing</b>'+derivedRows+'<div>Calculated only from same-basis annual PKR facts marked admitted_checked/collected_checked and linked to PSX filings. OpenDoors values are not used in this calculation.</div></div>':'<div>No additional ratios could be derived from the available verified filing facts.</div>';
+ const derivedPanel=derivedRows?'<div><b>PSX filing-derived metrics used where primary values are missing</b>'+derivedRows+'<div>Calculated only from same-basis annual PKR facts marked admitted_checked or collected_checked and linked to PSX filings. collected_checked is a structural/source check, not independent audit assurance. OpenDoors values are not used.</div></div>':'<div>No additional ratios could be derived from the available verified filing facts.</div>';
  return '<b>Secondary filing data — '+esc(sf.basis)+' basis</b><div>Available years: '+esc((sf.years_available||[]).join(', '))+' · '+sf.record_count+' facts · latest period '+esc(sf.latest_period||'—')+'</div>'+derivedPanel+rows+(records.length>shown.length?'<div>Showing '+shown.length+' of '+records.length+' facts.</div>':'')+'<div>Supplementary facts are transcribed from source-linked PSX filings; check the original report before relying on a material figure.</div>';
 }
 const fmt=(x,d=2)=>x===null||x===undefined||!Number.isFinite(Number(x))?'—':Number(x).toLocaleString('en-PK',{maximumFractionDigits:d});
@@ -118,7 +118,7 @@ function render(){
      return m.model+' ('+m.companies+' companies) — lowest coverage: '+(weak||'no scored metrics');
    }).join(' | ');
    $('audit').textContent='Data audit: '+audit.ranking_eligible+'/'+audit.company_count+' ranking-eligible · coverage bands '+bucket+'. '+models;
-   const secondary=DATA.secondary_financials||{}; const derivedCount=DATA.stocks.filter(x=>Object.keys((x.secondary_derived_fundamentals||{}).values||{}).length>0).length; $('audit').textContent+=' · Secondary filing dataset: '+(secondary.available_companies??0)+'/'+(secondary.company_count??DATA.stocks.length)+' companies; '+(secondary.record_count??0)+' source-linked facts; verified derived ratios for '+derivedCount+' companies';
+   const secondary=DATA.secondary_financials||{}; const derivedCount=DATA.stocks.filter(x=>Object.keys((x.secondary_derived_fundamentals||{}).values||{}).length>0).length; $('audit').textContent+=' · Secondary filing dataset: '+(secondary.available_companies??0)+'/'+(secondary.company_count??DATA.stocks.length)+' companies; '+(secondary.record_count??0)+' source-linked facts; filing-derived ratios for '+derivedCount+' companies';
    const sources=DATA.additional_sources||{},sx=sources.superx||{},od=sources.open_doors||{},pd=sources.psxdata||{},py=sources.pypsx||{};
    $('audit').textContent+=' · SuperX '+(sx.available_companies??0)+'/'+(sx.company_count??0)+' companies · OpenDoors '+(od.available_companies??0)+'/'+(od.company_count??0)+' companies · PSXData screener '+(pd.screener_count??0)+' rows / '+(pd.report_link_companies??0)+' report-link companies';
  }else{$('audit').textContent='Data-gap audit will be available after the next successful refresh.'}
