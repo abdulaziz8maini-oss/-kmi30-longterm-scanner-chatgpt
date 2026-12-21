@@ -150,7 +150,7 @@ def trend_from_bars(bars):
 def cagr(series):
     # Do not skip loss-making years: doing so would manufacture a misleading CAGR.
     vals=[num(x) for x in series if num(x) is not None]
-    if len(vals)<2 or vals[0]<=0 or vals[-1]<=0:return None
+    if len(vals)<2 or any(x<=0 for x in vals):return None
     return ((vals[-1]/vals[0])**(1/(len(vals)-1))-1)*100
 
 def norm_stock(symbol, stock, financials, dividends):
