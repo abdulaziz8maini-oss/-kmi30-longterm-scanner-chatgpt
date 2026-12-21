@@ -305,6 +305,12 @@ def score(row):
         "cash_flow":{"fcf_positive_years_5y":(8,[(lambda x:x>=5,8),(lambda x:x>=4,6),(lambda x:x>=3,3),(lambda x:x>=1,1)]),"fcf_to_net_income":(7,[(lambda x:x>=1,7),(lambda x:x>=.8,6),(lambda x:x>=.5,4),(lambda x:x>0,2)])},
         "valuation":{"pe":(8,[(lambda x:0<x<=12,8),(lambda x:0<x<=16,6),(lambda x:0<x<=22,3)]),"pb":(4,[(lambda x:0<x<=1.5,4),(lambda x:0<x<=2.5,3),(lambda x:0<x<=4,1)]),"ev_ebitda":(3,[(lambda x:0<x<=6,3),(lambda x:0<x<=9,2),(lambda x:0<x<=12,1)])},
         "dividends":{"dividend_years_5y":(4,[(lambda x:x>=5,4),(lambda x:x>=4,3),(lambda x:x>=3,2),(lambda x:x>=1,1)]),"payout_ratio":(3,[(lambda x:0<x<=60,3),(lambda x:0<x<=80,2),(lambda x:0<x<=100,1)]),"dividend_yield":(3,[(lambda x:x>=6,3),(lambda x:x>=3,2),(lambda x:x>0,1)])}}
+    # Prefer peer-relative P/E when the provider supplies a same-sector median;
+    # otherwise retain the absolute P/E bands.
+    valuation_specs=specs.get("valuation",{})
+    if f.get("pe_sector_premium_pct") is not None and "pe" in valuation_specs:
+        pe_weight=valuation_specs.pop("pe")[0]
+        valuation_specs["pe_sector_premium_pct"]=(pe_weight,[(lambda x:x<=-20,pe_weight),(lambda x:x<=-10,pe_weight*0.75),(lambda x:x<=0,pe_weight*0.625),(lambda x:x<=10,pe_weight*0.5),(lambda x:x<=25,pe_weight*0.25)])
     # Prefer true 5Y observations; when the provider has only FY2022–FY2025,
     # use clearly labelled 3Y CAGRs and four-year EPS consistency with slightly
     # lower growth weights. Never relabel a 3Y result as a 5Y result.
