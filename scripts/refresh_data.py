@@ -227,7 +227,7 @@ def score(row):
         "balance_sheet":{"debt_to_equity":(8,[(lambda x:x<=.3,8),(lambda x:x<=.6,6),(lambda x:x<=1,4),(lambda x:x<=1.5,2)]),"interest_coverage":(6,[(lambda x:x>=8,6),(lambda x:x>=5,5),(lambda x:x>=3,3),(lambda x:x>=1.5,1)]),"current_ratio":(6,[(lambda x:x>=2,6),(lambda x:x>=1.5,5),(lambda x:x>=1.2,3),(lambda x:x>=1,1)])},
         "cash_flow":{"fcf_positive_years_5y":(8,[(lambda x:x>=5,8),(lambda x:x>=4,6),(lambda x:x>=3,3),(lambda x:x>=1,1)]),"fcf_to_net_income":(7,[(lambda x:x>=1,7),(lambda x:x>=.8,6),(lambda x:x>=.5,4),(lambda x:x>0,2)])},
         "valuation":{"pe":(8,[(lambda x:0<x<=12,8),(lambda x:0<x<=16,6),(lambda x:0<x<=22,3)]),"pb":(4,[(lambda x:0<x<=1.5,4),(lambda x:0<x<=2.5,3),(lambda x:0<x<=4,1)]),"ev_ebitda":(3,[(lambda x:0<x<=6,3),(lambda x:0<x<=9,2),(lambda x:0<x<=12,1)])},
-        "dividends":{"dividend_years_5y":(6,[(lambda x:x>=5,6),(lambda x:x>=4,5),(lambda x:x>=3,3),(lambda x:x>=1,1)]),"payout_ratio":(4,[(lambda x:0<x<=60,4),(lambda x:0<x<=80,3),(lambda x:0<x<=100,1)])}}
+        "dividends":{"dividend_years_5y":(4,[(lambda x:x>=5,4),(lambda x:x>=4,3),(lambda x:x>=3,2),(lambda x:x>=1,1)]),"payout_ratio":(3,[(lambda x:0<x<=60,3),(lambda x:0<x<=80,2),(lambda x:0<x<=100,1)]),"dividend_yield":(3,[(lambda x:x>=6,3),(lambda x:x>=3,2),(lambda x:x>0,1)])}}
     earned=available=0; breakdown={}; details={}
     for group,items in specs.items():
         g=0
