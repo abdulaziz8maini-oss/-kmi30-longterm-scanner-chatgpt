@@ -89,6 +89,8 @@ Every refresh now records a model-aware coverage audit in `data/market.json`. It
 - Non-positive P/E/P/B/EV-EBITDA values do not receive valuation points.
 - Five-year CAGR is only calculated when six annual observations are available (five year-to-year intervals) and every included value is positive. The positive-EPS-years count is separate.
 
+- **Interest coverage is conservative:** it is derived only when the source explicitly reports operating profit / EBIT and finance cost. The scanner does not use profit-before-tax plus finance cost as a substitute, because PBT can include associates, investment income and other non-operating items. If operating profit is not separately available, interest coverage remains missing and reduces coverage rather than being guessed.
+
 ## Long-term price context
 Recent research-package price bars are used for 30-session return and drawdown. 1Y/5Y returns and 1Y drawdown are calculated only when enough dated observations are actually present. EMA200 is read from the provider's technicals package when local bars are shorter than 200 sessions. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
 
