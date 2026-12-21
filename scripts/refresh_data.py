@@ -258,6 +258,15 @@ def norm_stock(symbol, stock, financials, dividends):
         if match and current_year-4<=int(match.group())<=current_year and amount is not None and amount>0:
             years.add(match.group())
     if years:f["dividend_years_5y"]=len(years)
+    sector_relative=find_section(src,("sector_relative",)) or {}
+    if f.get("pe_sector_premium_pct") is None:
+        f["pe_sector_premium_pct"]=num(pick(sector_relative,"pe_premium_pct"))
+    f["sector_median_pe"]=num(pick(sector_relative,"sector_median_pe"))
+    f["sector_median_dividend_yield"]=norm_pct(pick(sector_relative,"sector_median_dividend_yield"))
+    f["dividend_yield_premium_pct"]=num(pick(sector_relative,"dividend_yield_premium_pct"))
+    f["earnings_growth_pct"]=num(pick(sector_relative,"earnings_growth_pct"))
+    f["sector_median_earnings_growth_pct"]=num(pick(sector_relative,"sector_median_earnings_growth_pct"))
+    f["earnings_growth_gap_pp"]=num(pick(sector_relative,"earnings_growth_gap_pp"))
     return f
 
 # Point bands. Percentages are expressed as percentage points; leverage ratios as multiples.
