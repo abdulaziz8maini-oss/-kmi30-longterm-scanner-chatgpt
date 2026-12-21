@@ -37,7 +37,11 @@ jobs:
           PY
           node --check /tmp/scanner.js
           python -m unittest discover -s tests -v
-      - run: python scripts/refresh_data.py
+      - name: Refresh source data
+        env:
+          PYPSX_API_KEY_ID: ${{ secrets.PYPSX_API_KEY_ID }}
+          PYPSX_API_SECRET_KEY: ${{ secrets.PYPSX_API_SECRET_KEY }}
+        run: python scripts/refresh_data.py
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
