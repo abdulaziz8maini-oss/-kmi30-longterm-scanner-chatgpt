@@ -149,5 +149,37 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertEqual(trend["observations"], 250)
 
 
+    def test_open_doors_parser_keeps_original_units_and_source_provenance(self):
+        html = """<table><tr><th>Symbol</th><th>Year</th><th>Year End</th><th>Share Capital</th><th>Face Value</th><th>Shares</th><th>Equity</th><th>Assets</th><th>Sales</th><th>Interest Ex.</th><th>EBT</th><th>Net Income</th><th>EPS</th><th>Dividend %</th></tr>
+        <tr><td>OGDC</td><td>2025</td><td>2025-06-30</td><td>43000</td><td>10</td><td>4300</td><td>500000</td><td>900000</td><td>400000</td><td>2000</td><td>100000</td><td>80000</td><td>18.6</td><td>40</td></tr>
+        <tr><td>FFC</td><td>2024</td><td>2024-12-31</td><td>12000</td><td>10</td><td>1200</td><td>200000</td><td>300000</td><td>250000</td><td>1000</td><td>70000</td><td>60000</td><td>50</td><td>100</td></tr></table>"""
+        result = MOD.parse_open_doors_financials(html, ["OGDC", "FFC", "MEBL"])
+        self.assertEqual(result["available_companies"], 2)
+        self.assertEqual(result["companies"]["OGDC"][0]["fiscal_year"], 2025)
+        self.assertEqual(result["companies"]["OGDC"][0]["values"]["net_income"], 80000)
+        self.assertIn("not stated", result["companies"]["OGDC"][0]["unit"])
+        self.assertIn("opendoors.pk", result["companies"]["OGDC"][0]["source_url"])
+        self.assertEqual(result["companies"]["MEBL"], [])
+
+    def test_superx_parser_extracts_explicit_annual_values(self):
+        html = """<table><tr><th>Year</th><th>Earnings per share (Rs)</th><th>Sales</th><th>Gross margin</th><th>Net profit as a share of sales</th><th>Change in earnings per share on the year before</th></tr>
+        <tr><td>Year to 31 Dec 2025</td><td>51.69</td><td>Rs 432.4 bn</td><td>30.2%</td><td>17.0%</td><td>+13.6%</td></tr>
+        <tr><td>Year to 31 Dec 2024</td><td>45.49</td><td>Rs 373.5 bn</td><td>34.1%</td><td>17.3%</td><td>+95.1%</td></tr></table>"""
+        result = MOD.parse_superx_financials(html, "FFC")
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["years_available"], [2024, 2025])
+        latest = result["records"][0]
+        self.assertEqual(latest["fiscal_year"], 2025)
+        self.assertEqual(latest["values"]["sales"], 432400000000)
+        self.assertEqual(latest["values"]["earnings_per_share_rs"], 51.69)
+        self.assertIn("superx.pk", latest["source_url"])
+
+    def test_display_amount_parser_handles_units_and_missing_values(self):
+        self.assertEqual(MOD._display_number("Rs 432.4 bn"), 432400000000)
+        self.assertEqual(MOD._display_number("(1,250.5)"), -1250.5)
+        self.assertEqual(MOD._display_number("17.0%"), 17.0)
+        self.assertIsNone(MOD._display_number("—"))
+
+
 if __name__ == "__main__":
     unittest.main()
