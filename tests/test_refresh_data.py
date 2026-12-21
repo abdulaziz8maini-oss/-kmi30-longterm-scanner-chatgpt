@@ -248,6 +248,8 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertIn("source_facts", result["details"]["roe"])
         self.assertTrue(all(x["source_url"].startswith("https://dps.psx.com.pk/") for x in result["details"]["roe"]["source_facts"]))
         self.assertNotIn("fcf_positive_years_5y", result["values"])
+        self.assertIn("roe", result["scoring_values"])
+        self.assertTrue(result["details"]["roe"]["scoring_eligible"])
 
     def test_secondary_facts_reject_unverified_units_and_mixed_basis(self):
         base = {"fiscal_year": 2025, "period_end": "2025-12-31",
@@ -351,6 +353,31 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertEqual(result["values"]["interest_coverage"], 4.0)
         self.assertEqual(result["details"]["interest_coverage"]["source_facts"][0]["line_item"],
                          "operating_profit")
+
+    def test_collected_checked_metrics_are_display_only_not_scored(self):
+        records = [
+            {"fiscal_year": 2024, "period_end": "2024-12-31",
+             "statement": "balance_sheet", "line_item": "total_equity",
+             "value": 100, "unit": "PKR", "basis": "consolidated",
+             "status": "collected_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "balance_sheet", "line_item": "total_equity",
+             "value": 120, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/2.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "income_statement", "line_item": "profit_after_tax",
+             "value": 24, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/2.pdf"}
+        ]
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertIn("roe", result["values"])
+        self.assertNotIn("roe", result["scoring_values"])
+        self.assertFalse(result["details"]["roe"]["scoring_eligible"])
+        self.assertIn("structural/source checks", result["details"]["roe"]["confidence_note"])
 
 
 if __name__ == "__main__":
