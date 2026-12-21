@@ -9,6 +9,27 @@ SPEC.loader.exec_module(MOD)
 
 
 class ScannerDataTests(unittest.TestCase):
+
+    def test_data_audit_counts_only_applicable_model_metrics(self):
+        stocks = [
+            {"coverage_pct": 43, "ranking_eligible": False, "peer_model": "Non-bank",
+             "metric_details": {"roe": {"available": False}, "net_margin": {"available": True}}},
+            {"coverage_pct": 70, "ranking_eligible": True, "peer_model": "Non-bank",
+             "metric_details": {"roe": {"available": True}, "net_margin": {"available": True}}},
+            {"coverage_pct": None, "ranking_eligible": False, "peer_model": "Investment company",
+             "metric_details": {}},
+        ]
+        audit = MOD.build_data_audit(stocks)
+        self.assertEqual(audit["company_count"], 3)
+        self.assertEqual(audit["ranking_eligible"], 1)
+        self.assertEqual(audit["coverage_buckets"]["40-59%"], 1)
+        self.assertEqual(audit["coverage_buckets"]["70%+"], 1)
+        nonbank = next(x for x in audit["models"] if x["model"] == "Non-bank")
+        roe = next(x for x in nonbank["metrics"] if x["metric"] == "roe")
+        self.assertEqual(roe["applicable"], 2)
+        self.assertEqual(roe["available"], 1)
+        self.assertEqual(roe["coverage_pct"], 50.0)
+
     def test_fractional_percentages_are_normalized(self):
         self.assertAlmostEqual(MOD.norm_pct(0.0545), 5.45)
         self.assertAlmostEqual(MOD.norm_pct(0.6094), 60.94)
