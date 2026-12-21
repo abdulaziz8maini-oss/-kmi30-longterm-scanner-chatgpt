@@ -28,7 +28,7 @@ The primary universe is the provider's KMI-30 constituents endpoint. If that end
 
 ### Commercial banks — separate peer model
 - Profitability (20): ROE, NIM, ROA.
-- Growth (20): 5-year revenue and EPS growth.
+- Growth (20): 5Y revenue/EPS growth when available; otherwise clearly labelled 3Y CAGRs and four-year EPS consistency.
 - Capital adequacy / asset quality (20): CAR, infection/NPL ratio, provision coverage.
 - Efficiency / deposits (15): cost-to-income, CASA, deposit growth.
 - Valuation (15): P/E, P/B, dividend yield.
