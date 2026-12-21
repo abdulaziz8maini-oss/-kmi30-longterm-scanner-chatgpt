@@ -37,7 +37,11 @@ def deep_find(obj, aliases):
     wanted={a.lower() for a in aliases}
     if isinstance(obj,dict):
         for k,v in obj.items():
-            if str(k).lower() in wanted and not isinstance(v,(dict,list)):return v
+            if str(k).lower() in wanted:
+                if not isinstance(v,(dict,list)): return v
+                if isinstance(v,dict):
+                    for vk in ("value","raw","current","ratio","percent","pct","amount","latest"):
+                        if vk in v and not isinstance(v[vk],(dict,list)) and v[vk] is not None:return v[vk]
         for v in obj.values():
             z=deep_find(v,aliases)
             if z is not None:return z
@@ -149,6 +153,14 @@ def main():
     except Exception as e:errors.append("KMI-30 endpoint: "+str(e))
     if len(universe)<20:universe=FALLBACK[:]; universe_source="Fallback list; confirm against latest PSX KMI-30 notice"
     else:universe_source="Provider KMI-30 constituents endpoint"
+    # One screener request supplies broad-market valuation/yield fields when present.
+    screener_map={}
+    try:
+        sr=get("/screener?limit=500")
+        matches=sr.get("matches",[]) if isinstance(sr,dict) else []
+        if isinstance(matches,list):
+            screener_map={str(x.get("symbol","")).upper():x for x in matches if isinstance(x,dict) and x.get("symbol")}
+    except Exception as e:errors.append("Screener endpoint: "+str(e))
     stocks=[]
     for sym,name in universe:
         try:
@@ -171,9 +183,17 @@ def main():
         try:dividends=get(f"/dividends/{sym}")
         except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
         profile=stock if isinstance(stock,dict) else {}
-        sector=pick(profile,"sector","sector_name","industry")
-        fundamentals=norm_stock(sym,profile,financials,dividends)
-        row={"symbol":sym,"name":str(pick(profile,"name","company_name") or name),"sector":sector,"price":num(deep_find(profile,("price","current_price","close","last_price"))),"market_cap":num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"stock":bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote)}}
+        screen=screener_map.get(sym,{})
+        combined={"profile":profile,"screener":screen,"quote":quote}
+        sector=deep_find(combined,("sector","sector_name","industry"))
+        fundamentals=norm_stock(sym,combined,financials,dividends)
+        # Prefer company endpoint values; fill only genuinely missing values from screener.
+        for key,aliases in {
+          "pe":("pe_ttm","pe","pe_ratio"),"dividend_yield":("dividend_yield","yield"),
+          "payout_ratio":("payout_ratio","dividend_payout_ratio")
+        }.items():
+            if fundamentals.get(key) is None:fundamentals[key]=num(deep_find(screen,aliases))
+        row={"symbol":sym,"name":str(deep_find(combined,("name","company_name","company")) or name),"sector":sector,"price":num(deep_find(combined,("price","current_price","close","last_price"))),"market_cap":num(deep_find(combined,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"stock":bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
         score(row)
         sec=(sector or "").lower()
         sector_keys=(
@@ -193,6 +213,6 @@ def main():
         tech=pick(profile,"technicals","technical_indicators")
         row["long_term_trend"]={"trend_context":"See price history / 200-day average if supplied","ema200":num(pick(tech or {},"ema200","sma200")) if isinstance(tech,dict) else None}
         stocks.append(row);time.sleep(.12)
-    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"PSX Lens public API (Data by PSX Lens, psxlens.com); delayed market data; validate financial statements against PSX filings","universe_source":universe_source,"provider_errors":errors[:30],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
+    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed market data; validate financial statements against PSX filings","universe_source":universe_source,"provider_errors":errors[:30],"data_limitations":["PSX Lens documents that balance-sheet line items are not available through its API; ROE, debt/equity and P/B may remain unavailable.","Financial coverage is the proportion of score metrics with sourced values, not an estimate of overall company quality."],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False));print(f"Wrote {len(stocks)} company rows; {len(errors)} source warnings")
 if __name__=="__main__":main()
