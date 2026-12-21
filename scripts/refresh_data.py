@@ -12,7 +12,11 @@ FALLBACK = [
 ("AIRLINK","Air Link Communication Limited"),("ATRL","Attock Refinery Limited"),("CNERGY","Cnergyico PK Limited"),("DGKC","D.G. Khan Cement Company Limited"),("EFERT","Engro Fertilizers Limited"),("ENGROH","Engro Holdings Limited"),("FATIMA","Fatima Fertilizer Company Limited"),("FCCL","Fauji Cement Company Limited"),("FFC","Fauji Fertilizer Company Limited"),("FFL","Fauji Foods Limited"),("GHNI","Ghandhara Industries Limited"),("HUBC","The Hub Power Company Limited"),("LUCK","Lucky Cement Limited"),("MARI","Mari Energies Limited"),("MEBL","Meezan Bank Limited"),("MLCF","Maple Leaf Cement Factory Limited"),("MTL","Millat Tractors Limited"),("NCPL","Nishat Chunian Power Limited"),("NML","Nishat Mills Limited"),("NRL","National Refinery Limited"),("OGDC","Oil & Gas Development Company Limited"),("PAEL","Pak Elektron Limited"),("PIBTL","Pakistan International Bulk Terminal"),("PPL","Pakistan Petroleum Limited"),("PRL","Pakistan Refinery Limited"),("PSO","Pakistan State Oil Company Limited"),("SAZEW","Sazgar Engineering Works Limited"),("SEARL","The Searle Company Limited"),("SNGP","Sui Northern Gas Pipelines Limited"),("SYS","Systems Limited")]
 S=requests.Session(); S.headers.update({"User-Agent":"KMI30-LongTerm-Research/3.0","Accept":"application/json"})
 def get(path):
-    r=S.get(BASE+path,timeout=30); r.raise_for_status(); return r.json()
+    r=S.get(BASE+path,timeout=30); r.raise_for_status()
+    body=r.json()
+    if isinstance(body,dict) and (body.get("error") or body.get("detail")) and not any(k in body for k in ("data","result","results")):
+        raise ValueError(str(body.get("error") or body.get("detail"))[:240])
+    return body
 def num(v):
     try:
         if v is None or v=="" or str(v).lower() in ("n/a","null","-","none"): return None
@@ -59,12 +63,12 @@ def norm_stock(symbol, stock, financials, dividends):
     def m(*keys):return num(deep_find(src,keys))
     # Common ratios from provider; names deliberately explicit to avoid ambiguous calculations.
     f={
-      "roe":m("roe","return_on_equity"),"net_margin":m("net_margin","net_profit_margin"),"roa":m("roa","return_on_assets"),
-      "revenue_cagr_5y":m("revenue_cagr_5y","sales_growth_5y","revenue_growth_5y"),"eps_cagr_5y":m("eps_cagr_5y","eps_growth_5y"),
+      "roe":m("roe","return_on_equity","roe_pct","return_on_equity_pct"),"net_margin":m("net_margin","net_profit_margin","net_margin_pct"),"roa":m("roa","return_on_assets","roa_pct"),
+      "revenue_cagr_5y":m("revenue_cagr_5y","sales_growth_5y","revenue_growth_5y","revenue_growth_5y_pct"),"eps_cagr_5y":m("eps_cagr_5y","eps_growth_5y","eps_growth_5y_pct"),
       "positive_eps_years_5y":m("positive_eps_years_5y"),"debt_to_equity":m("debt_to_equity","de_ratio"),
       "interest_coverage":m("interest_coverage","interest_coverage_ratio"),"current_ratio":m("current_ratio"),
       "fcf_positive_years_5y":m("fcf_positive_years_5y","positive_fcf_years_5y"),"fcf_to_net_income":m("fcf_to_net_income","fcf_net_income_ratio"),
-      "pe":m("pe","pe_ratio","trailing_pe"),"pb":m("pb","pb_ratio","price_to_book"),"ev_ebitda":m("ev_ebitda","ev_to_ebitda"),"dividend_yield":m("dividend_yield","dividend_yield_pct","yield"),
+      "pe":m("pe","pe_ratio","trailing_pe","pe_ttm"),"pb":m("pb","pb_ratio","price_to_book","pb_mrq"),"ev_ebitda":m("ev_ebitda","ev_to_ebitda"),"dividend_yield":m("dividend_yield","dividend_yield_pct","yield","dividend_yield_ttm"),
       "dividend_years_5y":m("dividend_years_5y","dividend_consistency_5y"),"payout_ratio":m("payout_ratio","dividend_payout_ratio"),
       # Banking-specific metrics; only used for bank sector peer model.
       "capital_adequacy_ratio":m("capital_adequacy_ratio","car","capital_adequacy"),"infection_ratio":m("infection_ratio","non_performing_loans_ratio","npl_ratio"),
@@ -148,16 +152,28 @@ def main():
     stocks=[]
     for sym,name in universe:
         try:
-            stock=get(f"/stocks/{sym}"); stock=unwrap(stock)
-        except Exception as e:stock={};errors.append(f"{sym} stock: {e}")
+            stock=get(f"/stocks/{sym}")
+            stock=unwrap(stock)
+            if not isinstance(stock,dict) or not stock:
+                raise ValueError("empty stock payload")
+        except Exception as primary_error:
+            try:
+                stock=unwrap(get(f"/companies/{sym}"))
+            except Exception as fallback_error:
+                stock={}
+                errors.append(f"{sym} profile: stocks endpoint: {primary_error}; companies endpoint: {fallback_error}")
         try:financials=get(f"/financials/{sym}")
         except Exception as e:financials={};errors.append(f"{sym} financials: {e}")
+        try:quote=unwrap(get(f"/quotes/{sym}"))
+        except Exception as e:quote={};errors.append(f"{sym} quote: {e}")
+        if isinstance(stock,dict) and isinstance(quote,dict):
+            stock={**quote,**stock}
         try:dividends=get(f"/dividends/{sym}")
         except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
         profile=stock if isinstance(stock,dict) else {}
         sector=pick(profile,"sector","sector_name","industry")
         fundamentals=norm_stock(sym,profile,financials,dividends)
-        row={"symbol":sym,"name":str(pick(profile,"name","company_name") or name),"sector":sector,"price":num(pick(profile,"price","current_price","close")),"market_cap":num(pick(profile,"market_cap","market_capitalization")),"fundamentals":fundamentals,"source_records":{"stock":bool(profile),"financials":bool(financials),"dividends":bool(dividends)}}
+        row={"symbol":sym,"name":str(pick(profile,"name","company_name") or name),"sector":sector,"price":num(deep_find(profile,("price","current_price","close","last_price"))),"market_cap":num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"stock":bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote)}}
         score(row)
         sec=(sector or "").lower()
         sector_keys=(
@@ -177,6 +193,6 @@ def main():
         tech=pick(profile,"technicals","technical_indicators")
         row["long_term_trend"]={"trend_context":"See price history / 200-day average if supplied","ema200":num(pick(tech or {},"ema200","sma200")) if isinstance(tech,dict) else None}
         stocks.append(row);time.sleep(.12)
-    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"PSX Lens documented public API endpoints (schema-dependent; validate against PSX filings)","universe_source":universe_source,"provider_errors":errors[:30],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
+    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"PSX Lens public API (Data by PSX Lens, psxlens.com); delayed market data; validate financial statements against PSX filings","universe_source":universe_source,"provider_errors":errors[:30],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False));print(f"Wrote {len(stocks)} company rows; {len(errors)} source warnings")
 if __name__=="__main__":main()
