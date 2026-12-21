@@ -44,11 +44,22 @@ class ScannerDataTests(unittest.TestCase):
         self.assertEqual(row["signal"], "INSUFFICIENT DATA")
 
     def test_price_history_without_full_year_does_not_claim_one_year_return(self):
-        bars = [{"date": f"2026-01-{day:02d}", "close": 100 + day, "adjusted_close": 100 + day}
+        bars = [{"trade_date": f"2026-01-{day:02d}", "close": 100 + day, "adjusted_close": 100 + day}
                 for day in range(1, 29)]
         trend = MOD.trend_from_bars(bars)
         self.assertIsNone(trend["return_1y_pct"])
         self.assertEqual(trend["observations"], 28)
+        self.assertIsNone(trend["ema200"])
+
+    def test_ema200_requires_at_least_200_price_observations(self):
+        import datetime
+        start = datetime.date(2025, 1, 1)
+        bars = [{"trade_date": (start + datetime.timedelta(days=i)).isoformat(),
+                 "close": 100 + i * 0.1, "adjusted_close": 100 + i * 0.1}
+                for i in range(250)]
+        trend = MOD.trend_from_bars(bars)
+        self.assertIsNotNone(trend["ema200"])
+        self.assertEqual(trend["observations"], 250)
 
 
 if __name__ == "__main__":
