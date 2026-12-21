@@ -81,6 +81,12 @@ class ScannerDataTests(unittest.TestCase):
         self.assertIsNone(row["score"])
         self.assertEqual(row["signal"], "INSUFFICIENT DATA")
 
+    def test_provider_ema200_is_used_when_available(self):
+        research = {"technicals": {"moving_averages": {"ema": [
+            {"period": 20, "value": 110.0}, {"period": 200, "value": 95.5}
+        ]}}}
+        self.assertAlmostEqual(MOD.provider_ema200(research), 95.5)
+
     def test_price_history_without_full_year_does_not_claim_one_year_return(self):
         bars = [{"trade_date": f"2026-01-{day:02d}", "close": 100 + day, "adjusted_close": 100 + day}
                 for day in range(1, 29)]
