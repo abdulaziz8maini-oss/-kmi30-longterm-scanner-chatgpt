@@ -94,6 +94,14 @@ def find_section(obj,names):
             if found is not None:return found
     return None
 
+
+def shape_summary(obj,depth=3):
+    """Compact response-shape diagnostic; logs keys and list sizes, never full payloads."""
+    if depth<=0:return type(obj).__name__
+    if isinstance(obj,dict):return {str(k):shape_summary(v,depth-1) for k,v in list(obj.items())[:35]}
+    if isinstance(obj,list):return {"list_length":len(obj),"first":shape_summary(obj[0],depth-1) if obj else None}
+    return type(obj).__name__
+
 def all_dict_rows(obj):
     out=[]
     if isinstance(obj,dict):
@@ -312,6 +320,8 @@ def main():
         combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"screener":screen,"quote":quote}
         sector=deep_find(profile,("sector","sector_name","industry")) or deep_find(research,("sector","sector_name","industry"))
         fundamentals=norm_stock(sym,combined,financials,dividends)
+        if sym in ("FFC","MEBL"):
+            print("RESEARCH SCHEMA",sym,json.dumps({"research":shape_summary(research),"profile":shape_summary(profile),"financials":shape_summary(financials),"dividends":shape_summary(dividends),"quote":shape_summary(quote),"fundamentals":fundamentals},ensure_ascii=False)[:12000])
         # Screener fallbacks are normalized to percentage points too.
         for key,aliases in {
           "pe":("pe_ttm","pe","pe_ratio"),"dividend_yield":("dividend_yield","yield"),
@@ -362,6 +372,9 @@ def main():
     research_count=sum(bool(x.get("source_records",{}).get("research_package")) for x in stocks)
     ranked=sum(bool(x.get("ranking_eligible")) for x in stocks)
     screen=sum(bool(x.get("source_records",{}).get("screener")) for x in stocks)
+    metric_keys=sorted({k for x in stocks for k in x.get("fundamentals",{})})
+    metric_counts={k:sum(x.get("fundamentals",{}).get(k) is not None for x in stocks) for k in metric_keys}
     print(f"Wrote {len(stocks)} company rows; average metric coverage={avg}%; research packages={research_count}; profile records={prof}; ranking-eligible={ranked}; screener records={screen}; source warnings={len(errors)}")
+    print("METRIC AVAILABILITY:",json.dumps(metric_counts,sort_keys=True))
     for warning in errors[:12]:print("SOURCE WARNING:",warning)
 if __name__=="__main__":main()
