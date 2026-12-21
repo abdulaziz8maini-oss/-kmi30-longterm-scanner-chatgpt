@@ -306,7 +306,7 @@ if __name__ == "__main__":
         lines = ["symbol,sector,statement,line_item,reported_label,period_end,period_type,fiscal_year,basis,value,unit,currency,status,checks_passed,document_id,source_url,page,published_on,retrieved_on"]
         for year in range(2020, 2026):
             lines.append(f"FFC,Fertilizer,income_statement,revenue,Revenue,{year}-12-31,annual,{year},consolidated,{100 * (1.1 ** (year-2020))},PKR,PKR,admitted_checked,source_structure,psx:{year},https://dps.psx.com.pk/download/document/{year}.pdf,10,2026-04-01,2026-10-01")
-        result = MOD.parse_secondary_facts("\\n".join(lines), ["FFC"])
+        result = MOD.parse_secondary_facts("\n".join(lines), ["FFC"])
         company = result["companies"]["FFC"]
         self.assertEqual(company["years_available"], list(range(2020, 2026)))
         derived = MOD.derive_fundamentals_from_secondary(company)
