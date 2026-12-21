@@ -5,7 +5,7 @@
       "base_url": "https://psxdata-api.fastapicloud.dev",
       "docs": "https://psxdata.mintlify.app",
       "status": "available",
-      "retrieved_at": "2026-12-21T14:40:01+00:00",
+      "retrieved_at": "2026-12-21T14:40:13+00:00",
       "kmi30_count": 30,
       "screener_count": 760,
       "report_link_companies": 0,
@@ -14,7 +14,7 @@
     "superx": {
       "source": "SuperX",
       "status": "unavailable",
-      "retrieved_at": "2026-12-21T14:40:01+00:00",
+      "retrieved_at": "2026-12-21T14:40:12+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -28,7 +28,7 @@
       "source": "Open Doors for All",
       "url": "https://opendoors.pk/financials/",
       "status": "no_data",
-      "retrieved_at": "2026-12-21T14:39:58+00:00",
+      "retrieved_at": "2026-12-21T14:40:10+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -38,7 +38,7 @@
       "source": "pyPSX Trading API",
       "docs": "https://docs.pypsx.com/data-coverage/",
       "status": "requires_credentials",
-      "retrieved_at": "2026-12-21T14:40:01+00:00",
+      "retrieved_at": "2026-12-21T14:40:13+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -50,7 +50,7 @@
     "facts_url": "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv",
     "license_note": "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights",
     "status": "available",
-    "retrieved_at": "2026-12-21T14:39:56+00:00",
+    "retrieved_at": "2026-12-21T14:40:08+00:00",
     "available_companies": 12,
     "company_count": 30,
     "record_count": 752,
@@ -296,7 +296,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-21T14:39:08+00:00",
+  "updated_at": "2026-12-21T14:39:17+00:00",
   "market_date": "2026-12-21",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
@@ -428,7 +428,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -1653,7 +1653,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 27,
@@ -1931,7 +1931,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 32.0,
@@ -2811,7 +2811,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -3115,7 +3115,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -3397,7 +3397,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 20.0,
@@ -3720,7 +3720,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": null,
@@ -3909,7 +3909,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 29.0,
@@ -4190,7 +4190,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 30.0,
@@ -4471,7 +4471,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 21.0,
@@ -6263,7 +6263,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 23,
@@ -6544,7 +6544,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 17.0,
@@ -7911,7 +7911,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 32.0,
@@ -8193,7 +8193,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -8470,7 +8470,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 18,
@@ -13961,7 +13961,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 18.0,
@@ -15707,7 +15707,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 37,
@@ -15984,7 +15984,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 24,
@@ -16390,7 +16390,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 13.0,
@@ -16833,7 +16833,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -17116,7 +17116,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 9.0,
@@ -18677,7 +18677,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 7,
@@ -18949,7 +18949,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 31,
@@ -19226,7 +19226,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 14.0,
@@ -19507,7 +19507,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -19788,7 +19788,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 11.0,
@@ -21205,7 +21205,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 11,
@@ -21477,7 +21477,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -21754,7 +21754,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 5.0,
@@ -22026,7 +22026,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T14:39:08+00:00"
+        "checked_at": "2026-12-21T14:39:17+00:00"
       },
       "score": null,
       "raw_score": 19,
