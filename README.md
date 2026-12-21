@@ -34,7 +34,7 @@ The primary universe is the provider's KMI-30 constituents endpoint. If that end
 - Valuation (15): P/E, P/B, dividend yield.
 - Shareholder returns (10): dividend consistency and payout ratio.
 
-Only actual commercial-bank sectors use the bank model. Investment holding companies and securities companies are not classified as commercial banks merely because their sector label contains the word "investment". Banks are not scored with industrial debt/equity, current-ratio or FCF assumptions.
+Only actual commercial-bank sectors use the bank model. Investment holding companies and securities companies are kept out of both the bank and generic industrial models until a suitable NAV/holding-company peer model is implemented; they remain unranked rather than receiving an unsuitable score. Banks are not scored with industrial debt/equity, current-ratio or FCF assumptions.
 
 ## Score and coverage interpretation
 - Metric percentages expressed as fractions by the provider are normalized to percentage points before scoring (for example, 0.0545 yield becomes 5.45%).
@@ -43,7 +43,7 @@ Only actual commercial-bank sectors use the bank model. Investment holding compa
 - 60–69% coverage is partial; 70%+ is stronger data coverage. A 75+ score with at least 60% coverage is a **HIGH QUALITY CANDIDATE**, not an automatic buy.
 - A missing metric is not the same as a zero metric. Missing values reduce coverage; a sourced metric that fails a threshold can receive zero points while still counting as available.
 - Non-positive P/E/P/B/EV-EBITDA values do not receive valuation points.
-- CAGR is not calculated by skipping negative EPS years; the positive-EPS-years count is separate.
+- Five-year CAGR is only calculated when six annual observations are available (five year-to-year intervals) and every included value is positive. The positive-EPS-years count is separate.
 
 ## Long-term price context
 The research package's historical bars are used, where supplied, to calculate EMA200, price versus EMA200, 1-year return, 5-year CAGR and 1-year maximum drawdown. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
