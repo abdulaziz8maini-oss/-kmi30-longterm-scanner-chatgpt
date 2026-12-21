@@ -7,9 +7,8 @@ on:
       - ".github/workflows/refresh.yml"
   workflow_dispatch:
   schedule:
-    # 11:30 and 15:30 Pakistan time (UTC+5), weekdays
-    - cron: "30 6 * * 1-5"
-    - cron: "30 10 * * 1-5"
+    # 16:15 Pakistan time (UTC+5), after the PSX end-of-day data publication window
+    - cron: "15 11 * * 1-5"
 permissions:
   contents: write
 concurrency:
