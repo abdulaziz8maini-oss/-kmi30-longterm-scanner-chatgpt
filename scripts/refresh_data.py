@@ -186,12 +186,18 @@ def trend_from_bars(bars):
         prior=next((x for x in rows if x[0][:10]>=cutoff),None)
         return (adj_latest/prior[2]-1)*100 if prior and prior[2] and prior[2]>0 else None
     one=period_return(365);five=period_return(365*5)
-    recent=[x[2] for x in rows if not re.match(r"^20\d\d-\d\d-\d\d",x[0]) or x[0][:10]>= (dt.date.today()-dt.timedelta(days=365)).isoformat()]
-    peak=None;dd=0.0
-    for v in recent:
-        peak=v if peak is None else max(peak,v)
-        if peak:dd=min(dd,(v/peak-1)*100)
-    return {"ema200":round(ema,4) if ema is not None else None,"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2),"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
+    recent=[]
+    if re.match(r"^20\d\d-\d\d-\d\d",rows[-1][0]) and re.match(r"^20\d\d-\d\d-\d\d",rows[0][0]):
+        last_date=dt.date.fromisoformat(rows[-1][0][:10]);first_date=dt.date.fromisoformat(rows[0][0][:10])
+        if first_date<=last_date-dt.timedelta(days=335):
+            recent=[x[2] for x in rows if x[0][:10]>= (last_date-dt.timedelta(days=365)).isoformat()]
+    peak=None;dd=None
+    if recent:
+        dd=0.0
+        for v in recent:
+            peak=v if peak is None else max(peak,v)
+            if peak:dd=min(dd,(v/peak-1)*100)
+    return {"ema200":round(ema,4) if ema is not None else None,"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2) if dd is not None else None,"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
 
 def cagr(series):
     # Do not skip loss-making years: doing so would manufacture a misleading CAGR.
@@ -422,6 +428,11 @@ def main():
             except Exception as e:quote={};errors.append(f"{sym} quote: {e}")
             try:dividends=get(f"/dividends/{sym}")
             except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
+        try:
+            price_history=get(f"/prices/{sym}?range=5Y")
+        except Exception as e:
+            price_history={}
+            errors.append(f"{sym} 5Y price window: {e}")
         screen=screener_map.get(sym,{})
         combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"screener":screen,"quote":quote}
         sector=deep_find(profile,("sector","sector_name","industry")) or deep_find(research,("sector","sector_name","industry"))
@@ -437,7 +448,7 @@ def main():
         current_price=num(deep_find(quote,("price","current_price","close","last_price"))) or num(deep_find(profile,("price","current_price","close","last_price")))
         market_cap=num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))) or num(deep_find(research,("market_cap","market_capitalization","market_cap_rs")))
         company_name=deep_find(profile,("name","company_name","company")) or deep_find(research,("name","company_name")) or name
-        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"price_history":bool(price_history),"screener":bool(screen)}}
         freshness=find_section(research,("freshness","data_freshness")) if research else None
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
@@ -475,8 +486,16 @@ def main():
                 row["sector_context_metrics"]["metrics"]={k:fundamentals.get(k) for k in keys}
                 break
         # Price history is context only and never adds to the fundamental quality score.
-        bars=price_bars(research) if research else []
+        bars=price_bars(price_history) or (price_bars(research) if research else [])
         trend=trend_from_bars(bars)
+        window=find_section(price_history,("window",)) if isinstance(price_history,dict) else None
+        if isinstance(window,dict):
+            window_open=num(pick(window,"open","from_open"))
+            window_close=num(pick(window,"close","last_close"))
+            window_change=num(pick(window,"change_pct","change_percent","pct_change"))
+            if window_change is None and window_open and window_close:
+                window_change=(window_close/window_open-1)*100
+            row["price_window_5y"]={"from":pick(window,"from","date_from","start_date"),"to":pick(window,"to","date_to","end_date"),"open":window_open,"close":window_close,"high":num(pick(window,"high")),"low":num(pick(window,"low")),"change_pct":round(window_change,2) if window_change is not None else None}
         if trend.get("ema200") is None:
             provider_ema=provider_ema200(research)
             if provider_ema is not None:
