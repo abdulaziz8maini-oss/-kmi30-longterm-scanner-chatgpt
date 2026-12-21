@@ -205,10 +205,6 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertIn("Fauji+Fertilizer+Company+Limited", get_mock.call_args.args[0])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_secondary_psx_facts_derive_only_verified_same_basis_ratios(self):
         records = []
         rows = {
@@ -217,14 +213,14 @@ if __name__ == "__main__":
                                   "total_current_assets": 180, "total_current_liabilities": 90,
                                   "short_term_borrowings": 20, "long_term_borrowings": 30},
                 "income_statement": {"profit_after_tax": 30, "revenue": 200,
-                                     "profit_before_tax": 40, "finance_cost": -5},
+                                     "profit_before_tax": 40, "operating_profit": 30, "finance_cost": -5},
                 "cash_flow": {"operating_cash_flow": 50, "capital_expenditure": -20}},
             2025: {
                 "balance_sheet": {"total_equity": 220, "total_assets": 550,
                                   "total_current_assets": 210, "total_current_liabilities": 100,
                                   "short_term_borrowings": 25, "long_term_borrowings": 35},
                 "income_statement": {"profit_after_tax": 36, "revenue": 240,
-                                     "profit_before_tax": 50, "finance_cost": -4},
+                                     "profit_before_tax": 50, "operating_profit": 36, "finance_cost": -4},
                 "cash_flow": {"operating_cash_flow": 60, "capital_expenditure": -25}}
         }
         for year, sections in rows.items():
@@ -245,7 +241,9 @@ if __name__ == "__main__":
         self.assertAlmostEqual(result["values"]["roa"], 36 / 525 * 100, places=3)
         self.assertAlmostEqual(result["values"]["current_ratio"], 2.1, places=3)
         self.assertAlmostEqual(result["values"]["debt_to_equity"], 60 / 220, places=3)
-        self.assertAlmostEqual(result["values"]["interest_coverage"], 13.5, places=3)
+        self.assertAlmostEqual(result["values"]["interest_coverage"], 9.0, places=3)
+        self.assertEqual(result["details"]["interest_coverage"]["formula"],
+                         "reported operating_profit / absolute(finance_cost expense)")
         self.assertAlmostEqual(result["values"]["fcf_to_net_income"], 35 / 36, places=3)
         self.assertIn("source_facts", result["details"]["roe"])
         self.assertTrue(all(x["source_url"].startswith("https://dps.psx.com.pk/") for x in result["details"]["roe"]["source_facts"]))
@@ -311,3 +309,49 @@ if __name__ == "__main__":
         self.assertEqual(company["years_available"], list(range(2020, 2026)))
         derived = MOD.derive_fundamentals_from_secondary(company)
         self.assertAlmostEqual(derived["values"]["revenue_cagr_5y"], 10.0, places=5)
+
+
+    def test_interest_coverage_is_not_inferred_from_profit_before_tax(self):
+        records = [
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "income_statement", "line_item": "profit_before_tax",
+             "value": 100, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "income_statement", "line_item": "finance_cost",
+             "value": -10, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"}
+        ]
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertNotIn("interest_coverage", result["values"])
+
+    def test_interest_coverage_uses_reported_operating_profit_not_pbt(self):
+        records = [
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "income_statement", "line_item": "profit_before_tax",
+             "value": 100, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "income_statement", "line_item": "operating_profit",
+             "value": 40, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31",
+             "statement": "income_statement", "line_item": "finance_cost",
+             "value": -10, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked",
+             "source_url": "https://dps.psx.com.pk/download/document/1.pdf"}
+        ]
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertEqual(result["values"]["interest_coverage"], 4.0)
+        self.assertEqual(result["details"]["interest_coverage"]["source_facts"][0]["line_item"],
+                         "operating_profit")
+
+
+if __name__ == "__main__":
+    unittest.main()
