@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """KMI-30 long-horizon research data refresh. Never fabricates unavailable fundamentals."""
-import json, time, datetime as dt, re
+import json, time, datetime as dt, re, csv, io
 from pathlib import Path
 import requests
 
@@ -411,6 +411,110 @@ def build_data_audit(stocks):
             "ranking_eligible":sum(bool(x.get("ranking_eligible")) for x in stocks),
             "coverage_buckets":buckets,"models":model_output}
 
+
+
+# Optional secondary filing dataset. Kept separate from primary fundamentals and scoring.
+SECONDARY_FACTS_URL = "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv"
+SECONDARY_DATASET_URL = "https://github.com/wasayijaz/psx-financials"
+SECONDARY_LICENSE = "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights"
+SECONDARY_STATUS_PRIORITY = {"admitted_checked": 2, "collected_checked": 1}
+
+def parse_secondary_facts(csv_text, symbols, max_years=5):
+    """Parse source-linked annual facts without mixing bases or changing primary scores."""
+    allowed = {str(x).upper() for x in symbols}
+    grouped = {}
+    reader = csv.DictReader(io.StringIO(csv_text))
+    required = {"symbol", "statement", "line_item", "period_end", "period_type",
+                "fiscal_year", "basis", "value", "unit", "status", "source_url"}
+    if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+        raise ValueError("Secondary facts CSV schema is missing required columns")
+    for raw in reader:
+        symbol = str(raw.get("symbol") or "").upper()
+        if symbol not in allowed or str(raw.get("period_type") or "").lower() != "annual":
+            continue
+        try:
+            year = int(raw.get("fiscal_year") or str(raw.get("period_end") or "")[:4])
+            value = float(str(raw.get("value") or "").replace(",", ""))
+        except (TypeError, ValueError):
+            continue
+        if not (1900 <= year <= 2100) or not raw.get("line_item") or not raw.get("basis"):
+            continue
+        basis = str(raw["basis"]).lower()
+        key = (symbol, basis, str(raw.get("period_end") or ""), str(raw.get("statement") or ""),
+               str(raw.get("line_item") or ""))
+        row = {
+            "statement": str(raw.get("statement") or ""),
+            "line_item": str(raw.get("line_item") or ""),
+            "reported_label": str(raw.get("reported_label") or raw.get("line_item") or ""),
+            "period_end": str(raw.get("period_end") or ""),
+            "fiscal_year": year,
+            "basis": basis,
+            "value": value,
+            "unit": str(raw.get("unit") or ""),
+            "currency": str(raw.get("currency") or ""),
+            "status": str(raw.get("status") or "unverified"),
+            "checks_passed": str(raw.get("checks_passed") or ""),
+            "document_id": str(raw.get("document_id") or ""),
+            "source_url": str(raw.get("source_url") or ""),
+            "page": str(raw.get("page") or ""),
+            "published_on": str(raw.get("published_on") or ""),
+            "retrieved_on": str(raw.get("retrieved_on") or "")
+        }
+        previous = grouped.setdefault(symbol, {}).setdefault(basis, {}).get(key)
+        if previous is None or SECONDARY_STATUS_PRIORITY.get(row["status"], 0) > SECONDARY_STATUS_PRIORITY.get(previous["status"], 0):
+            grouped[symbol][basis][key] = row
+
+    companies = {}
+    total_records = 0
+    for symbol in sorted(allowed):
+        basis_groups = grouped.get(symbol, {})
+        candidates = []
+        for basis, facts in basis_groups.items():
+            years = {v["fiscal_year"] for v in facts.values()}
+            latest = max(years) if years else 0
+            priority = 1 if basis == "consolidated" else 0
+            candidates.append((len(years), latest, priority, basis, facts))
+        if not candidates:
+            companies[symbol] = {"status": "no_data", "basis": None, "years_available": [],
+                                 "latest_period": None, "record_count": 0, "records": []}
+            continue
+        _, _, _, basis, facts = max(candidates, key=lambda x: (x[0], x[1], x[2]))
+        all_years = sorted({v["fiscal_year"] for v in facts.values()}, reverse=True)
+        selected_years = set(all_years[:max_years])
+        records = [v for v in facts.values() if v["fiscal_year"] in selected_years]
+        records.sort(key=lambda x: (x["fiscal_year"], x["statement"], x["line_item"]))
+        total_records += len(records)
+        companies[symbol] = {
+            "status": "available", "basis": basis, "years_available": sorted(selected_years),
+            "latest_period": max((x["period_end"] for x in records), default=None),
+            "record_count": len(records), "records": records
+        }
+    available = sum(x["status"] == "available" for x in companies.values())
+    return {"source": SECONDARY_DATASET_URL, "facts_url": SECONDARY_FACTS_URL,
+            "license_note": SECONDARY_LICENSE, "status": "available",
+            "available_companies": available, "company_count": len(allowed),
+            "record_count": total_records, "companies": companies}
+
+
+def load_secondary_financials(symbols):
+    """Download the public CSV once per refresh; failure never blocks primary data."""
+    try:
+        response = S.get(SECONDARY_FACTS_URL, timeout=45)
+        response.raise_for_status()
+        result = parse_secondary_facts(response.text, symbols)
+        result["retrieved_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        return result
+    except Exception as exc:
+        return {"source": SECONDARY_DATASET_URL, "facts_url": SECONDARY_FACTS_URL,
+                "license_note": SECONDARY_LICENSE, "status": "unavailable",
+                "error": str(exc)[:300], "available_companies": 0,
+                "company_count": len(symbols), "record_count": 0,
+                "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "companies": {str(x).upper(): {"status": "unavailable", "basis": None,
+                    "years_available": [], "latest_period": None, "record_count": 0, "records": []}
+                    for x in symbols}}
+
+
 def main():
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); universe=[]; errors=[]
     # Official PSX index feed if exposed by provider; otherwise clearly identify fallback.
@@ -534,8 +638,11 @@ def main():
         trend["trend_context"]="Historical price context; not a buy/sell signal"
         row["long_term_trend"]=trend
         stocks.append(row);time.sleep(0.7)
+    secondary_data=load_secondary_financials([x["symbol"] for x in stocks])
+    for row in stocks:
+        row["secondary_financials"]=secondary_data.get("companies",{}).get(row["symbol"],{"status":"no_data","basis":None,"years_available":[],"latest_period":None,"record_count":0,"records":[]})
     data_audit=build_data_audit(stocks)
-    payload={"data_audit":data_audit,"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
+    payload={"secondary_financials":{"source":secondary_data.get("source"),"facts_url":secondary_data.get("facts_url"),"license_note":secondary_data.get("license_note"),"status":secondary_data.get("status"),"retrieved_at":secondary_data.get("retrieved_at"),"available_companies":secondary_data.get("available_companies",0),"company_count":secondary_data.get("company_count",len(stocks)),"record_count":secondary_data.get("record_count",0),"error":secondary_data.get("error")},"data_audit":data_audit,"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
     coverage_values=[x.get("coverage_pct") for x in stocks if isinstance(x.get("coverage_pct"),(int,float))]
     avg=round(sum(coverage_values)/len(coverage_values),1) if coverage_values else 0
