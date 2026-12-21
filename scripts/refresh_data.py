@@ -12,11 +12,30 @@ FALLBACK = [
 ("AIRLINK","Air Link Communication Limited"),("ATRL","Attock Refinery Limited"),("CNERGY","Cnergyico PK Limited"),("DGKC","D.G. Khan Cement Company Limited"),("EFERT","Engro Fertilizers Limited"),("ENGROH","Engro Holdings Limited"),("FATIMA","Fatima Fertilizer Company Limited"),("FCCL","Fauji Cement Company Limited"),("FFC","Fauji Fertilizer Company Limited"),("FFL","Fauji Foods Limited"),("GHNI","Ghandhara Industries Limited"),("HUBC","The Hub Power Company Limited"),("LUCK","Lucky Cement Limited"),("MARI","Mari Energies Limited"),("MEBL","Meezan Bank Limited"),("MLCF","Maple Leaf Cement Factory Limited"),("MTL","Millat Tractors Limited"),("NCPL","Nishat Chunian Power Limited"),("NML","Nishat Mills Limited"),("NRL","National Refinery Limited"),("OGDC","Oil & Gas Development Company Limited"),("PAEL","Pak Elektron Limited"),("PIBTL","Pakistan International Bulk Terminal"),("PPL","Pakistan Petroleum Limited"),("PRL","Pakistan Refinery Limited"),("PSO","Pakistan State Oil Company Limited"),("SAZEW","Sazgar Engineering Works Limited"),("SEARL","The Searle Company Limited"),("SNGP","Sui Northern Gas Pipelines Limited"),("SYS","Systems Limited")]
 S=requests.Session(); S.headers.update({"User-Agent":"KMI30-LongTerm-Research/3.0","Accept":"application/json"})
 def get(path):
-    r=S.get(BASE+path,timeout=30); r.raise_for_status()
-    body=r.json()
-    if isinstance(body,dict) and (body.get("error") or body.get("detail")) and not any(k in body for k in ("data","result","results")):
-        raise ValueError(str(body.get("error") or body.get("detail"))[:240])
-    return body
+    # Respect provider rate limits instead of silently losing later symbols.
+    last=None
+    for attempt in range(6):
+        try:
+            r=S.get(BASE+path,timeout=40)
+            if r.status_code == 429 or r.status_code in (500,502,503,504):
+                retry=r.headers.get("Retry-After")
+                try: wait=max(2.0,float(retry)) if retry else min(45.0,2.0*(2**attempt))
+                except Exception: wait=min(45.0,2.0*(2**attempt))
+                last=RuntimeError(f"HTTP {r.status_code} for {path}; retry in {wait:g}s")
+                if attempt < 5:
+                    time.sleep(wait); continue
+            r.raise_for_status()
+            body=r.json()
+            if isinstance(body,dict) and (body.get("error") or body.get("detail")) and not any(k in body for k in ("data","result","results")):
+                raise ValueError(str(body.get("error") or body.get("detail"))[:240])
+            time.sleep(0.7)
+            return body
+        except requests.RequestException as e:
+            last=e
+            if attempt < 5:
+                time.sleep(min(45.0,2.0*(2**attempt))); continue
+            raise
+    raise last or RuntimeError(f"Request failed: {path}")
 def num(v):
     try:
         if v is None or v=="" or str(v).lower() in ("n/a","null","-","none"): return None
@@ -212,7 +231,7 @@ def main():
         # No 200-day technical indicator is part of the quality score.
         tech=pick(profile,"technicals","technical_indicators")
         row["long_term_trend"]={"trend_context":"See price history / 200-day average if supplied","ema200":num(pick(tech or {},"ema200","sma200")) if isinstance(tech,dict) else None}
-        stocks.append(row);time.sleep(.12)
+        stocks.append(row);time.sleep(1.0)
     payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed market data; validate financial statements against PSX filings","universe_source":universe_source,"provider_errors":errors[:30],"data_limitations":["PSX Lens documents that balance-sheet line items are not available through its API; ROE, debt/equity and P/B may remain unavailable.","Financial coverage is the proportion of score metrics with sourced values, not an estimate of overall company quality."],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
     avg=round(sum(x.get("coverage_pct",0) for x in stocks)/len(stocks),1) if stocks else 0
