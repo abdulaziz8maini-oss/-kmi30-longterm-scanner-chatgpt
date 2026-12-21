@@ -66,7 +66,7 @@
         "sector_median_dividend_yield": 4.206922145045865,
         "dividend_yield_premium_pct": 5.84,
         "earnings_growth_pct": 42.66,
-        "sector_median_earnings_growth_pct": 32.0,
+        "sector_median_earnings_growth_pct": 32,
         "earnings_growth_gap_pp": 10.66
       },
       "source_records": {
@@ -98,24 +98,24 @@
         "earnings_growth_gap_pp": 10.66
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 7.51,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 414875439.79999995,
         "median_value_traded_50d": 428881181.55,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 14.0,
+        "price_percentile_1y": 14,
         "volatility_percentile_1y": 5.6,
         "rsi_percentile_1y": 1.6,
         "distance_from_52w_high_pct": -18.84,
@@ -126,7 +126,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "mixed",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -135,7 +135,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 23.0,
+      "raw_score": 23,
       "available_weight": 41,
       "coverage_pct": 41,
       "ranking_eligible": false,
@@ -144,7 +144,7 @@
         "growth": 6,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 6,
         "dividends": 6
       },
       "metric_details": {
@@ -214,7 +214,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 6,
           "max": 8,
           "available": true
         },
@@ -352,26 +352,26 @@
         "earnings_growth_gap_pp": -8.55
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 1.29,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 0,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 236577990.17,
         "median_value_traded_50d": 286136040.77,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 80.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 80
       },
       "historical_context": {
-        "price_percentile_1y": 58.0,
+        "price_percentile_1y": 58,
         "volatility_percentile_1y": 11.2,
-        "rsi_percentile_1y": 18.0,
+        "rsi_percentile_1y": 18,
         "distance_from_52w_high_pct": -10.07,
         "distance_from_52w_low_pct": 29.66
       },
@@ -380,7 +380,7 @@
         "momentum": "neutral",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -563,7 +563,7 @@
         "revenue_cagr_3y": 58.12753641713992,
         "eps_cagr_3y": 48.57649412646094,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 0.0,
+        "pe_sector_premium_pct": 0,
         "sector_median_pe": 11.16,
         "sector_median_dividend_yield": 3.4433731727906878,
         "dividend_yield_premium_pct": 58.54,
@@ -594,32 +594,32 @@
       "source_status": "delayed",
       "sector_valuation": {
         "sector_median_pe": 11.16,
-        "pe_premium_pct": 0.0,
+        "pe_premium_pct": 0,
         "sector_median_dividend_yield": 3.4433731727906878,
         "dividend_yield_premium_pct": 58.54,
         "earnings_growth_gap_pp": 25.94
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 1.64,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 359853657.55500007,
         "median_value_traded_50d": 391946955.96000004,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 78.4,
         "volatility_percentile_1y": 0.4,
-        "rsi_percentile_1y": 60.0,
+        "rsi_percentile_1y": 60,
         "distance_from_52w_high_pct": -14.28,
         "distance_from_52w_low_pct": 22.41
       },
@@ -628,7 +628,7 @@
         "momentum": "neutral",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -637,7 +637,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 35.0,
+      "raw_score": 35,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -646,7 +646,7 @@
         "growth": 20,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 5,
         "dividends": 5
       },
       "metric_details": {
@@ -716,7 +716,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 5,
           "max": 8,
           "available": true
         },
@@ -820,7 +820,7 @@
         "sector_median_dividend_yield": 4.206922145045865,
         "dividend_yield_premium_pct": -4.57,
         "earnings_growth_pct": 33.68,
-        "sector_median_earnings_growth_pct": 32.0,
+        "sector_median_earnings_growth_pct": 32,
         "earnings_growth_gap_pp": 1.68
       },
       "source_records": {
@@ -852,20 +852,20 @@
         "earnings_growth_gap_pp": 1.68
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 2.69,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 0,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 335958603.175,
         "median_value_traded_50d": 305166641.9,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
@@ -880,7 +880,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -1106,24 +1106,24 @@
         "earnings_growth_gap_pp": 32.95
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 6.37,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 0,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 292132658.36,
         "median_value_traded_50d": 325787388.59000003,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 95.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 95
       },
       "historical_context": {
-        "price_percentile_1y": 22.0,
+        "price_percentile_1y": 22,
         "volatility_percentile_1y": 1.6,
         "rsi_percentile_1y": 23.6,
         "distance_from_52w_high_pct": -20.09,
@@ -1134,7 +1134,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -1143,7 +1143,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 23.0,
+      "raw_score": 23,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -1152,7 +1152,7 @@
         "growth": 11,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 2.0,
+        "valuation": 2,
         "dividends": 5
       },
       "metric_details": {
@@ -1222,7 +1222,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 2.0,
+          "points": 2,
           "max": 8,
           "available": true
         },
@@ -1359,20 +1359,20 @@
         "earnings_growth_gap_pp": -26.61
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 9.05,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 267653674.995,
         "median_value_traded_50d": 361508307.76,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
@@ -1387,7 +1387,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -1396,7 +1396,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 20.0,
+      "raw_score": 20,
       "available_weight": 41,
       "coverage_pct": 41,
       "ranking_eligible": false,
@@ -1405,7 +1405,7 @@
         "growth": 5,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 5,
         "dividends": 5
       },
       "metric_details": {
@@ -1475,7 +1475,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 5,
           "max": 8,
           "available": true
         },
@@ -1550,7 +1550,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -1613,8 +1613,8 @@
         "earnings_growth_gap_pp": -136.22
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -1625,9 +1625,9 @@
       "liquidity_quality": {
         "median_value_traded_20d": 378297588.9,
         "median_value_traded_50d": 299070074.61,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 100.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 100
       },
       "historical_context": {
         "price_percentile_1y": 96.4,
@@ -1641,7 +1641,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -1656,7 +1656,7 @@
       "ranking_eligible": false,
       "score_breakdown": {},
       "metric_details": {},
-      "peer_model": "Investment / holding company \u2014 specialist model required",
+      "peer_model": "Investment / holding company — specialist model required",
       "signal": "INSUFFICIENT DATA",
       "ranking_block_reason": "A specialist investment-company / holding-company model is required; industrial ratios are not applied.",
       "sector_context_metrics": {
@@ -1674,7 +1674,7 @@
         "close": 302.37,
         "high": 308.23,
         "low": 271.38,
-        "change_pct": 11.0
+        "change_pct": 11
       },
       "long_term_trend": {
         "ema200": 270.11,
@@ -1693,7 +1693,7 @@
       "name": "Fatima Fert",
       "sector": "fertilizer",
       "price": 145.51,
-      "market_cap": 309960.0,
+      "market_cap": 309960,
       "fundamentals": {
         "roe": null,
         "net_margin": 17.91630412304304,
@@ -1773,24 +1773,24 @@
         "earnings_growth_gap_pp": -26.54
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 5.8,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 64519221.69,
         "median_value_traded_50d": 76018118.23500001,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 46.0,
+        "price_percentile_1y": 46,
         "volatility_percentile_1y": 2.8,
         "rsi_percentile_1y": 39.2,
         "distance_from_52w_high_pct": -21.45,
@@ -1801,7 +1801,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -1810,7 +1810,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 30.0,
+      "raw_score": 30,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -1819,7 +1819,7 @@
         "growth": 14,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 6,
         "dividends": 5
       },
       "metric_details": {
@@ -1889,7 +1889,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 6,
           "max": 8,
           "available": true
         },
@@ -2025,26 +2025,26 @@
         "earnings_growth_gap_pp": -34.94
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 2.3,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 213120179.03500003,
         "median_value_traded_50d": 213120179.03500003,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 87.2,
         "volatility_percentile_1y": 10.4,
-        "rsi_percentile_1y": 92.0,
+        "rsi_percentile_1y": 92,
         "distance_from_52w_high_pct": -11.76,
         "distance_from_52w_low_pct": 24.11
       },
@@ -2053,7 +2053,7 @@
         "momentum": "bearish",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -2062,7 +2062,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 30.0,
+      "raw_score": 30,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -2071,7 +2071,7 @@
         "growth": 18,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 2.0,
+        "valuation": 2,
         "dividends": 6
       },
       "metric_details": {
@@ -2141,7 +2141,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 2.0,
+          "points": 2,
           "max": 8,
           "available": true
         },
@@ -2196,7 +2196,7 @@
       "symbol": "HUBC",
       "name": "Hub Power Co.",
       "sector": "power-generation-distribution",
-      "price": 207.0,
+      "price": 207,
       "market_cap": 270430.74931,
       "fundamentals": {
         "roe": null,
@@ -2277,20 +2277,20 @@
         "earnings_growth_gap_pp": 134.02
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 1.26,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 450349757.96,
         "median_value_traded_50d": 427550813.29999995,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
@@ -2305,7 +2305,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -2314,7 +2314,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 21.0,
+      "raw_score": 21,
       "available_weight": 36,
       "coverage_pct": 36,
       "ranking_eligible": false,
@@ -2323,7 +2323,7 @@
         "growth": 6,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 4.0,
+        "valuation": 4,
         "dividends": 6
       },
       "metric_details": {
@@ -2388,7 +2388,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 4.0,
+          "points": 4,
           "max": 8,
           "available": true
         },
@@ -2524,21 +2524,21 @@
         "earnings_growth_gap_pp": 35.28
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 2.73,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 0,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 132947518.995,
         "median_value_traded_50d": 113055372.845,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 100.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 100
       },
       "historical_context": {
         "price_percentile_1y": 16.4,
@@ -2552,7 +2552,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -2776,8 +2776,8 @@
         "earnings_growth_gap_pp": -20.12
       },
       "dividend_quality": {
-        "consecutive_years_paid": 1.0,
-        "years_paid": 1.0,
+        "consecutive_years_paid": 1,
+        "years_paid": 1,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -2788,15 +2788,15 @@
       "liquidity_quality": {
         "median_value_traded_20d": 274006092.615,
         "median_value_traded_50d": 426801445.54,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 13.6,
-        "volatility_percentile_1y": 0.0,
-        "rsi_percentile_1y": 8.0,
-        "distance_from_52w_high_pct": -31.0,
+        "volatility_percentile_1y": 0,
+        "rsi_percentile_1y": 8,
+        "distance_from_52w_high_pct": -31,
         "distance_from_52w_low_pct": 5.63
       },
       "technical_context": {
@@ -2804,7 +2804,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -2813,7 +2813,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 17.0,
+      "raw_score": 17,
       "available_weight": 35,
       "coverage_pct": 35,
       "ranking_eligible": false,
@@ -2822,7 +2822,7 @@
         "growth": 11,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 5,
         "dividends": 1
       },
       "metric_details": {
@@ -2892,7 +2892,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 5,
           "max": 8,
           "available": true
         },
@@ -3030,21 +3030,21 @@
         "earnings_growth_gap_pp": 13.6
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 4.4,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 0,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 211951717.175,
         "median_value_traded_50d": 217519160.65,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 85.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 85
       },
       "historical_context": {
         "price_percentile_1y": 85.2,
@@ -3058,7 +3058,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -3067,7 +3067,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 32.0,
+      "raw_score": 32,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -3076,7 +3076,7 @@
         "growth": 16,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 6,
         "dividends": 5
       },
       "metric_details": {
@@ -3146,7 +3146,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 6,
           "max": 8,
           "available": true
         },
@@ -3283,24 +3283,24 @@
         "earnings_growth_gap_pp": -15.44
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 1.97,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 38489840.905,
         "median_value_traded_50d": 39823567.575,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 10.0,
+        "price_percentile_1y": 10,
         "volatility_percentile_1y": 0.4,
         "rsi_percentile_1y": 41.6,
         "distance_from_52w_high_pct": -53.31,
@@ -3311,7 +3311,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -3468,7 +3468,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -3531,8 +3531,8 @@
         "earnings_growth_gap_pp": -59.33
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -3543,9 +3543,9 @@
       "liquidity_quality": {
         "median_value_traded_20d": 549180194.5350001,
         "median_value_traded_50d": 466189759.735,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 100.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 100
       },
       "historical_context": {
         "price_percentile_1y": 58.8,
@@ -3559,7 +3559,7 @@
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -3703,7 +3703,7 @@
       "symbol": "ATRL",
       "name": "Attock Refinery",
       "sector": "refinery",
-      "price": 842.0,
+      "price": 842,
       "market_cap": 90495.873,
       "fundamentals": {
         "roe": null,
@@ -3784,26 +3784,26 @@
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 11.85,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 0,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 272365269.9,
         "median_value_traded_50d": 324937131.91,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 25.2,
-        "volatility_percentile_1y": 0.0,
-        "rsi_percentile_1y": 0.0,
+        "volatility_percentile_1y": 0,
+        "rsi_percentile_1y": 0,
         "distance_from_52w_high_pct": -31.99,
         "distance_from_52w_low_pct": 32.02
       },
@@ -3812,7 +3812,7 @@
         "momentum": "bullish",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -3821,7 +3821,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 18.0,
+      "raw_score": 18,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -3830,7 +3830,7 @@
         "growth": 6,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 5,
         "dividends": 5
       },
       "metric_details": {
@@ -3900,7 +3900,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 5,
           "max": 8,
           "available": true
         },
@@ -4038,21 +4038,21 @@
         "earnings_growth_gap_pp": 23.77
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 26.08,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 225208068.245,
         "median_value_traded_50d": 306476000.35,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 85.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 85
       },
       "historical_context": {
         "price_percentile_1y": 39.2,
@@ -4066,7 +4066,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -4286,26 +4286,26 @@
         "earnings_growth_gap_pp": 21.45
       },
       "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
+        "consecutive_years_paid": 2,
+        "years_paid": 2,
         "earnings_coverage": 11.16,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 1,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 171722888.89499998,
         "median_value_traded_50d": 315593510.96000004,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 1.2,
-        "volatility_percentile_1y": 40.0,
-        "rsi_percentile_1y": 14.0,
+        "volatility_percentile_1y": 40,
+        "rsi_percentile_1y": 14,
         "distance_from_52w_high_pct": -47.93,
         "distance_from_52w_low_pct": 3.97
       },
@@ -4314,7 +4314,7 @@
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -4471,7 +4471,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -4534,8 +4534,8 @@
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -4546,14 +4546,14 @@
       "liquidity_quality": {
         "median_value_traded_20d": 127223876.225,
         "median_value_traded_50d": 255086794.125,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 62.8,
         "volatility_percentile_1y": 0.8,
-        "rsi_percentile_1y": 6.0,
+        "rsi_percentile_1y": 6,
         "distance_from_52w_high_pct": -27.75,
         "distance_from_52w_low_pct": 83.11
       },
@@ -4562,7 +4562,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -4571,7 +4571,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 14.0,
+      "raw_score": 14,
       "available_weight": 30,
       "coverage_pct": 30,
       "ranking_eligible": false,
@@ -4580,7 +4580,7 @@
         "growth": 9,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 5,
         "dividends": 0
       },
       "metric_details": {
@@ -4645,7 +4645,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 5,
           "max": 8,
           "available": true
         },
@@ -4783,8 +4783,8 @@
         "earnings_growth_gap_pp": -12.85
       },
       "dividend_quality": {
-        "consecutive_years_paid": 1.0,
-        "years_paid": 1.0,
+        "consecutive_years_paid": 1,
+        "years_paid": 1,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -4795,23 +4795,23 @@
       "liquidity_quality": {
         "median_value_traded_20d": 57833133.24,
         "median_value_traded_50d": 66077734.64,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 0.0,
+        "price_percentile_1y": 0,
         "volatility_percentile_1y": 0.4,
         "rsi_percentile_1y": 0.4,
         "distance_from_52w_high_pct": -35.51,
-        "distance_from_52w_low_pct": 0.0
+        "distance_from_52w_low_pct": 0
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "mixed",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -4957,7 +4957,7 @@
       "name": "Pak Refinery",
       "sector": "refinery",
       "price": 73.2,
-      "market_cap": 49959.0,
+      "market_cap": 49959,
       "fundamentals": {
         "roe": null,
         "net_margin": 4.497778404947528,
@@ -4974,7 +4974,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -5037,8 +5037,8 @@
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -5049,8 +5049,8 @@
       "liquidity_quality": {
         "median_value_traded_20d": 391629974.87,
         "median_value_traded_50d": 816380458.24,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
@@ -5065,7 +5065,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -5074,7 +5074,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 9.0,
+      "raw_score": 9,
       "available_weight": 30,
       "coverage_pct": 30,
       "ranking_eligible": false,
@@ -5083,7 +5083,7 @@
         "growth": 7,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 2.0,
+        "valuation": 2,
         "dividends": 0
       },
       "metric_details": {
@@ -5148,7 +5148,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 2.0,
+          "points": 2,
           "max": 8,
           "available": true
         },
@@ -5205,7 +5205,7 @@
       "symbol": "GHNI",
       "name": "Ghandhara Ind.",
       "sector": "automobile-assembler",
-      "price": 1070.0,
+      "price": 1070,
       "market_cap": 45847.11614,
       "fundamentals": {
         "roe": null,
@@ -5286,8 +5286,8 @@
         "earnings_growth_gap_pp": 28.08
       },
       "dividend_quality": {
-        "consecutive_years_paid": 1.0,
-        "years_paid": 1.0,
+        "consecutive_years_paid": 1,
+        "years_paid": 1,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -5298,12 +5298,12 @@
       "liquidity_quality": {
         "median_value_traded_20d": 46390590.894999996,
         "median_value_traded_50d": 99112476.09,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 64.0,
+        "price_percentile_1y": 64,
         "volatility_percentile_1y": 11.2,
         "rsi_percentile_1y": 12.4,
         "distance_from_52w_high_pct": -19.73,
@@ -5314,7 +5314,7 @@
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -5453,7 +5453,7 @@
       "symbol": "SEARL",
       "name": "The Searle Company",
       "sector": "pharmaceuticals",
-      "price": 74.0,
+      "price": 74,
       "market_cap": 45498.70794,
       "fundamentals": {
         "roe": null,
@@ -5471,7 +5471,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -5534,8 +5534,8 @@
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -5546,8 +5546,8 @@
       "liquidity_quality": {
         "median_value_traded_20d": 57304424.675,
         "median_value_traded_50d": 65529454.769999996,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
@@ -5562,7 +5562,7 @@
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -5777,8 +5777,8 @@
         "earnings_growth_gap_pp": -62.38
       },
       "dividend_quality": {
-        "consecutive_years_paid": 1.0,
-        "years_paid": 1.0,
+        "consecutive_years_paid": 1,
+        "years_paid": 1,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -5789,9 +5789,9 @@
       "liquidity_quality": {
         "median_value_traded_20d": 53211612.754999995,
         "median_value_traded_50d": 79913974.91,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 100.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 100
       },
       "historical_context": {
         "price_percentile_1y": 1.2,
@@ -5805,7 +5805,7 @@
         "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "mixed",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -5814,7 +5814,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 14.0,
+      "raw_score": 14,
       "available_weight": 35,
       "coverage_pct": 35,
       "ranking_eligible": false,
@@ -5823,7 +5823,7 @@
         "growth": 7,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 6,
         "dividends": 1
       },
       "metric_details": {
@@ -5893,7 +5893,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 6,
           "max": 8,
           "available": true
         },
@@ -6029,8 +6029,8 @@
         "earnings_growth_gap_pp": 7.82
       },
       "dividend_quality": {
-        "consecutive_years_paid": 1.0,
-        "years_paid": 1.0,
+        "consecutive_years_paid": 1,
+        "years_paid": 1,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -6041,23 +6041,23 @@
       "liquidity_quality": {
         "median_value_traded_20d": 36220634.79,
         "median_value_traded_50d": 44484255.585,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 65.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 65
       },
       "historical_context": {
-        "price_percentile_1y": 0.0,
+        "price_percentile_1y": 0,
         "volatility_percentile_1y": 18.8,
-        "rsi_percentile_1y": 0.0,
+        "rsi_percentile_1y": 0,
         "distance_from_52w_high_pct": -49.21,
-        "distance_from_52w_low_pct": 0.0
+        "distance_from_52w_low_pct": 0
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -6066,7 +6066,7 @@
         "checked_at": "2026-12-21T08:57:01+00:00"
       },
       "score": null,
-      "raw_score": 23.0,
+      "raw_score": 23,
       "available_weight": 32,
       "coverage_pct": 32,
       "ranking_eligible": false,
@@ -6075,7 +6075,7 @@
         "growth": 16,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 6,
         "dividends": 1
       },
       "metric_details": {
@@ -6145,7 +6145,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 6,
           "max": 8,
           "available": true
         },
@@ -6218,7 +6218,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -6248,7 +6248,7 @@
         "sector_median_pe": 12.405,
         "sector_median_dividend_yield": 2.2952863449012746,
         "dividend_yield_premium_pct": null,
-        "earnings_growth_pct": 75.0,
+        "earnings_growth_pct": 75,
         "sector_median_earnings_growth_pct": 1.27,
         "earnings_growth_gap_pp": 73.73
       },
@@ -6281,8 +6281,8 @@
         "earnings_growth_gap_pp": 73.73
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -6293,13 +6293,13 @@
       "liquidity_quality": {
         "median_value_traded_20d": 29203524.464999996,
         "median_value_traded_50d": 24250591.365000002,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 85.0
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
+        "liquidity_percentile_in_sector": 85
       },
       "historical_context": {
         "price_percentile_1y": 11.2,
-        "volatility_percentile_1y": 38.0,
+        "volatility_percentile_1y": 38,
         "rsi_percentile_1y": 44.4,
         "distance_from_52w_high_pct": -38.84,
         "distance_from_52w_low_pct": 10.7
@@ -6309,7 +6309,7 @@
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -6461,7 +6461,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -6524,8 +6524,8 @@
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -6536,13 +6536,13 @@
       "liquidity_quality": {
         "median_value_traded_20d": 297649256.055,
         "median_value_traded_50d": 488270920.5,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 48.8,
-        "volatility_percentile_1y": 12.0,
+        "volatility_percentile_1y": 12,
         "rsi_percentile_1y": 10.8,
         "distance_from_52w_high_pct": -37.03,
         "distance_from_52w_low_pct": 54.04
@@ -6552,7 +6552,7 @@
         "momentum": "bullish",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -6710,7 +6710,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -6773,8 +6773,8 @@
         "earnings_growth_gap_pp": 31.32
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -6785,23 +6785,23 @@
       "liquidity_quality": {
         "median_value_traded_20d": 64788228.18000001,
         "median_value_traded_50d": 86472012.32,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 0.0,
+        "price_percentile_1y": 0,
         "volatility_percentile_1y": 27.2,
         "rsi_percentile_1y": 0.4,
         "distance_from_52w_high_pct": -53.47,
-        "distance_from_52w_low_pct": 0.0
+        "distance_from_52w_low_pct": 0
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -6958,7 +6958,7 @@
         "pb": null,
         "ev_ebitda": null,
         "dividend_yield": null,
-        "dividend_years_5y": 0.0,
+        "dividend_years_5y": 0,
         "payout_ratio": null,
         "capital_adequacy_ratio": null,
         "infection_ratio": null,
@@ -7021,8 +7021,8 @@
         "earnings_growth_gap_pp": -48.96
       },
       "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
+        "consecutive_years_paid": 0,
+        "years_paid": 0,
         "earnings_coverage": null,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
@@ -7033,8 +7033,8 @@
       "liquidity_quality": {
         "median_value_traded_20d": 59649576.864999995,
         "median_value_traded_50d": 78696476.18,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
@@ -7049,7 +7049,7 @@
         "momentum": "neutral",
         "volatility": "moderate",
         "volume_confirmation": "weak",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
@@ -7163,7 +7163,7 @@
         "to": "2026-12-18",
         "open": 13.19,
         "close": 12.34,
-        "high": 14.0,
+        "high": 14,
         "low": 12.04,
         "change_pct": -6.44
       },
@@ -7183,7 +7183,7 @@
       "symbol": "NCPL",
       "name": "Nishat ChunPower",
       "sector": "power-generation-distribution",
-      "price": 41.0,
+      "price": 41,
       "market_cap": 17008.16328,
       "fundamentals": {
         "roe": null,
@@ -7264,35 +7264,35 @@
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
-        "consecutive_years_paid": 3.0,
-        "years_paid": 3.0,
+        "consecutive_years_paid": 3,
+        "years_paid": 3,
         "earnings_coverage": 4.5,
         "operating_cash_flow_coverage": null,
         "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
+        "special_dependency_pct": 0,
         "cuts": 2,
         "omissions": 0
       },
       "liquidity_quality": {
         "median_value_traded_20d": 75403419.245,
         "median_value_traded_50d": 82942871.595,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
+        "trading_days_pct_20d": 100,
+        "zero_volume_days_20d": 0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 0.0,
+        "price_percentile_1y": 0,
         "volatility_percentile_1y": 2.8,
-        "rsi_percentile_1y": 0.0,
+        "rsi_percentile_1y": 0,
         "distance_from_52w_high_pct": -52.31,
-        "distance_from_52w_low_pct": 0.0
+        "distance_from_52w_low_pct": 0
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "mixed",
-        "bars_used": 320.0
+        "bars_used": 320
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
