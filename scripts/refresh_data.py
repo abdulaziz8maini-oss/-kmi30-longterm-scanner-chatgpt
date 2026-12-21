@@ -132,11 +132,12 @@ def trend_from_bars(bars):
     latest=rows[-1][1];adj_latest=rows[-1][2]
     def period_return(days):
         if len(rows)<2:return None
-        cutoff=(dt.datetime.fromisoformat(rows[-1][0][:10]).date()-dt.timedelta(days=days)).isoformat() if re.match(r"^20\\d\\d-\\d\\d-\\d\\d",rows[-1][0]) else None
-        prior=next((x for x in rows if cutoff and x[0][:10]>=cutoff),rows[0])
-        return (adj_latest/prior[2]-1)*100 if prior[2] and prior[2]>0 else None
+        cutoff=(dt.datetime.fromisoformat(rows[-1][0][:10]).date()-dt.timedelta(days=days)).isoformat() if re.match(r"^20\d\d-\d\d-\d\d",rows[-1][0]) else None
+        if not cutoff:return None
+        prior=next((x for x in rows if x[0][:10]>=cutoff),None)
+        return (adj_latest/prior[2]-1)*100 if prior and prior[2] and prior[2]>0 else None
     one=period_return(365);five=period_return(365*5)
-    recent=[x[2] for x in rows if not re.match(r"^20\\d\\d-\\d\\d-\\d\\d",x[0]) or x[0][:10]>= (dt.date.today()-dt.timedelta(days=365)).isoformat()]
+    recent=[x[2] for x in rows if not re.match(r"^20\d\d-\d\d-\d\d",x[0]) or x[0][:10]>= (dt.date.today()-dt.timedelta(days=365)).isoformat()]
     peak=None;dd=0.0
     for v in recent:
         peak=v if peak is None else max(peak,v)
