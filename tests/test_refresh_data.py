@@ -10,6 +10,25 @@ SPEC.loader.exec_module(MOD)
 
 class ScannerDataTests(unittest.TestCase):
 
+
+    def test_secondary_facts_keep_basis_provenance_and_annual_periods(self):
+        csv_text = """symbol,sector,statement,line_item,reported_label,period_end,period_type,fiscal_year,basis,value,unit,currency,status,checks_passed,document_id,source_url,page,published_on,retrieved_on
+FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,consolidated,1000,PKR,PKR,admitted_checked,source_structure,psx:1,https://dps.psx.com.pk/download/document/1.pdf,10,2026-04-01,2026-10-01
+FFC,Fertilizer,balance_sheet,total_assets,Total assets,2025-12-31,annual,2025,consolidated,5000,PKR,PKR,collected_checked,source_structure,psx:1,https://dps.psx.com.pk/download/document/1.pdf,11,2026-04-01,2026-10-01
+FFC,Fertilizer,income_statement,revenue,Net sales,2024-12-31,annual,2024,consolidated,900,PKR,PKR,admitted_checked,source_structure,psx:2,https://dps.psx.com.pk/download/document/2.pdf,10,2025-04-01,2026-10-01
+FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,quarterly,2025,consolidated,250,PKR,PKR,admitted_checked,source_structure,psx:3,https://dps.psx.com.pk/download/document/3.pdf,2,2026-04-01,2026-10-01
+FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standalone,800,PKR,PKR,admitted_checked,source_structure,psx:4,https://dps.psx.com.pk/download/document/4.pdf,10,2026-04-01,2026-10-01
+"""
+        result = MOD.parse_secondary_facts(csv_text, ["FFC", "MEBL"])
+        ffc = result["companies"]["FFC"]
+        self.assertEqual(ffc["status"], "available")
+        self.assertEqual(ffc["basis"], "consolidated")
+        self.assertEqual(ffc["years_available"], [2024, 2025])
+        self.assertEqual(ffc["record_count"], 3)
+        self.assertTrue(all(x["source_url"].startswith("https://dps.psx.com.pk/") for x in ffc["records"]))
+        self.assertEqual(result["companies"]["MEBL"]["status"], "no_data")
+        self.assertEqual(result["available_companies"], 1)
+
     def test_data_audit_counts_only_applicable_model_metrics(self):
         stocks = [
             {"coverage_pct": 43, "ranking_eligible": False, "peer_model": "Non-bank",
