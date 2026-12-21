@@ -181,5 +181,14 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertIsNone(MOD._display_number("—"))
 
 
+    def test_pypsx_source_is_optional_without_credentials(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ", {"PYPSX_API_KEY_ID": "", "PYPSX_API_SECRET_KEY": ""}):
+            result = MOD.load_pypsx_financials(["OGDC", "FFC"])
+        self.assertEqual(result["status"], "requires_credentials")
+        self.assertEqual(result["available_companies"], 0)
+        self.assertEqual(result["companies"]["OGDC"]["status"], "not_configured")
+
+
 if __name__ == "__main__":
     unittest.main()
