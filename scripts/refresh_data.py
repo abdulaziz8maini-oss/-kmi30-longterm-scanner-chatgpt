@@ -302,7 +302,7 @@ def main():
             except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
         screen=screener_map.get(sym,{})
         combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"screener":screen,"quote":quote}
-        sector=deep_find(combined,("sector","sector_name","industry"))
+        sector=deep_find(profile,("sector","sector_name","industry")) or deep_find(research,("sector","sector_name","industry"))
         fundamentals=norm_stock(sym,combined,financials,dividends)
         # Screener fallbacks are normalized to percentage points too.
         for key,aliases in {
@@ -312,7 +312,10 @@ def main():
             if fundamentals.get(key) is None:
                 value=num(deep_find(screen,aliases))
                 fundamentals[key]=norm_pct(value) if key in ("dividend_yield","payout_ratio") else value
-        row={"symbol":sym,"name":str(deep_find(combined,("name","company_name","company")) or name),"sector":sector,"price":num(deep_find(combined,("price","current_price","close","last_price"))),"market_cap":num(deep_find(combined,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+        current_price=num(deep_find(quote,("price","current_price","close","last_price"))) or num(deep_find(profile,("price","current_price","close","last_price")))
+        market_cap=num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))) or num(deep_find(research,("market_cap","market_capitalization","market_cap_rs")))
+        company_name=deep_find(profile,("name","company_name","company")) or deep_find(research,("name","company_name")) or name
+        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
         freshness=find_section(research,("freshness","data_freshness")) if research else None
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
