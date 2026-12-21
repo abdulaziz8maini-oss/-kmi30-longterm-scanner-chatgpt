@@ -24,7 +24,7 @@ The primary universe is the provider's KMI-30 constituents endpoint. If that end
 - Balance sheet (20): debt/equity, interest coverage, current ratio.
 - Cash flow (15): positive FCF years and FCF/net-income conversion.
 - Valuation (15): P/E, P/B, EV/EBITDA.
-- Dividends (10): dividend-paying years and payout ratio.
+- Dividends (10): dividend-paying years, payout ratio and dividend yield.
 
 ### Commercial banks — separate peer model
 - Profitability (20): ROE, NIM, ROA.
