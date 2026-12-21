@@ -4,7 +4,7 @@
     "facts_url": "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv",
     "license_note": "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights",
     "status": "available",
-    "retrieved_at": "2026-12-21T11:14:07+00:00",
+    "retrieved_at": "2026-12-21T14:36:39+00:00",
     "available_companies": 12,
     "company_count": 30,
     "record_count": 752,
@@ -250,7 +250,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-21T11:13:21+00:00",
+  "updated_at": "2026-12-21T14:35:53+00:00",
   "market_date": "2026-12-21",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
@@ -312,10 +312,10 @@
         "revenue_cagr_3y": 2.7903131245491597,
         "eps_cagr_3y": 2.563137580085195,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -16.53,
-        "sector_median_pe": 5.415,
-        "sector_median_dividend_yield": 4.206922145045865,
-        "dividend_yield_premium_pct": 7.75,
+        "pe_sector_premium_pct": -15.12,
+        "sector_median_pe": 5.325,
+        "sector_median_dividend_yield": 4.283940207250037,
+        "dividend_yield_premium_pct": 5.82,
         "earnings_growth_pct": 42.66,
         "sector_median_earnings_growth_pct": 32.0,
         "earnings_growth_gap_pp": 10.66
@@ -329,9 +329,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:21.041Z",
+        "calculated_at": "2026-12-21T14:35:54.821Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -341,10 +341,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 5.415,
-        "pe_premium_pct": -16.53,
-        "sector_median_dividend_yield": 4.206922145045865,
-        "dividend_yield_premium_pct": 7.75,
+        "sector_median_pe": 5.325,
+        "pe_premium_pct": -15.12,
+        "sector_median_dividend_yield": 4.283940207250037,
+        "dividend_yield_premium_pct": 5.82,
         "earnings_growth_gap_pp": 10.66
       },
       "dividend_quality": {
@@ -358,18 +358,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 414875439.79999995,
+        "median_value_traded_20d": 427059474.23,
         "median_value_traded_50d": 428881181.55,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 14.0,
-        "volatility_percentile_1y": 5.6,
-        "rsi_percentile_1y": 1.6,
-        "distance_from_52w_high_pct": -18.84,
-        "distance_from_52w_low_pct": 10.93
+        "price_percentile_1y": 9.2,
+        "volatility_percentile_1y": 17.2,
+        "rsi_percentile_1y": 0.8,
+        "distance_from_52w_high_pct": -20.93,
+        "distance_from_52w_low_pct": 8.09
       },
       "technical_context": {
         "trend": "bearish",
@@ -382,7 +382,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -497,10 +497,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 304.4,
-        "price_vs_ema200_pct": -9.41,
-        "return_30d_pct": -9.55,
-        "max_drawdown_30d_pct": -11.53,
+        "ema200": 304.08,
+        "price_vs_ema200_pct": -9.32,
+        "return_30d_pct": -13.02,
+        "max_drawdown_30d_pct": -13.02,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -1507,10 +1507,10 @@
         "revenue_cagr_3y": 26.510541540029852,
         "eps_cagr_3y": 25.35432931557331,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 76.52,
-        "sector_median_pe": 6.09,
-        "sector_median_dividend_yield": 7.0928182958613775,
-        "dividend_yield_premium_pct": 1.88,
+        "pe_sector_premium_pct": 82.82,
+        "sector_median_pe": 5.880000000000001,
+        "sector_median_dividend_yield": 7.149273350841617,
+        "dividend_yield_premium_pct": 1.07,
         "earnings_growth_pct": -12.5,
         "sector_median_earnings_growth_pct": -3.95,
         "earnings_growth_gap_pp": -8.55
@@ -1524,9 +1524,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:22.538Z",
+        "calculated_at": "2026-12-21T14:35:56.330Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -1536,10 +1536,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 6.09,
-        "pe_premium_pct": 76.52,
-        "sector_median_dividend_yield": 7.0928182958613775,
-        "dividend_yield_premium_pct": 1.88,
+        "sector_median_pe": 5.880000000000001,
+        "pe_premium_pct": 82.82,
+        "sector_median_dividend_yield": 7.149273350841617,
+        "dividend_yield_premium_pct": 1.07,
         "earnings_growth_gap_pp": -8.55
       },
       "dividend_quality": {
@@ -1553,22 +1553,22 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 236577990.17,
+        "median_value_traded_20d": 230384113.06,
         "median_value_traded_50d": 286136040.77,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": 80.0
       },
       "historical_context": {
-        "price_percentile_1y": 58.0,
-        "volatility_percentile_1y": 11.2,
-        "rsi_percentile_1y": 18.0,
-        "distance_from_52w_high_pct": -10.07,
-        "distance_from_52w_low_pct": 29.66
+        "price_percentile_1y": 55.2,
+        "volatility_percentile_1y": 11.6,
+        "rsi_percentile_1y": 6.4,
+        "distance_from_52w_high_pct": -11.14,
+        "distance_from_52w_low_pct": 28.12
       },
       "technical_context": {
         "trend": "bearish",
-        "momentum": "neutral",
+        "momentum": "mixed",
         "volatility": "low",
         "volume_confirmation": "weak",
         "bars_used": 320.0
@@ -1577,7 +1577,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 27,
@@ -1686,9 +1686,9 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 523.5,
-        "price_vs_ema200_pct": 1.78,
-        "return_30d_pct": -2.01,
+        "ema200": 523.54,
+        "price_vs_ema200_pct": 1.77,
+        "return_30d_pct": -6.65,
         "max_drawdown_30d_pct": -7.11,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
@@ -1755,10 +1755,10 @@
         "revenue_cagr_3y": 58.12753641713992,
         "eps_cagr_3y": 48.57649412646094,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -0.09,
-        "sector_median_pe": 11.16,
-        "sector_median_dividend_yield": 3.4433731727906878,
-        "dividend_yield_premium_pct": 58.67,
+        "pe_sector_premium_pct": 11.39,
+        "sector_median_pe": 10.01,
+        "sector_median_dividend_yield": 3.484085596115807,
+        "dividend_yield_premium_pct": 56.82,
         "earnings_growth_pct": 13.63,
         "sector_median_earnings_growth_pct": -12.31,
         "earnings_growth_gap_pp": 25.94
@@ -1772,7 +1772,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:24.034Z",
+        "calculated_at": "2026-12-21T14:35:57.825Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -1784,10 +1784,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 11.16,
-        "pe_premium_pct": -0.09,
-        "sector_median_dividend_yield": 3.4433731727906878,
-        "dividend_yield_premium_pct": 58.67,
+        "sector_median_pe": 10.01,
+        "pe_premium_pct": 11.39,
+        "sector_median_dividend_yield": 3.484085596115807,
+        "dividend_yield_premium_pct": 56.82,
         "earnings_growth_gap_pp": 25.94
       },
       "dividend_quality": {
@@ -1825,10 +1825,10 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
-      "raw_score": 35.0,
+      "raw_score": 32.0,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -1837,7 +1837,7 @@
         "growth": 20,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 2.0,
         "dividends": 5
       },
       "metric_details": {
@@ -1907,7 +1907,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 2.0,
           "max": 8,
           "available": true
         },
@@ -2605,10 +2605,10 @@
         "revenue_cagr_3y": 9.552837718962227,
         "eps_cagr_3y": -44.348369846359745,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 59.19,
-        "sector_median_pe": 5.415,
-        "sector_median_dividend_yield": 4.206922145045865,
-        "dividend_yield_premium_pct": -4.09,
+        "pe_sector_premium_pct": 61.88,
+        "sector_median_pe": 5.325,
+        "sector_median_dividend_yield": 4.283940207250037,
+        "dividend_yield_premium_pct": -5.82,
         "earnings_growth_pct": 33.68,
         "sector_median_earnings_growth_pct": 32.0,
         "earnings_growth_gap_pp": 1.68
@@ -2622,9 +2622,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:25.560Z",
+        "calculated_at": "2026-12-21T14:35:59.316Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -2634,10 +2634,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 5.415,
-        "pe_premium_pct": 59.19,
-        "sector_median_dividend_yield": 4.206922145045865,
-        "dividend_yield_premium_pct": -4.09,
+        "sector_median_pe": 5.325,
+        "pe_premium_pct": 61.88,
+        "sector_median_dividend_yield": 4.283940207250037,
+        "dividend_yield_premium_pct": -5.82,
         "earnings_growth_gap_pp": 1.68
       },
       "dividend_quality": {
@@ -2651,18 +2651,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 335958603.175,
+        "median_value_traded_20d": 316825216.34000003,
         "median_value_traded_50d": 305166641.9,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 66.4,
-        "volatility_percentile_1y": 6.8,
-        "rsi_percentile_1y": 9.2,
-        "distance_from_52w_high_pct": -8.84,
-        "distance_from_52w_low_pct": 23.75
+        "price_percentile_1y": 62.0,
+        "volatility_percentile_1y": 5.2,
+        "rsi_percentile_1y": 7.2,
+        "distance_from_52w_high_pct": -9.69,
+        "distance_from_52w_low_pct": 22.59
       },
       "technical_context": {
         "trend": "bearish",
@@ -2675,7 +2675,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -2790,10 +2790,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 673.86,
+        "ema200": 673.8,
         "price_vs_ema200_pct": -0.69,
-        "return_30d_pct": 3.61,
-        "max_drawdown_30d_pct": -8.38,
+        "return_30d_pct": 0.49,
+        "max_drawdown_30d_pct": -9.24,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -2880,10 +2880,10 @@
         "revenue_cagr_3y": 12.521572909961565,
         "eps_cagr_3y": -9.582144082257237,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 23.75,
-        "sector_median_pe": 9.77,
-        "sector_median_dividend_yield": 1.896551724137931,
-        "dividend_yield_premium_pct": -35.0,
+        "pe_sector_premium_pct": 23.49,
+        "sector_median_pe": 9.79,
+        "sector_median_dividend_yield": 1.9213302592049186,
+        "dividend_yield_premium_pct": -35.84,
         "earnings_growth_pct": 40.9,
         "sector_median_earnings_growth_pct": 7.95,
         "earnings_growth_gap_pp": 32.95
@@ -2897,9 +2897,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:27.044Z",
+        "calculated_at": "2026-12-21T14:36:00.797Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -2909,10 +2909,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 9.77,
-        "pe_premium_pct": 23.75,
-        "sector_median_dividend_yield": 1.896551724137931,
-        "dividend_yield_premium_pct": -35.0,
+        "sector_median_pe": 9.79,
+        "pe_premium_pct": 23.49,
+        "sector_median_dividend_yield": 1.9213302592049186,
+        "dividend_yield_premium_pct": -35.84,
         "earnings_growth_gap_pp": 32.95
       },
       "dividend_quality": {
@@ -2933,11 +2933,11 @@
         "liquidity_percentile_in_sector": 95.0
       },
       "historical_context": {
-        "price_percentile_1y": 22.0,
-        "volatility_percentile_1y": 1.6,
-        "rsi_percentile_1y": 23.6,
-        "distance_from_52w_high_pct": -20.09,
-        "distance_from_52w_low_pct": 19.48
+        "price_percentile_1y": 17.2,
+        "volatility_percentile_1y": 2.0,
+        "rsi_percentile_1y": 14.4,
+        "distance_from_52w_high_pct": -20.89,
+        "distance_from_52w_low_pct": 18.29
       },
       "technical_context": {
         "trend": "bearish",
@@ -2950,7 +2950,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -3064,10 +3064,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 430.72,
-        "price_vs_ema200_pct": -5.83,
-        "return_30d_pct": -4.1,
-        "max_drawdown_30d_pct": -9.18,
+        "ema200": 430.38,
+        "price_vs_ema200_pct": -5.75,
+        "return_30d_pct": -10.08,
+        "max_drawdown_30d_pct": -10.08,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -3133,10 +3133,10 @@
         "revenue_cagr_3y": -2.685461792218835,
         "eps_cagr_3y": 0.20334652541609266,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -4.89,
-        "sector_median_pe": 5.415,
-        "sector_median_dividend_yield": 4.206922145045865,
-        "dividend_yield_premium_pct": -51.49,
+        "pe_sector_premium_pct": -3.29,
+        "sector_median_pe": 5.325,
+        "sector_median_dividend_yield": 4.283940207250037,
+        "dividend_yield_premium_pct": -52.36,
         "earnings_growth_pct": 7.07,
         "sector_median_earnings_growth_pct": 33.68,
         "earnings_growth_gap_pp": -26.61
@@ -3150,9 +3150,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:28.530Z",
+        "calculated_at": "2026-12-21T14:36:02.274Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -3162,10 +3162,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 5.415,
-        "pe_premium_pct": -4.89,
-        "sector_median_dividend_yield": 4.206922145045865,
-        "dividend_yield_premium_pct": -51.49,
+        "sector_median_pe": 5.325,
+        "pe_premium_pct": -3.29,
+        "sector_median_dividend_yield": 4.283940207250037,
+        "dividend_yield_premium_pct": -52.36,
         "earnings_growth_gap_pp": -26.61
       },
       "dividend_quality": {
@@ -3179,31 +3179,31 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 267653674.995,
+        "median_value_traded_20d": 271570966.55999994,
         "median_value_traded_50d": 361508307.76,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 3.6,
-        "volatility_percentile_1y": 6.4,
-        "rsi_percentile_1y": 4.4,
-        "distance_from_52w_high_pct": -27.87,
-        "distance_from_52w_low_pct": 4.1
+        "price_percentile_1y": 0.4,
+        "volatility_percentile_1y": 10.4,
+        "rsi_percentile_1y": 0.0,
+        "distance_from_52w_high_pct": -30.38,
+        "distance_from_52w_low_pct": 0.47
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
-        "volatility": "low",
-        "volume_confirmation": "weak",
+        "volatility": "moderate",
+        "volume_confirmation": "mixed",
         "bars_used": 320.0
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 20.0,
@@ -3318,10 +3318,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 220.57,
-        "price_vs_ema200_pct": -11.14,
-        "return_30d_pct": -6.83,
-        "max_drawdown_30d_pct": -11.94,
+        "ema200": 220.32,
+        "price_vs_ema200_pct": -11.04,
+        "return_30d_pct": -14.0,
+        "max_drawdown_30d_pct": -14.0,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -3427,8 +3427,8 @@
         "eps_cagr_3y": -69.86013447709222,
         "positive_eps_years_4y": 4,
         "revenue_cagr_3y": null,
-        "pe_sector_premium_pct": 15716.59,
-        "sector_median_pe": 8.98,
+        "pe_sector_premium_pct": 22023.52,
+        "sector_median_pe": 6.42,
         "sector_median_dividend_yield": 5.438582860694584,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": -98.97,
@@ -3444,7 +3444,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:30.037Z",
+        "calculated_at": "2026-12-21T14:36:03.741Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -3456,8 +3456,8 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 8.98,
-        "pe_premium_pct": 15716.59,
+        "sector_median_pe": 6.42,
+        "pe_premium_pct": 22023.52,
         "sector_median_dividend_yield": 5.438582860694584,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": -136.22
@@ -3497,7 +3497,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": null,
@@ -3587,10 +3587,10 @@
         "revenue_cagr_3y": 2.3099579411141047,
         "eps_cagr_3y": 28.67873026007368,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -10.3,
-        "sector_median_pe": 11.16,
-        "sector_median_dividend_yield": 3.4433731727906878,
-        "dividend_yield_premium_pct": -50.0,
+        "pe_sector_premium_pct": 0.0,
+        "sector_median_pe": 10.01,
+        "sector_median_dividend_yield": 3.484085596115807,
+        "dividend_yield_premium_pct": -50.59,
         "earnings_growth_pct": -12.91,
         "sector_median_earnings_growth_pct": 13.63,
         "earnings_growth_gap_pp": -26.54
@@ -3604,7 +3604,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:31.522Z",
+        "calculated_at": "2026-12-21T14:36:05.201Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -3616,10 +3616,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 11.16,
-        "pe_premium_pct": -10.3,
-        "sector_median_dividend_yield": 3.4433731727906878,
-        "dividend_yield_premium_pct": -50.0,
+        "sector_median_pe": 10.01,
+        "pe_premium_pct": 0.0,
+        "sector_median_dividend_yield": 3.484085596115807,
+        "dividend_yield_premium_pct": -50.59,
         "earnings_growth_gap_pp": -26.54
       },
       "dividend_quality": {
@@ -3657,10 +3657,10 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
-      "raw_score": 30.0,
+      "raw_score": 29.0,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -3669,7 +3669,7 @@
         "growth": 14,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 5.0,
         "dividends": 5
       },
       "metric_details": {
@@ -3739,7 +3739,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 5.0,
           "max": 8,
           "available": true
         },
@@ -3839,10 +3839,10 @@
         "revenue_cagr_3y": 25.852849231774865,
         "eps_cagr_3y": 15.541516785299802,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 12.01,
-        "sector_median_pe": 11.16,
-        "sector_median_dividend_yield": 3.4433731727906878,
-        "dividend_yield_premium_pct": 1.18,
+        "pe_sector_premium_pct": 24.88,
+        "sector_median_pe": 10.01,
+        "sector_median_dividend_yield": 3.484085596115807,
+        "dividend_yield_premium_pct": 0.0,
         "earnings_growth_pct": -21.31,
         "sector_median_earnings_growth_pct": 13.63,
         "earnings_growth_gap_pp": -34.94
@@ -3856,7 +3856,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:33.024Z",
+        "calculated_at": "2026-12-21T14:36:06.683Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -3868,10 +3868,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 11.16,
-        "pe_premium_pct": 12.01,
-        "sector_median_dividend_yield": 3.4433731727906878,
-        "dividend_yield_premium_pct": 1.18,
+        "sector_median_pe": 10.01,
+        "pe_premium_pct": 24.88,
+        "sector_median_dividend_yield": 3.484085596115807,
+        "dividend_yield_premium_pct": 0.0,
         "earnings_growth_gap_pp": -34.94
       },
       "dividend_quality": {
@@ -3909,7 +3909,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 30.0,
@@ -4091,10 +4091,10 @@
         "eps_cagr_3y": -7.526399300161824,
         "positive_eps_years_4y": 4,
         "revenue_cagr_3y": null,
-        "pe_sector_premium_pct": 5.59,
-        "sector_median_pe": 10.295,
-        "sector_median_dividend_yield": 6.425511919226319,
-        "dividend_yield_premium_pct": 12.89,
+        "pe_sector_premium_pct": 6.26,
+        "sector_median_pe": 10.23,
+        "sector_median_dividend_yield": 6.48183548063606,
+        "dividend_yield_premium_pct": 11.91,
         "earnings_growth_pct": 28.21,
         "sector_median_earnings_growth_pct": -105.805,
         "earnings_growth_gap_pp": 134.02
@@ -4108,9 +4108,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:34.536Z",
+        "calculated_at": "2026-12-21T14:36:08.149Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -4120,10 +4120,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 10.295,
-        "pe_premium_pct": 5.59,
-        "sector_median_dividend_yield": 6.425511919226319,
-        "dividend_yield_premium_pct": 12.89,
+        "sector_median_pe": 10.23,
+        "pe_premium_pct": 6.26,
+        "sector_median_dividend_yield": 6.48183548063606,
+        "dividend_yield_premium_pct": 11.91,
         "earnings_growth_gap_pp": 134.02
       },
       "dividend_quality": {
@@ -4137,18 +4137,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 450349757.96,
+        "median_value_traded_20d": 431297982.15999997,
         "median_value_traded_50d": 427550813.29999995,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 34.4,
-        "volatility_percentile_1y": 0.4,
-        "rsi_percentile_1y": 48.8,
-        "distance_from_52w_high_pct": -14.81,
-        "distance_from_52w_low_pct": 10.75
+        "price_percentile_1y": 29.6,
+        "volatility_percentile_1y": 0.0,
+        "rsi_percentile_1y": 38.4,
+        "distance_from_52w_high_pct": -15.32,
+        "distance_from_52w_low_pct": 10.08
       },
       "technical_context": {
         "trend": "bearish",
@@ -4161,7 +4161,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 21.0,
@@ -4269,10 +4269,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 210.32,
-        "price_vs_ema200_pct": -1.68,
-        "return_30d_pct": 3.19,
-        "max_drawdown_30d_pct": -2.72,
+        "ema200": 210.29,
+        "price_vs_ema200_pct": -1.66,
+        "return_30d_pct": -1.48,
+        "max_drawdown_30d_pct": -3.3,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -5854,10 +5854,10 @@
         "revenue_cagr_3y": 28.91525695946178,
         "eps_cagr_3y": -37.570489452493696,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 127.41,
-        "sector_median_pe": 9.34,
-        "sector_median_dividend_yield": 4.714221422142213,
-        "dividend_yield_premium_pct": -63.42,
+        "pe_sector_premium_pct": 151.81,
+        "sector_median_pe": 8.435,
+        "sector_median_dividend_yield": 4.559157619086517,
+        "dividend_yield_premium_pct": -62.17,
         "earnings_growth_pct": 30.31,
         "sector_median_earnings_growth_pct": -4.97,
         "earnings_growth_gap_pp": 35.28
@@ -5871,9 +5871,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:36.025Z",
+        "calculated_at": "2026-12-21T14:36:09.643Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -5883,10 +5883,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 9.34,
-        "pe_premium_pct": 127.41,
-        "sector_median_dividend_yield": 4.714221422142213,
-        "dividend_yield_premium_pct": -63.42,
+        "sector_median_pe": 8.435,
+        "pe_premium_pct": 151.81,
+        "sector_median_dividend_yield": 4.559157619086517,
+        "dividend_yield_premium_pct": -62.17,
         "earnings_growth_gap_pp": 35.28
       },
       "dividend_quality": {
@@ -5900,18 +5900,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 132947518.995,
-        "median_value_traded_50d": 113055372.845,
+        "median_value_traded_20d": 122386505.57,
+        "median_value_traded_50d": 112584016.88499999,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": 100.0
       },
       "historical_context": {
-        "price_percentile_1y": 16.4,
-        "volatility_percentile_1y": 33.6,
-        "rsi_percentile_1y": 71.6,
-        "distance_from_52w_high_pct": -31.82,
-        "distance_from_52w_low_pct": 9.43
+        "price_percentile_1y": 13.6,
+        "volatility_percentile_1y": 32.4,
+        "rsi_percentile_1y": 67.6,
+        "distance_from_52w_high_pct": -32.3,
+        "distance_from_52w_low_pct": 8.66
       },
       "technical_context": {
         "trend": "bearish",
@@ -5924,7 +5924,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 23,
@@ -6037,9 +6037,9 @@
         }
       },
       "long_term_trend": {
-        "ema200": 129.31,
-        "price_vs_ema200_pct": -10.32,
-        "return_30d_pct": 1.59,
+        "ema200": 129.2,
+        "price_vs_ema200_pct": -10.24,
+        "return_30d_pct": -2.04,
         "max_drawdown_30d_pct": -8.36,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
@@ -6106,9 +6106,9 @@
         "revenue_cagr_3y": -3.47189073713412,
         "eps_cagr_3y": 38.58596221880153,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -7.69,
-        "sector_median_pe": 5.59,
-        "sector_median_dividend_yield": 3.7018756169792693,
+        "pe_sector_premium_pct": -6.01,
+        "sector_median_pe": 5.49,
+        "sector_median_dividend_yield": 3.744383424862706,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": -27.93,
         "sector_median_earnings_growth_pct": -7.8149999999999995,
@@ -6123,9 +6123,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:37.511Z",
+        "calculated_at": "2026-12-21T14:36:11.108Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -6135,9 +6135,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 5.59,
-        "pe_premium_pct": -7.69,
-        "sector_median_dividend_yield": 3.7018756169792693,
+        "sector_median_pe": 5.49,
+        "pe_premium_pct": -6.01,
+        "sector_median_dividend_yield": 3.744383424862706,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": -20.12
       },
@@ -6152,18 +6152,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 274006092.615,
-        "median_value_traded_50d": 426801445.54,
+        "median_value_traded_20d": 263905256.325,
+        "median_value_traded_50d": 413386108.96000004,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 13.6,
-        "volatility_percentile_1y": 0.0,
-        "rsi_percentile_1y": 8.0,
-        "distance_from_52w_high_pct": -31.0,
-        "distance_from_52w_low_pct": 5.63
+        "price_percentile_1y": 6.8,
+        "volatility_percentile_1y": 2.8,
+        "rsi_percentile_1y": 4.4,
+        "distance_from_52w_high_pct": -31.81,
+        "distance_from_52w_low_pct": 4.4
       },
       "technical_context": {
         "trend": "bearish",
@@ -6176,7 +6176,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 17.0,
@@ -6291,10 +6291,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 374.14,
-        "price_vs_ema200_pct": -8.29,
-        "return_30d_pct": -2.22,
-        "max_drawdown_30d_pct": -7.33,
+        "ema200": 373.93,
+        "price_vs_ema200_pct": -8.23,
+        "return_30d_pct": -5.03,
+        "max_drawdown_30d_pct": -8.42,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -7444,10 +7444,10 @@
         "revenue_cagr_3y": 11.236580915830219,
         "eps_cagr_3y": 27.825927011550423,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -19.55,
-        "sector_median_pe": 9.77,
-        "sector_median_dividend_yield": 1.896551724137931,
-        "dividend_yield_premium_pct": 38.25,
+        "pe_sector_premium_pct": -19.71,
+        "sector_median_pe": 9.79,
+        "sector_median_dividend_yield": 1.9213302592049186,
+        "dividend_yield_premium_pct": 36.46,
         "earnings_growth_pct": 21.55,
         "sector_median_earnings_growth_pct": 7.95,
         "earnings_growth_gap_pp": 13.6
@@ -7461,7 +7461,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:38.997Z",
+        "calculated_at": "2026-12-21T14:36:12.592Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -7473,10 +7473,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 9.77,
-        "pe_premium_pct": -19.55,
-        "sector_median_dividend_yield": 1.896551724137931,
-        "dividend_yield_premium_pct": 38.25,
+        "sector_median_pe": 9.79,
+        "pe_premium_pct": -19.71,
+        "sector_median_dividend_yield": 1.9213302592049186,
+        "dividend_yield_premium_pct": 36.46,
         "earnings_growth_gap_pp": 13.6
       },
       "dividend_quality": {
@@ -7514,7 +7514,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 32.0,
@@ -7697,10 +7697,10 @@
         "revenue_cagr_3y": 12.995510981539926,
         "eps_cagr_3y": 3.721247819956397,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 74.56,
-        "sector_median_pe": 8.02,
-        "sector_median_dividend_yield": 4.126050502577261,
-        "dividend_yield_premium_pct": -16.82,
+        "pe_sector_premium_pct": 92.84,
+        "sector_median_pe": 7.26,
+        "sector_median_dividend_yield": 4.161107606476841,
+        "dividend_yield_premium_pct": -17.52,
         "earnings_growth_pct": 23.04,
         "sector_median_earnings_growth_pct": 38.48,
         "earnings_growth_gap_pp": -15.44
@@ -7714,9 +7714,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:40.482Z",
+        "calculated_at": "2026-12-21T14:36:14.056Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -7726,10 +7726,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 8.02,
-        "pe_premium_pct": 74.56,
-        "sector_median_dividend_yield": 4.126050502577261,
-        "dividend_yield_premium_pct": -16.82,
+        "sector_median_pe": 7.26,
+        "pe_premium_pct": 92.84,
+        "sector_median_dividend_yield": 4.161107606476841,
+        "dividend_yield_premium_pct": -17.52,
         "earnings_growth_gap_pp": -15.44
       },
       "dividend_quality": {
@@ -7743,18 +7743,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 38489840.905,
+        "median_value_traded_20d": 35829711.08,
         "median_value_traded_50d": 39823567.575,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 10.0,
-        "volatility_percentile_1y": 0.4,
-        "rsi_percentile_1y": 41.6,
-        "distance_from_52w_high_pct": -53.31,
-        "distance_from_52w_low_pct": 4.92
+        "price_percentile_1y": 8.0,
+        "volatility_percentile_1y": 1.2,
+        "rsi_percentile_1y": 28.4,
+        "distance_from_52w_high_pct": -53.6,
+        "distance_from_52w_low_pct": 4.27
       },
       "technical_context": {
         "trend": "bearish",
@@ -7767,7 +7767,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 20,
@@ -7876,10 +7876,10 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 365.47,
-        "price_vs_ema200_pct": -20.27,
-        "return_30d_pct": 0.31,
-        "max_drawdown_30d_pct": -4.02,
+        "ema200": 364.99,
+        "price_vs_ema200_pct": -20.17,
+        "return_30d_pct": -1.86,
+        "max_drawdown_30d_pct": -4.41,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -7945,9 +7945,9 @@
         "revenue_cagr_3y": 4.447589231293891,
         "eps_cagr_3y": 24.466626863378483,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": 32.65,
-        "sector_median_pe": 9.77,
-        "sector_median_dividend_yield": 1.896551724137931,
+        "pe_sector_premium_pct": 32.38,
+        "sector_median_pe": 9.79,
+        "sector_median_dividend_yield": 1.9213302592049186,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": -50.43,
         "sector_median_earnings_growth_pct": 8.9,
@@ -7962,9 +7962,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:41.986Z",
+        "calculated_at": "2026-12-21T14:36:15.517Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -7974,9 +7974,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 9.77,
-        "pe_premium_pct": 32.65,
-        "sector_median_dividend_yield": 1.896551724137931,
+        "sector_median_pe": 9.79,
+        "pe_premium_pct": 32.38,
+        "sector_median_dividend_yield": 1.9213302592049186,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": -59.33
       },
@@ -7991,18 +7991,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 549180194.5350001,
+        "median_value_traded_20d": 421558815.06,
         "median_value_traded_50d": 466189759.735,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": 100.0
       },
       "historical_context": {
-        "price_percentile_1y": 58.8,
-        "volatility_percentile_1y": 20.8,
-        "rsi_percentile_1y": 33.2,
-        "distance_from_52w_high_pct": -20.99,
-        "distance_from_52w_low_pct": 37.85
+        "price_percentile_1y": 54.8,
+        "volatility_percentile_1y": 21.2,
+        "rsi_percentile_1y": 20.0,
+        "distance_from_52w_high_pct": -20.41,
+        "distance_from_52w_low_pct": 35.36
       },
       "technical_context": {
         "trend": "bearish",
@@ -8015,7 +8015,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 18,
@@ -8129,10 +8129,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 98.87,
-        "price_vs_ema200_pct": -0.23,
-        "return_30d_pct": 0.41,
-        "max_drawdown_30d_pct": -7.57,
+        "ema200": 98.85,
+        "price_vs_ema200_pct": -0.21,
+        "return_30d_pct": -8.05,
+        "max_drawdown_30d_pct": -9.06,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -13407,10 +13407,10 @@
         "revenue_cagr_3y": -2.5596708728639617,
         "eps_cagr_3y": -8.889836567013132,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -10.28,
-        "sector_median_pe": 2.53,
-        "sector_median_dividend_yield": 2.068631275340733,
-        "dividend_yield_premium_pct": 1.23,
+        "pe_sector_premium_pct": -3.81,
+        "sector_median_pe": 2.3600000000000003,
+        "sector_median_dividend_yield": 2.0940027760493947,
+        "dividend_yield_premium_pct": 0.0,
         "earnings_growth_pct": 84.61,
         "sector_median_earnings_growth_pct": null,
         "earnings_growth_gap_pp": null
@@ -13424,7 +13424,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:43.473Z",
+        "calculated_at": "2026-12-21T14:36:16.977Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -13436,10 +13436,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 2.53,
-        "pe_premium_pct": -10.28,
-        "sector_median_dividend_yield": 2.068631275340733,
-        "dividend_yield_premium_pct": 1.23,
+        "sector_median_pe": 2.3600000000000003,
+        "pe_premium_pct": -3.81,
+        "sector_median_dividend_yield": 2.0940027760493947,
+        "dividend_yield_premium_pct": 0.0,
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
@@ -13477,10 +13477,10 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
-      "raw_score": 19.0,
+      "raw_score": 18.0,
       "available_weight": 43,
       "coverage_pct": 43,
       "ranking_eligible": false,
@@ -13489,7 +13489,7 @@
         "growth": 6,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 6.0,
+        "valuation": 5.0,
         "dividends": 5
       },
       "metric_details": {
@@ -13559,7 +13559,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 6.0,
+          "points": 5.0,
           "max": 8,
           "available": true
         },
@@ -15077,6 +15077,254 @@
       }
     },
     {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering",
+      "sector": "automobile-assembler",
+      "price": 1260.68,
+      "market_cap": 85137.53161,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": 12.312338322156503,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": 3.28,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": 2.7762794682234984,
+        "dividend_years_5y": 2,
+        "payout_ratio": 9.109601520002082,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null,
+        "revenue_growth_years": 3,
+        "eps_growth_years": 3,
+        "revenue_cagr_3y": 119.31403486450466,
+        "eps_cagr_3y": 187.3431022460959,
+        "positive_eps_years_4y": 4,
+        "pe_sector_premium_pct": -54.82,
+        "sector_median_pe": 7.26,
+        "sector_median_dividend_yield": 4.161107606476841,
+        "dividend_yield_premium_pct": -33.28,
+        "earnings_growth_pct": 44.49,
+        "sector_median_earnings_growth_pct": 23.04,
+        "earnings_growth_gap_pp": 21.45
+      },
+      "source_records": {
+        "research_package": true,
+        "profile": true,
+        "financials": true,
+        "dividends": true,
+        "quote": true,
+        "screener": true
+      },
+      "data_freshness": {
+        "calculated_at": "2026-12-21T14:36:18.457Z",
+        "price_timestamp": "2026-12-21T15:36:08.256+05:00",
+        "price_session": "2026-12-21",
+        "data_status": "delayed",
+        "delayed": true,
+        "methodology": "psx-lens-ta/1.0",
+        "bars_used": 320,
+        "high_low_proxied_bars": 0,
+        "note": "computed from delayed daily bars. never live."
+      },
+      "source_status": "delayed",
+      "sector_valuation": {
+        "sector_median_pe": 7.26,
+        "pe_premium_pct": -54.82,
+        "sector_median_dividend_yield": 4.161107606476841,
+        "dividend_yield_premium_pct": -33.28,
+        "earnings_growth_gap_pp": 21.45
+      },
+      "dividend_quality": {
+        "consecutive_years_paid": 2.0,
+        "years_paid": 2.0,
+        "earnings_coverage": 11.16,
+        "operating_cash_flow_coverage": null,
+        "free_cash_flow_coverage": null,
+        "special_dependency_pct": 0.0,
+        "cuts": 1,
+        "omissions": 0
+      },
+      "liquidity_quality": {
+        "median_value_traded_20d": 163106411.925,
+        "median_value_traded_50d": 315593510.96000004,
+        "trading_days_pct_20d": 100.0,
+        "zero_volume_days_20d": 0.0,
+        "liquidity_percentile_in_sector": null
+      },
+      "historical_context": {
+        "price_percentile_1y": 0.8,
+        "volatility_percentile_1y": 38.8,
+        "rsi_percentile_1y": 12.0,
+        "distance_from_52w_high_pct": -48.67,
+        "distance_from_52w_low_pct": 2.52
+      },
+      "technical_context": {
+        "trend": "bearish",
+        "momentum": "mixed",
+        "volatility": "moderate",
+        "volume_confirmation": "weak",
+        "bars_used": 320.0
+      },
+      "shariah_screening": {
+        "basis": "Provider KMI-30 constituents",
+        "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
+        "universe_source": "Provider KMI-30 constituents endpoint",
+        "checked_at": "2026-12-21T14:35:53+00:00"
+      },
+      "score": null,
+      "raw_score": 37,
+      "available_weight": 43,
+      "coverage_pct": 43,
+      "ranking_eligible": false,
+      "score_breakdown": {
+        "profitability": 4,
+        "growth": 20,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 8,
+        "dividends": 5
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 4,
+          "max": 5,
+          "available": true
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_3y": {
+          "points": 7,
+          "max": 7,
+          "available": true
+        },
+        "eps_cagr_3y": {
+          "points": 7,
+          "max": 7,
+          "available": true
+        },
+        "positive_eps_years_4y": {
+          "points": 6,
+          "max": 6,
+          "available": true
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "pe_sector_premium_pct": {
+          "points": 8,
+          "max": 8,
+          "available": true
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 4,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 3,
+          "max": 3,
+          "available": true
+        },
+        "dividend_yield": {
+          "points": 1,
+          "max": 3,
+          "available": true
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "automobile-assembler",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "ema200": 1699.71,
+        "price_vs_ema200_pct": -25.83,
+        "return_30d_pct": -16.24,
+        "max_drawdown_30d_pct": -18.29,
+        "return_1y_pct": null,
+        "return_5y_cagr_pct": null,
+        "max_drawdown_1y_pct": null,
+        "observations": 30,
+        "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
+        "trend_context": "Historical price context; not a buy/sell signal"
+      },
+      "secondary_financials": {
+        "status": "no_data",
+        "basis": null,
+        "years_available": [],
+        "latest_period": null,
+        "record_count": 0,
+        "records": []
+      }
+    },
+    {
       "symbol": "DGKC",
       "name": "D.G.K.Cement",
       "sector": "cement",
@@ -15124,10 +15372,10 @@
         "revenue_cagr_3y": 6.979691914900066,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 3,
-        "pe_sector_premium_pct": -26.1,
-        "sector_median_pe": 9.77,
-        "sector_median_dividend_yield": 1.896551724137931,
-        "dividend_yield_premium_pct": -72.41,
+        "pe_sector_premium_pct": -26.25,
+        "sector_median_pe": 9.79,
+        "sector_median_dividend_yield": 1.9213302592049186,
+        "dividend_yield_premium_pct": -72.76,
         "earnings_growth_pct": 31.72,
         "sector_median_earnings_growth_pct": 7.95,
         "earnings_growth_gap_pp": 23.77
@@ -15141,7 +15389,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:44.959Z",
+        "calculated_at": "2026-12-21T14:36:19.940Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -15153,10 +15401,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 9.77,
-        "pe_premium_pct": -26.1,
-        "sector_median_dividend_yield": 1.896551724137931,
-        "dividend_yield_premium_pct": -72.41,
+        "sector_median_pe": 9.79,
+        "pe_premium_pct": -26.25,
+        "sector_median_dividend_yield": 1.9213302592049186,
+        "dividend_yield_premium_pct": -72.76,
         "earnings_growth_gap_pp": 23.77
       },
       "dividend_quality": {
@@ -15194,7 +15442,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 24,
@@ -15454,254 +15702,6 @@
       }
     },
     {
-      "symbol": "SAZEW",
-      "name": "Sazgar Engineering",
-      "sector": "automobile-assembler",
-      "price": 1260.68,
-      "market_cap": 85137.53161,
-      "fundamentals": {
-        "roe": null,
-        "net_margin": 12.312338322156503,
-        "roa": null,
-        "revenue_cagr_5y": null,
-        "eps_cagr_5y": null,
-        "positive_eps_years_5y": null,
-        "debt_to_equity": null,
-        "interest_coverage": null,
-        "current_ratio": null,
-        "fcf_positive_years_5y": null,
-        "fcf_to_net_income": null,
-        "pe": 3.28,
-        "pb": null,
-        "ev_ebitda": null,
-        "dividend_yield": 2.7762794682234984,
-        "dividend_years_5y": 2,
-        "payout_ratio": 9.109601520002082,
-        "capital_adequacy_ratio": null,
-        "infection_ratio": null,
-        "provision_coverage": null,
-        "nim": null,
-        "cost_to_income": null,
-        "casa_ratio": null,
-        "deposit_growth_5y": null,
-        "gross_margin": null,
-        "ebitda_margin": null,
-        "net_debt_to_ebitda": null,
-        "capacity_utilization": null,
-        "production_growth_5y": null,
-        "reserve_replacement_ratio": null,
-        "lifting_cost": null,
-        "receivable_days": null,
-        "inventory_days": null,
-        "plant_availability": null,
-        "recurring_revenue_pct": null,
-        "export_revenue_pct": null,
-        "revenue_growth_years": 3,
-        "eps_growth_years": 3,
-        "revenue_cagr_3y": 119.31403486450466,
-        "eps_cagr_3y": 187.3431022460959,
-        "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -59.1,
-        "sector_median_pe": 8.02,
-        "sector_median_dividend_yield": 4.126050502577261,
-        "dividend_yield_premium_pct": -32.71,
-        "earnings_growth_pct": 44.49,
-        "sector_median_earnings_growth_pct": 23.04,
-        "earnings_growth_gap_pp": 21.45
-      },
-      "source_records": {
-        "research_package": true,
-        "profile": true,
-        "financials": true,
-        "dividends": true,
-        "quote": true,
-        "screener": true
-      },
-      "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:46.451Z",
-        "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
-        "data_status": "delayed",
-        "delayed": true,
-        "methodology": "psx-lens-ta/1.0",
-        "bars_used": 320,
-        "high_low_proxied_bars": 0,
-        "note": "computed from delayed daily bars. never live."
-      },
-      "source_status": "delayed",
-      "sector_valuation": {
-        "sector_median_pe": 8.02,
-        "pe_premium_pct": -59.1,
-        "sector_median_dividend_yield": 4.126050502577261,
-        "dividend_yield_premium_pct": -32.71,
-        "earnings_growth_gap_pp": 21.45
-      },
-      "dividend_quality": {
-        "consecutive_years_paid": 2.0,
-        "years_paid": 2.0,
-        "earnings_coverage": 11.16,
-        "operating_cash_flow_coverage": null,
-        "free_cash_flow_coverage": null,
-        "special_dependency_pct": 0.0,
-        "cuts": 1,
-        "omissions": 0
-      },
-      "liquidity_quality": {
-        "median_value_traded_20d": 171722888.89499998,
-        "median_value_traded_50d": 315593510.96000004,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": null
-      },
-      "historical_context": {
-        "price_percentile_1y": 1.2,
-        "volatility_percentile_1y": 40.0,
-        "rsi_percentile_1y": 14.0,
-        "distance_from_52w_high_pct": -47.93,
-        "distance_from_52w_low_pct": 3.97
-      },
-      "technical_context": {
-        "trend": "bearish",
-        "momentum": "mixed",
-        "volatility": "moderate",
-        "volume_confirmation": "weak",
-        "bars_used": 320.0
-      },
-      "shariah_screening": {
-        "basis": "Provider KMI-30 constituents",
-        "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
-        "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
-      },
-      "score": null,
-      "raw_score": 37,
-      "available_weight": 43,
-      "coverage_pct": 43,
-      "ranking_eligible": false,
-      "score_breakdown": {
-        "profitability": 4,
-        "growth": 20,
-        "balance_sheet": 0,
-        "cash_flow": 0,
-        "valuation": 8,
-        "dividends": 5
-      },
-      "metric_details": {
-        "roe": {
-          "points": 0,
-          "max": 10,
-          "available": false
-        },
-        "net_margin": {
-          "points": 4,
-          "max": 5,
-          "available": true
-        },
-        "roa": {
-          "points": 0,
-          "max": 5,
-          "available": false
-        },
-        "revenue_cagr_3y": {
-          "points": 7,
-          "max": 7,
-          "available": true
-        },
-        "eps_cagr_3y": {
-          "points": 7,
-          "max": 7,
-          "available": true
-        },
-        "positive_eps_years_4y": {
-          "points": 6,
-          "max": 6,
-          "available": true
-        },
-        "debt_to_equity": {
-          "points": 0,
-          "max": 8,
-          "available": false
-        },
-        "interest_coverage": {
-          "points": 0,
-          "max": 6,
-          "available": false
-        },
-        "current_ratio": {
-          "points": 0,
-          "max": 6,
-          "available": false
-        },
-        "fcf_positive_years_5y": {
-          "points": 0,
-          "max": 8,
-          "available": false
-        },
-        "fcf_to_net_income": {
-          "points": 0,
-          "max": 7,
-          "available": false
-        },
-        "pb": {
-          "points": 0,
-          "max": 4,
-          "available": false
-        },
-        "ev_ebitda": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        },
-        "pe_sector_premium_pct": {
-          "points": 8,
-          "max": 8,
-          "available": true
-        },
-        "dividend_years_5y": {
-          "points": 1,
-          "max": 4,
-          "available": true
-        },
-        "payout_ratio": {
-          "points": 3,
-          "max": 3,
-          "available": true
-        },
-        "dividend_yield": {
-          "points": 1,
-          "max": 3,
-          "available": true
-        }
-      },
-      "peer_model": "Non-bank industrial/general",
-      "signal": "INSUFFICIENT DATA",
-      "sector_context_metrics": {
-        "peer_group": "automobile-assembler",
-        "metrics": {}
-      },
-      "long_term_trend": {
-        "ema200": 1703.91,
-        "price_vs_ema200_pct": -26.01,
-        "return_30d_pct": -9.19,
-        "max_drawdown_30d_pct": -18.29,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
-        "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
-      },
-      "secondary_financials": {
-        "status": "no_data",
-        "basis": null,
-        "years_available": [],
-        "latest_period": null,
-        "record_count": 0,
-        "records": []
-      }
-    },
-    {
       "symbol": "CNERGY",
       "name": "Cnergyico PK",
       "sector": "refinery",
@@ -15749,9 +15749,9 @@
         "revenue_cagr_3y": 20.398110170259677,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 2,
-        "pe_sector_premium_pct": -3.16,
-        "sector_median_pe": 2.53,
-        "sector_median_dividend_yield": 2.068631275340733,
+        "pe_sector_premium_pct": 3.81,
+        "sector_median_pe": 2.3600000000000003,
+        "sector_median_dividend_yield": 2.0940027760493947,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": null,
         "sector_median_earnings_growth_pct": 84.61,
@@ -15766,7 +15766,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:47.942Z",
+        "calculated_at": "2026-12-21T14:36:21.407Z",
         "price_timestamp": "2026-12-21T15:47:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -15778,9 +15778,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 2.53,
-        "pe_premium_pct": -3.16,
-        "sector_median_dividend_yield": 2.068631275340733,
+        "sector_median_pe": 2.3600000000000003,
+        "pe_premium_pct": 3.81,
+        "sector_median_dividend_yield": 2.0940027760493947,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": null
       },
@@ -15819,10 +15819,10 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
-      "raw_score": 14.0,
+      "raw_score": 13.0,
       "available_weight": 30,
       "coverage_pct": 30,
       "ranking_eligible": false,
@@ -15831,7 +15831,7 @@
         "growth": 9,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 5.0,
+        "valuation": 4.0,
         "dividends": 0
       },
       "metric_details": {
@@ -15896,7 +15896,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 5.0,
+          "points": 4.0,
           "max": 8,
           "available": true
         },
@@ -16163,10 +16163,10 @@
         "revenue_cagr_3y": 2.876349579879367,
         "eps_cagr_3y": 12.08689935253917,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -37.75,
-        "sector_median_pe": 5.59,
-        "sector_median_dividend_yield": 3.7018756169792693,
-        "dividend_yield_premium_pct": 1.15,
+        "pe_sector_premium_pct": -36.61,
+        "sector_median_pe": 5.49,
+        "sector_median_dividend_yield": 3.744383424862706,
+        "dividend_yield_premium_pct": 0.0,
         "earnings_growth_pct": -23.09,
         "sector_median_earnings_growth_pct": -10.235,
         "earnings_growth_gap_pp": -12.85
@@ -16180,9 +16180,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:49.428Z",
+        "calculated_at": "2026-12-21T14:36:22.903Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -16192,10 +16192,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 5.59,
-        "pe_premium_pct": -37.75,
-        "sector_median_dividend_yield": 3.7018756169792693,
-        "dividend_yield_premium_pct": 1.15,
+        "sector_median_pe": 5.49,
+        "pe_premium_pct": -36.61,
+        "sector_median_dividend_yield": 3.744383424862706,
+        "dividend_yield_premium_pct": 0.0,
         "earnings_growth_gap_pp": -12.85
       },
       "dividend_quality": {
@@ -16209,31 +16209,31 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 57833133.24,
-        "median_value_traded_50d": 66077734.64,
+        "median_value_traded_20d": 56456782.03,
+        "median_value_traded_50d": 64570136.400000006,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 0.0,
-        "volatility_percentile_1y": 0.4,
+        "volatility_percentile_1y": 0.8,
         "rsi_percentile_1y": 0.4,
-        "distance_from_52w_high_pct": -35.51,
+        "distance_from_52w_high_pct": -36.24,
         "distance_from_52w_low_pct": 0.0
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
         "volatility": "low",
-        "volume_confirmation": "mixed",
+        "volume_confirmation": "weak",
         "bars_used": 320.0
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -16348,258 +16348,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 99.6,
-        "price_vs_ema200_pct": -19.56,
-        "return_30d_pct": -11.87,
-        "max_drawdown_30d_pct": -14.47,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
-        "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
-      },
-      "secondary_financials": {
-        "status": "no_data",
-        "basis": null,
-        "years_available": [],
-        "latest_period": null,
-        "record_count": 0,
-        "records": []
-      }
-    },
-    {
-      "symbol": "GHNI",
-      "name": "Ghandhara Ind.",
-      "sector": "automobile-assembler",
-      "price": 1061.38,
-      "market_cap": 45847.11614,
-      "fundamentals": {
-        "roe": null,
-        "net_margin": 11.419273134910481,
-        "roa": null,
-        "revenue_cagr_5y": null,
-        "eps_cagr_5y": null,
-        "positive_eps_years_5y": 5,
-        "debt_to_equity": null,
-        "interest_coverage": null,
-        "current_ratio": null,
-        "fcf_positive_years_5y": null,
-        "fcf_to_net_income": null,
-        "pe": 5.69,
-        "pb": null,
-        "ev_ebitda": null,
-        "dividend_yield": null,
-        "dividend_years_5y": 1,
-        "payout_ratio": null,
-        "capital_adequacy_ratio": null,
-        "infection_ratio": null,
-        "provision_coverage": null,
-        "nim": null,
-        "cost_to_income": null,
-        "casa_ratio": null,
-        "deposit_growth_5y": null,
-        "gross_margin": null,
-        "ebitda_margin": null,
-        "net_debt_to_ebitda": null,
-        "capacity_utilization": null,
-        "production_growth_5y": null,
-        "reserve_replacement_ratio": null,
-        "lifting_cost": null,
-        "receivable_days": null,
-        "inventory_days": null,
-        "plant_availability": null,
-        "recurring_revenue_pct": null,
-        "export_revenue_pct": null,
-        "revenue_growth_years": 3,
-        "eps_growth_years": 3,
-        "revenue_cagr_3y": 60.97158293831728,
-        "eps_cagr_3y": 238.00212963959785,
-        "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -29.05,
-        "sector_median_pe": 8.02,
-        "sector_median_dividend_yield": 4.126050502577261,
-        "dividend_yield_premium_pct": null,
-        "earnings_growth_pct": 51.12,
-        "sector_median_earnings_growth_pct": 23.04,
-        "earnings_growth_gap_pp": 28.08
-      },
-      "source_records": {
-        "research_package": true,
-        "profile": true,
-        "financials": true,
-        "dividends": true,
-        "quote": true,
-        "screener": true
-      },
-      "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:50.931Z",
-        "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
-        "data_status": "delayed",
-        "delayed": true,
-        "methodology": "psx-lens-ta/1.0",
-        "bars_used": 320,
-        "high_low_proxied_bars": 0,
-        "note": "computed from delayed daily bars. never live."
-      },
-      "source_status": "delayed",
-      "sector_valuation": {
-        "sector_median_pe": 8.02,
-        "pe_premium_pct": -29.05,
-        "sector_median_dividend_yield": 4.126050502577261,
-        "dividend_yield_premium_pct": null,
-        "earnings_growth_gap_pp": 28.08
-      },
-      "dividend_quality": {
-        "consecutive_years_paid": 1.0,
-        "years_paid": 1.0,
-        "earnings_coverage": null,
-        "operating_cash_flow_coverage": null,
-        "free_cash_flow_coverage": null,
-        "special_dependency_pct": null,
-        "cuts": 0,
-        "omissions": 0
-      },
-      "liquidity_quality": {
-        "median_value_traded_20d": 46390590.894999996,
-        "median_value_traded_50d": 99112476.09,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": null
-      },
-      "historical_context": {
-        "price_percentile_1y": 64.0,
-        "volatility_percentile_1y": 11.2,
-        "rsi_percentile_1y": 12.4,
-        "distance_from_52w_high_pct": -19.73,
-        "distance_from_52w_low_pct": 79.99
-      },
-      "technical_context": {
-        "trend": "bearish",
-        "momentum": "mixed",
-        "volatility": "moderate",
-        "volume_confirmation": "weak",
-        "bars_used": 320.0
-      },
-      "shariah_screening": {
-        "basis": "Provider KMI-30 constituents",
-        "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
-        "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
-      },
-      "score": null,
-      "raw_score": 31,
-      "available_weight": 35,
-      "coverage_pct": 35,
-      "ranking_eligible": false,
-      "score_breakdown": {
-        "profitability": 4,
-        "growth": 18,
-        "balance_sheet": 0,
-        "cash_flow": 0,
-        "valuation": 8,
-        "dividends": 1
-      },
-      "metric_details": {
-        "roe": {
-          "points": 0,
-          "max": 10,
-          "available": false
-        },
-        "net_margin": {
-          "points": 4,
-          "max": 5,
-          "available": true
-        },
-        "roa": {
-          "points": 0,
-          "max": 5,
-          "available": false
-        },
-        "revenue_cagr_3y": {
-          "points": 7,
-          "max": 7,
-          "available": true
-        },
-        "eps_cagr_3y": {
-          "points": 7,
-          "max": 7,
-          "available": true
-        },
-        "positive_eps_years_5y": {
-          "points": 4,
-          "max": 4,
-          "available": true
-        },
-        "debt_to_equity": {
-          "points": 0,
-          "max": 8,
-          "available": false
-        },
-        "interest_coverage": {
-          "points": 0,
-          "max": 6,
-          "available": false
-        },
-        "current_ratio": {
-          "points": 0,
-          "max": 6,
-          "available": false
-        },
-        "fcf_positive_years_5y": {
-          "points": 0,
-          "max": 8,
-          "available": false
-        },
-        "fcf_to_net_income": {
-          "points": 0,
-          "max": 7,
-          "available": false
-        },
-        "pb": {
-          "points": 0,
-          "max": 4,
-          "available": false
-        },
-        "ev_ebitda": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        },
-        "pe_sector_premium_pct": {
-          "points": 8,
-          "max": 8,
-          "available": true
-        },
-        "dividend_years_5y": {
-          "points": 1,
-          "max": 4,
-          "available": true
-        },
-        "payout_ratio": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        },
-        "dividend_yield": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        }
-      },
-      "peer_model": "Non-bank industrial/general",
-      "signal": "INSUFFICIENT DATA",
-      "sector_context_metrics": {
-        "peer_group": "automobile-assembler",
-        "metrics": {}
-      },
-      "long_term_trend": {
-        "ema200": 1057.22,
-        "price_vs_ema200_pct": 0.39,
-        "return_30d_pct": -10.47,
-        "max_drawdown_30d_pct": -16.28,
+        "ema200": 99.36,
+        "price_vs_ema200_pct": -19.36,
+        "return_30d_pct": -14.73,
+        "max_drawdown_30d_pct": -15.44,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -16665,9 +16417,9 @@
         "revenue_cagr_3y": 10.241718761989183,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 3,
-        "pe_sector_premium_pct": 13.44,
-        "sector_median_pe": 2.53,
-        "sector_median_dividend_yield": 2.068631275340733,
+        "pe_sector_premium_pct": 21.61,
+        "sector_median_pe": 2.3600000000000003,
+        "sector_median_dividend_yield": 2.0940027760493947,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": null,
         "sector_median_earnings_growth_pct": 84.61,
@@ -16682,9 +16434,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:52.557Z",
+        "calculated_at": "2026-12-21T14:36:24.366Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -16694,9 +16446,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 2.53,
-        "pe_premium_pct": 13.44,
-        "sector_median_dividend_yield": 2.068631275340733,
+        "sector_median_pe": 2.3600000000000003,
+        "pe_premium_pct": 21.61,
+        "sector_median_dividend_yield": 2.0940027760493947,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": null
       },
@@ -16711,31 +16463,31 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 391629974.87,
+        "median_value_traded_20d": 410347523.7,
         "median_value_traded_50d": 816380458.24,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 66.4,
-        "volatility_percentile_1y": 6.4,
-        "rsi_percentile_1y": 17.2,
-        "distance_from_52w_high_pct": -27.42,
-        "distance_from_52w_low_pct": 213.37
+        "price_percentile_1y": 64.0,
+        "volatility_percentile_1y": 38.4,
+        "rsi_percentile_1y": 3.6,
+        "distance_from_52w_high_pct": -34.04,
+        "distance_from_52w_low_pct": 184.8
       },
       "technical_context": {
         "trend": "bearish",
-        "momentum": "neutral",
-        "volatility": "moderate",
-        "volume_confirmation": "weak",
+        "momentum": "mixed",
+        "volatility": "high",
+        "volume_confirmation": "mixed",
         "bars_used": 320.0
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 9.0,
@@ -16845,10 +16597,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 67.54,
-        "price_vs_ema200_pct": 6.26,
-        "return_30d_pct": -7.69,
-        "max_drawdown_30d_pct": -9.69,
+        "ema200": 67.58,
+        "price_vs_ema200_pct": 6.2,
+        "return_30d_pct": -7.11,
+        "max_drawdown_30d_pct": -12.86,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -18197,9 +17949,9 @@
         "revenue_cagr_3y": 11.780492244010832,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 3,
-        "pe_sector_premium_pct": 489.8,
-        "sector_median_pe": 14.71,
-        "sector_median_dividend_yield": 5.242029909123702,
+        "pe_sector_premium_pct": 439.89,
+        "sector_median_pe": 16.07,
+        "sector_median_dividend_yield": 5.280238646943445,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": null,
         "sector_median_earnings_growth_pct": 28.16,
@@ -18214,9 +17966,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:54.043Z",
+        "calculated_at": "2026-12-21T14:36:25.859Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -18226,9 +17978,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 14.71,
-        "pe_premium_pct": 489.8,
-        "sector_median_dividend_yield": 5.242029909123702,
+        "sector_median_pe": 16.07,
+        "pe_premium_pct": 439.89,
+        "sector_median_dividend_yield": 5.280238646943445,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": null
       },
@@ -18243,23 +17995,23 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 57304424.675,
+        "median_value_traded_20d": 54288610.05,
         "median_value_traded_50d": 65529454.769999996,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 2.8,
-        "volatility_percentile_1y": 10.4,
-        "rsi_percentile_1y": 10.8,
-        "distance_from_52w_high_pct": -44.75,
-        "distance_from_52w_low_pct": 1.51
+        "price_percentile_1y": 0.4,
+        "volatility_percentile_1y": 1.2,
+        "rsi_percentile_1y": 8.4,
+        "distance_from_52w_high_pct": -45.4,
+        "distance_from_52w_low_pct": 0.33
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
-        "volatility": "moderate",
+        "volatility": "low",
         "volume_confirmation": "weak",
         "bars_used": 320.0
       },
@@ -18267,7 +18019,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 7,
@@ -18371,10 +18123,258 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 88.21,
-        "price_vs_ema200_pct": -16.39,
-        "return_30d_pct": -3.25,
-        "max_drawdown_30d_pct": -9.52,
+        "ema200": 88.05,
+        "price_vs_ema200_pct": -16.24,
+        "return_30d_pct": -9.24,
+        "max_drawdown_30d_pct": -10.21,
+        "return_1y_pct": null,
+        "return_5y_cagr_pct": null,
+        "max_drawdown_1y_pct": null,
+        "observations": 30,
+        "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
+        "trend_context": "Historical price context; not a buy/sell signal"
+      },
+      "secondary_financials": {
+        "status": "no_data",
+        "basis": null,
+        "years_available": [],
+        "latest_period": null,
+        "record_count": 0,
+        "records": []
+      }
+    },
+    {
+      "symbol": "GHNI",
+      "name": "Ghandhara Ind.",
+      "sector": "automobile-assembler",
+      "price": 1061.38,
+      "market_cap": 45224.17484000001,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": 11.419273134910481,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": 5,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": 5.69,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 1,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null,
+        "revenue_growth_years": 3,
+        "eps_growth_years": 3,
+        "revenue_cagr_3y": 60.97158293831728,
+        "eps_cagr_3y": 238.00212963959785,
+        "positive_eps_years_4y": 4,
+        "pe_sector_premium_pct": -21.63,
+        "sector_median_pe": 7.26,
+        "sector_median_dividend_yield": 4.161107606476841,
+        "dividend_yield_premium_pct": null,
+        "earnings_growth_pct": 51.12,
+        "sector_median_earnings_growth_pct": 23.04,
+        "earnings_growth_gap_pp": 28.08
+      },
+      "source_records": {
+        "research_package": true,
+        "profile": true,
+        "financials": true,
+        "dividends": true,
+        "quote": true,
+        "screener": true
+      },
+      "data_freshness": {
+        "calculated_at": "2026-12-21T14:36:27.322Z",
+        "price_timestamp": "2026-12-21T15:49:00+05:00",
+        "price_session": "2026-12-21",
+        "data_status": "delayed",
+        "delayed": true,
+        "methodology": "psx-lens-ta/1.0",
+        "bars_used": 320,
+        "high_low_proxied_bars": 0,
+        "note": "computed from delayed daily bars. never live."
+      },
+      "source_status": "delayed",
+      "sector_valuation": {
+        "sector_median_pe": 7.26,
+        "pe_premium_pct": -21.63,
+        "sector_median_dividend_yield": 4.161107606476841,
+        "dividend_yield_premium_pct": null,
+        "earnings_growth_gap_pp": 28.08
+      },
+      "dividend_quality": {
+        "consecutive_years_paid": 1.0,
+        "years_paid": 1.0,
+        "earnings_coverage": null,
+        "operating_cash_flow_coverage": null,
+        "free_cash_flow_coverage": null,
+        "special_dependency_pct": null,
+        "cuts": 0,
+        "omissions": 0
+      },
+      "liquidity_quality": {
+        "median_value_traded_20d": 43596658.379999995,
+        "median_value_traded_50d": 99112476.09,
+        "trading_days_pct_20d": 100.0,
+        "zero_volume_days_20d": 0.0,
+        "liquidity_percentile_in_sector": null
+      },
+      "historical_context": {
+        "price_percentile_1y": 61.6,
+        "volatility_percentile_1y": 12.0,
+        "rsi_percentile_1y": 6.8,
+        "distance_from_52w_high_pct": -20.94,
+        "distance_from_52w_low_pct": 77.27
+      },
+      "technical_context": {
+        "trend": "bearish",
+        "momentum": "mixed",
+        "volatility": "moderate",
+        "volume_confirmation": "weak",
+        "bars_used": 320.0
+      },
+      "shariah_screening": {
+        "basis": "Provider KMI-30 constituents",
+        "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
+        "universe_source": "Provider KMI-30 constituents endpoint",
+        "checked_at": "2026-12-21T14:35:53+00:00"
+      },
+      "score": null,
+      "raw_score": 31,
+      "available_weight": 35,
+      "coverage_pct": 35,
+      "ranking_eligible": false,
+      "score_breakdown": {
+        "profitability": 4,
+        "growth": 18,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 8,
+        "dividends": 1
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 4,
+          "max": 5,
+          "available": true
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_3y": {
+          "points": 7,
+          "max": 7,
+          "available": true
+        },
+        "eps_cagr_3y": {
+          "points": 7,
+          "max": 7,
+          "available": true
+        },
+        "positive_eps_years_5y": {
+          "points": 4,
+          "max": 4,
+          "available": true
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "pe_sector_premium_pct": {
+          "points": 8,
+          "max": 8,
+          "available": true
+        },
+        "dividend_years_5y": {
+          "points": 1,
+          "max": 4,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_yield": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "automobile-assembler",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "ema200": 1057.07,
+        "price_vs_ema200_pct": 0.41,
+        "return_30d_pct": -15.06,
+        "max_drawdown_30d_pct": -17.54,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -18440,9 +18440,9 @@
         "revenue_cagr_3y": 8.615901102195323,
         "eps_cagr_3y": -23.33625943447507,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -15.09,
-        "sector_median_pe": 7.82,
-        "sector_median_dividend_yield": 1.9956096587507484,
+        "pe_sector_premium_pct": -13.99,
+        "sector_median_pe": 7.72,
+        "sector_median_dividend_yield": 2.0034057898427324,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": -8.83,
         "sector_median_earnings_growth_pct": 53.555,
@@ -18457,9 +18457,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:55.590Z",
+        "calculated_at": "2026-12-21T14:36:28.782Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -18469,9 +18469,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 7.82,
-        "pe_premium_pct": -15.09,
-        "sector_median_dividend_yield": 1.9956096587507484,
+        "sector_median_pe": 7.72,
+        "pe_premium_pct": -13.99,
+        "sector_median_dividend_yield": 2.0034057898427324,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": -62.38
       },
@@ -18487,17 +18487,17 @@
       },
       "liquidity_quality": {
         "median_value_traded_20d": 53211612.754999995,
-        "median_value_traded_50d": 79913974.91,
+        "median_value_traded_50d": 83045012.81,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": 100.0
       },
       "historical_context": {
-        "price_percentile_1y": 1.2,
+        "price_percentile_1y": 0.4,
         "volatility_percentile_1y": 4.8,
-        "rsi_percentile_1y": 2.4,
-        "distance_from_52w_high_pct": -41.14,
-        "distance_from_52w_low_pct": 2.07
+        "rsi_percentile_1y": 1.6,
+        "distance_from_52w_high_pct": -42.17,
+        "distance_from_52w_low_pct": 0.29
       },
       "technical_context": {
         "trend": "bearish",
@@ -18510,7 +18510,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 14.0,
@@ -18623,10 +18623,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 141.1,
-        "price_vs_ema200_pct": -15.95,
-        "return_30d_pct": -9.04,
-        "max_drawdown_30d_pct": -11.5,
+        "ema200": 140.87,
+        "price_vs_ema200_pct": -15.82,
+        "return_30d_pct": -13.05,
+        "max_drawdown_30d_pct": -13.05,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -18692,9 +18692,9 @@
         "revenue_cagr_3y": 6.7393767303689955,
         "eps_cagr_3y": 26.768655288489775,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -19.38,
-        "sector_median_pe": 9.34,
-        "sector_median_dividend_yield": 4.714221422142213,
+        "pe_sector_premium_pct": -10.73,
+        "sector_median_pe": 8.435,
+        "sector_median_dividend_yield": 4.559157619086517,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": 2.85,
         "sector_median_earnings_growth_pct": -4.97,
@@ -18709,7 +18709,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:57.092Z",
+        "calculated_at": "2026-12-21T14:36:30.257Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -18721,9 +18721,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 9.34,
-        "pe_premium_pct": -19.38,
-        "sector_median_dividend_yield": 4.714221422142213,
+        "sector_median_pe": 8.435,
+        "pe_premium_pct": -10.73,
+        "sector_median_dividend_yield": 4.559157619086517,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": 7.82
       },
@@ -18762,7 +18762,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 23.0,
@@ -18897,249 +18897,6 @@
       }
     },
     {
-      "symbol": "FFL",
-      "name": "Fauji Foods Ltd",
-      "sector": "food-personal-care-products",
-      "price": 13.7,
-      "market_cap": 34523.495,
-      "fundamentals": {
-        "roe": null,
-        "net_margin": 4.280163119988528,
-        "roa": null,
-        "revenue_cagr_5y": null,
-        "eps_cagr_5y": null,
-        "positive_eps_years_5y": null,
-        "debt_to_equity": null,
-        "interest_coverage": null,
-        "current_ratio": null,
-        "fcf_positive_years_5y": null,
-        "fcf_to_net_income": null,
-        "pe": 27.96,
-        "pb": null,
-        "ev_ebitda": null,
-        "dividend_yield": null,
-        "dividend_years_5y": 0.0,
-        "payout_ratio": null,
-        "capital_adequacy_ratio": null,
-        "infection_ratio": null,
-        "provision_coverage": null,
-        "nim": null,
-        "cost_to_income": null,
-        "casa_ratio": null,
-        "deposit_growth_5y": null,
-        "gross_margin": null,
-        "ebitda_margin": null,
-        "net_debt_to_ebitda": null,
-        "capacity_utilization": null,
-        "production_growth_5y": null,
-        "reserve_replacement_ratio": null,
-        "lifting_cost": null,
-        "receivable_days": null,
-        "inventory_days": null,
-        "plant_availability": null,
-        "recurring_revenue_pct": null,
-        "export_revenue_pct": null,
-        "revenue_growth_years": 3,
-        "eps_growth_years": 3,
-        "revenue_cagr_3y": 32.727707321767326,
-        "eps_cagr_3y": null,
-        "positive_eps_years_4y": 3,
-        "pe_sector_premium_pct": 125.39,
-        "sector_median_pe": 12.405,
-        "sector_median_dividend_yield": 2.2952863449012746,
-        "dividend_yield_premium_pct": null,
-        "earnings_growth_pct": 75.0,
-        "sector_median_earnings_growth_pct": 1.27,
-        "earnings_growth_gap_pp": 73.73
-      },
-      "source_records": {
-        "research_package": true,
-        "profile": true,
-        "financials": true,
-        "dividends": false,
-        "quote": true,
-        "screener": true
-      },
-      "data_freshness": {
-        "calculated_at": "2026-12-21T11:12:58.599Z",
-        "price_timestamp": "2026-12-21T15:47:00+05:00",
-        "price_session": "2026-12-21",
-        "data_status": "delayed",
-        "delayed": true,
-        "methodology": "psx-lens-ta/1.0",
-        "bars_used": 320,
-        "high_low_proxied_bars": 0,
-        "note": "computed from delayed daily bars. never live."
-      },
-      "source_status": "delayed",
-      "sector_valuation": {
-        "sector_median_pe": 12.405,
-        "pe_premium_pct": 125.39,
-        "sector_median_dividend_yield": 2.2952863449012746,
-        "dividend_yield_premium_pct": null,
-        "earnings_growth_gap_pp": 73.73
-      },
-      "dividend_quality": {
-        "consecutive_years_paid": 0.0,
-        "years_paid": 0.0,
-        "earnings_coverage": null,
-        "operating_cash_flow_coverage": null,
-        "free_cash_flow_coverage": null,
-        "special_dependency_pct": null,
-        "cuts": 0,
-        "omissions": 0
-      },
-      "liquidity_quality": {
-        "median_value_traded_20d": 29203524.464999996,
-        "median_value_traded_50d": 24612471.77,
-        "trading_days_pct_20d": 100.0,
-        "zero_volume_days_20d": 0.0,
-        "liquidity_percentile_in_sector": 85.0
-      },
-      "historical_context": {
-        "price_percentile_1y": 4.8,
-        "volatility_percentile_1y": 40.0,
-        "rsi_percentile_1y": 24.0,
-        "distance_from_52w_high_pct": -40.87,
-        "distance_from_52w_low_pct": 7.03
-      },
-      "technical_context": {
-        "trend": "bearish",
-        "momentum": "mixed",
-        "volatility": "moderate",
-        "volume_confirmation": "weak",
-        "bars_used": 320.0
-      },
-      "shariah_screening": {
-        "basis": "Provider KMI-30 constituents",
-        "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
-        "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
-      },
-      "score": null,
-      "raw_score": 11,
-      "available_weight": 30,
-      "coverage_pct": 30,
-      "ranking_eligible": false,
-      "score_breakdown": {
-        "profitability": 0,
-        "growth": 11,
-        "balance_sheet": 0,
-        "cash_flow": 0,
-        "valuation": 0,
-        "dividends": 0
-      },
-      "metric_details": {
-        "roe": {
-          "points": 0,
-          "max": 10,
-          "available": false
-        },
-        "net_margin": {
-          "points": 0,
-          "max": 5,
-          "available": true
-        },
-        "roa": {
-          "points": 0,
-          "max": 5,
-          "available": false
-        },
-        "revenue_cagr_3y": {
-          "points": 7,
-          "max": 7,
-          "available": true
-        },
-        "positive_eps_years_4y": {
-          "points": 4,
-          "max": 6,
-          "available": true
-        },
-        "debt_to_equity": {
-          "points": 0,
-          "max": 8,
-          "available": false
-        },
-        "interest_coverage": {
-          "points": 0,
-          "max": 6,
-          "available": false
-        },
-        "current_ratio": {
-          "points": 0,
-          "max": 6,
-          "available": false
-        },
-        "fcf_positive_years_5y": {
-          "points": 0,
-          "max": 8,
-          "available": false
-        },
-        "fcf_to_net_income": {
-          "points": 0,
-          "max": 7,
-          "available": false
-        },
-        "pb": {
-          "points": 0,
-          "max": 4,
-          "available": false
-        },
-        "ev_ebitda": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        },
-        "pe_sector_premium_pct": {
-          "points": 0,
-          "max": 8,
-          "available": true
-        },
-        "dividend_years_5y": {
-          "points": 0,
-          "max": 4,
-          "available": true
-        },
-        "payout_ratio": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        },
-        "dividend_yield": {
-          "points": 0,
-          "max": 3,
-          "available": false
-        }
-      },
-      "peer_model": "Non-bank industrial/general",
-      "signal": "INSUFFICIENT DATA",
-      "sector_context_metrics": {
-        "peer_group": "food-personal-care-products",
-        "metrics": {}
-      },
-      "long_term_trend": {
-        "ema200": 16.0,
-        "price_vs_ema200_pct": -14.38,
-        "return_30d_pct": -2.21,
-        "max_drawdown_30d_pct": -10.4,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
-        "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
-      },
-      "secondary_financials": {
-        "status": "no_data",
-        "basis": null,
-        "years_available": [],
-        "latest_period": null,
-        "record_count": 0,
-        "records": []
-      }
-    },
-    {
       "symbol": "NRL",
       "name": "National Refinery",
       "sector": "refinery",
@@ -19187,9 +18944,9 @@
         "revenue_cagr_3y": 13.841096926811636,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 1,
-        "pe_sector_premium_pct": -22.92,
-        "sector_median_pe": 2.53,
-        "sector_median_dividend_yield": 2.068631275340733,
+        "pe_sector_premium_pct": -17.37,
+        "sector_median_pe": 2.3600000000000003,
+        "sector_median_dividend_yield": 2.0940027760493947,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": null,
         "sector_median_earnings_growth_pct": 84.61,
@@ -19204,9 +18961,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:13:00.083Z",
+        "calculated_at": "2026-12-21T14:36:31.719Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -19216,9 +18973,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 2.53,
-        "pe_premium_pct": -22.92,
-        "sector_median_dividend_yield": 2.068631275340733,
+        "sector_median_pe": 2.3600000000000003,
+        "pe_premium_pct": -17.37,
+        "sector_median_dividend_yield": 2.0940027760493947,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": null
       },
@@ -19234,21 +18991,21 @@
       },
       "liquidity_quality": {
         "median_value_traded_20d": 297649256.055,
-        "median_value_traded_50d": 488270920.5,
+        "median_value_traded_50d": 436553013.615,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 48.8,
-        "volatility_percentile_1y": 12.0,
-        "rsi_percentile_1y": 10.8,
-        "distance_from_52w_high_pct": -37.03,
-        "distance_from_52w_low_pct": 54.04
+        "price_percentile_1y": 41.6,
+        "volatility_percentile_1y": 18.8,
+        "rsi_percentile_1y": 4.8,
+        "distance_from_52w_high_pct": -39.86,
+        "distance_from_52w_low_pct": 47.11
       },
       "technical_context": {
         "trend": "bearish",
-        "momentum": "bullish",
+        "momentum": "mixed",
         "volatility": "moderate",
         "volume_confirmation": "weak",
         "bars_used": 320.0
@@ -19257,10 +19014,10 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
-      "raw_score": 13,
+      "raw_score": 11.0,
       "available_weight": 30,
       "coverage_pct": 30,
       "ranking_eligible": false,
@@ -19269,7 +19026,7 @@
         "growth": 5,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 8,
+        "valuation": 6.0,
         "dividends": 0
       },
       "metric_details": {
@@ -19334,7 +19091,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 8,
+          "points": 6.0,
           "max": 8,
           "available": true
         },
@@ -19367,10 +19124,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 461.75,
-        "price_vs_ema200_pct": -11.96,
-        "return_30d_pct": -10.27,
-        "max_drawdown_30d_pct": -11.15,
+        "ema200": 461.24,
+        "price_vs_ema200_pct": -11.86,
+        "return_30d_pct": -8.21,
+        "max_drawdown_30d_pct": -15.16,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -20528,6 +20285,249 @@
       }
     },
     {
+      "symbol": "FFL",
+      "name": "Fauji Foods Ltd",
+      "sector": "food-personal-care-products",
+      "price": 13.7,
+      "market_cap": 34523.495,
+      "fundamentals": {
+        "roe": null,
+        "net_margin": 4.280163119988528,
+        "roa": null,
+        "revenue_cagr_5y": null,
+        "eps_cagr_5y": null,
+        "positive_eps_years_5y": null,
+        "debt_to_equity": null,
+        "interest_coverage": null,
+        "current_ratio": null,
+        "fcf_positive_years_5y": null,
+        "fcf_to_net_income": null,
+        "pe": 27.96,
+        "pb": null,
+        "ev_ebitda": null,
+        "dividend_yield": null,
+        "dividend_years_5y": 0.0,
+        "payout_ratio": null,
+        "capital_adequacy_ratio": null,
+        "infection_ratio": null,
+        "provision_coverage": null,
+        "nim": null,
+        "cost_to_income": null,
+        "casa_ratio": null,
+        "deposit_growth_5y": null,
+        "gross_margin": null,
+        "ebitda_margin": null,
+        "net_debt_to_ebitda": null,
+        "capacity_utilization": null,
+        "production_growth_5y": null,
+        "reserve_replacement_ratio": null,
+        "lifting_cost": null,
+        "receivable_days": null,
+        "inventory_days": null,
+        "plant_availability": null,
+        "recurring_revenue_pct": null,
+        "export_revenue_pct": null,
+        "revenue_growth_years": 3,
+        "eps_growth_years": 3,
+        "revenue_cagr_3y": 32.727707321767326,
+        "eps_cagr_3y": null,
+        "positive_eps_years_4y": 3,
+        "pe_sector_premium_pct": 128.81,
+        "sector_median_pe": 12.219999999999999,
+        "sector_median_dividend_yield": 2.314653410568919,
+        "dividend_yield_premium_pct": null,
+        "earnings_growth_pct": 75.0,
+        "sector_median_earnings_growth_pct": 1.27,
+        "earnings_growth_gap_pp": 73.73
+      },
+      "source_records": {
+        "research_package": true,
+        "profile": true,
+        "financials": true,
+        "dividends": false,
+        "quote": true,
+        "screener": true
+      },
+      "data_freshness": {
+        "calculated_at": "2026-12-21T14:36:33.179Z",
+        "price_timestamp": "2026-12-21T15:47:00+05:00",
+        "price_session": "2026-12-21",
+        "data_status": "delayed",
+        "delayed": true,
+        "methodology": "psx-lens-ta/1.0",
+        "bars_used": 320,
+        "high_low_proxied_bars": 0,
+        "note": "computed from delayed daily bars. never live."
+      },
+      "source_status": "delayed",
+      "sector_valuation": {
+        "sector_median_pe": 12.219999999999999,
+        "pe_premium_pct": 128.81,
+        "sector_median_dividend_yield": 2.314653410568919,
+        "dividend_yield_premium_pct": null,
+        "earnings_growth_gap_pp": 73.73
+      },
+      "dividend_quality": {
+        "consecutive_years_paid": 0.0,
+        "years_paid": 0.0,
+        "earnings_coverage": null,
+        "operating_cash_flow_coverage": null,
+        "free_cash_flow_coverage": null,
+        "special_dependency_pct": null,
+        "cuts": 0,
+        "omissions": 0
+      },
+      "liquidity_quality": {
+        "median_value_traded_20d": 29203524.464999996,
+        "median_value_traded_50d": 24612471.77,
+        "trading_days_pct_20d": 100.0,
+        "zero_volume_days_20d": 0.0,
+        "liquidity_percentile_in_sector": 85.0
+      },
+      "historical_context": {
+        "price_percentile_1y": 4.8,
+        "volatility_percentile_1y": 40.0,
+        "rsi_percentile_1y": 24.0,
+        "distance_from_52w_high_pct": -40.87,
+        "distance_from_52w_low_pct": 7.03
+      },
+      "technical_context": {
+        "trend": "bearish",
+        "momentum": "mixed",
+        "volatility": "moderate",
+        "volume_confirmation": "weak",
+        "bars_used": 320.0
+      },
+      "shariah_screening": {
+        "basis": "Provider KMI-30 constituents",
+        "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
+        "universe_source": "Provider KMI-30 constituents endpoint",
+        "checked_at": "2026-12-21T14:35:53+00:00"
+      },
+      "score": null,
+      "raw_score": 11,
+      "available_weight": 30,
+      "coverage_pct": 30,
+      "ranking_eligible": false,
+      "score_breakdown": {
+        "profitability": 0,
+        "growth": 11,
+        "balance_sheet": 0,
+        "cash_flow": 0,
+        "valuation": 0,
+        "dividends": 0
+      },
+      "metric_details": {
+        "roe": {
+          "points": 0,
+          "max": 10,
+          "available": false
+        },
+        "net_margin": {
+          "points": 0,
+          "max": 5,
+          "available": true
+        },
+        "roa": {
+          "points": 0,
+          "max": 5,
+          "available": false
+        },
+        "revenue_cagr_3y": {
+          "points": 7,
+          "max": 7,
+          "available": true
+        },
+        "positive_eps_years_4y": {
+          "points": 4,
+          "max": 6,
+          "available": true
+        },
+        "debt_to_equity": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "interest_coverage": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "current_ratio": {
+          "points": 0,
+          "max": 6,
+          "available": false
+        },
+        "fcf_positive_years_5y": {
+          "points": 0,
+          "max": 8,
+          "available": false
+        },
+        "fcf_to_net_income": {
+          "points": 0,
+          "max": 7,
+          "available": false
+        },
+        "pb": {
+          "points": 0,
+          "max": 4,
+          "available": false
+        },
+        "ev_ebitda": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "pe_sector_premium_pct": {
+          "points": 0,
+          "max": 8,
+          "available": true
+        },
+        "dividend_years_5y": {
+          "points": 0,
+          "max": 4,
+          "available": true
+        },
+        "payout_ratio": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        },
+        "dividend_yield": {
+          "points": 0,
+          "max": 3,
+          "available": false
+        }
+      },
+      "peer_model": "Non-bank industrial/general",
+      "signal": "INSUFFICIENT DATA",
+      "sector_context_metrics": {
+        "peer_group": "food-personal-care-products",
+        "metrics": {}
+      },
+      "long_term_trend": {
+        "ema200": 16.0,
+        "price_vs_ema200_pct": -14.38,
+        "return_30d_pct": -2.21,
+        "max_drawdown_30d_pct": -10.4,
+        "return_1y_pct": null,
+        "return_5y_cagr_pct": null,
+        "max_drawdown_1y_pct": null,
+        "observations": 30,
+        "history_basis": "adjusted_close when supplied; otherwise close",
+        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
+        "trend_context": "Historical price context; not a buy/sell signal"
+      },
+      "secondary_financials": {
+        "status": "no_data",
+        "basis": null,
+        "years_available": [],
+        "latest_period": null,
+        "record_count": 0,
+        "records": []
+      }
+    },
+    {
       "symbol": "PAEL",
       "name": "Pak Elektron",
       "sector": "cable-electrical-goods",
@@ -20575,9 +20575,9 @@
         "revenue_cagr_3y": 6.636508062029711,
         "eps_cagr_3y": 47.17636482051874,
         "positive_eps_years_4y": 4,
-        "pe_sector_premium_pct": -56.23,
-        "sector_median_pe": 15.33,
-        "sector_median_dividend_yield": 6.564551422319474,
+        "pe_sector_premium_pct": -56.49,
+        "sector_median_pe": 15.42,
+        "sector_median_dividend_yield": 6.602112676056339,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": 55.88,
         "sector_median_earnings_growth_pct": 24.56,
@@ -20592,9 +20592,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:13:01.568Z",
+        "calculated_at": "2026-12-21T14:36:34.639Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -20604,9 +20604,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 15.33,
-        "pe_premium_pct": -56.23,
-        "sector_median_dividend_yield": 6.564551422319474,
+        "sector_median_pe": 15.42,
+        "pe_premium_pct": -56.49,
+        "sector_median_dividend_yield": 6.602112676056339,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": 31.32
       },
@@ -20621,17 +20621,17 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 64788228.18000001,
-        "median_value_traded_50d": 86472012.32,
+        "median_value_traded_20d": 63383707.32000001,
+        "median_value_traded_50d": 77104595.52,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 0.0,
-        "volatility_percentile_1y": 27.2,
-        "rsi_percentile_1y": 0.4,
-        "distance_from_52w_high_pct": -53.47,
+        "volatility_percentile_1y": 33.6,
+        "rsi_percentile_1y": 0.0,
+        "distance_from_52w_high_pct": -54.84,
         "distance_from_52w_low_pct": 0.0
       },
       "technical_context": {
@@ -20645,7 +20645,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 26,
@@ -20754,10 +20754,10 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 39.85,
-        "price_vs_ema200_pct": -28.56,
-        "return_30d_pct": -12.4,
-        "max_drawdown_30d_pct": -18.07,
+        "ema200": 39.73,
+        "price_vs_ema200_pct": -28.34,
+        "return_30d_pct": -18.07,
+        "max_drawdown_30d_pct": -20.47,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -20823,9 +20823,9 @@
         "revenue_cagr_3y": -1.7627081371299314,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 1,
-        "pe_sector_premium_pct": -56.44,
-        "sector_median_pe": 14.095,
-        "sector_median_dividend_yield": 0.8036001285760205,
+        "pe_sector_premium_pct": -6.69,
+        "sector_median_pe": 6.58,
+        "sector_median_dividend_yield": 0.8212068455802647,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": -114.14,
         "sector_median_earnings_growth_pct": -65.175,
@@ -20840,9 +20840,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:13:03.052Z",
+        "calculated_at": "2026-12-21T14:36:36.099Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -20852,9 +20852,9 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 14.095,
-        "pe_premium_pct": -56.44,
-        "sector_median_dividend_yield": 0.8036001285760205,
+        "sector_median_pe": 6.58,
+        "pe_premium_pct": -6.69,
+        "sector_median_dividend_yield": 0.8212068455802647,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": -48.96
       },
@@ -20869,18 +20869,18 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 59649576.864999995,
-        "median_value_traded_50d": 78696476.18,
+        "median_value_traded_20d": 50604436.910000004,
+        "median_value_traded_50d": 77440031.385,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
-        "price_percentile_1y": 1.6,
-        "volatility_percentile_1y": 6.4,
-        "rsi_percentile_1y": 23.6,
-        "distance_from_52w_high_pct": -45.37,
-        "distance_from_52w_low_pct": 2.49
+        "price_percentile_1y": 0.0,
+        "volatility_percentile_1y": 7.2,
+        "rsi_percentile_1y": 11.6,
+        "distance_from_52w_high_pct": -46.75,
+        "distance_from_52w_low_pct": 0.0
       },
       "technical_context": {
         "trend": "bearish",
@@ -20893,10 +20893,10 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
-      "raw_score": 8,
+      "raw_score": 5.0,
       "available_weight": 30,
       "coverage_pct": 30,
       "ranking_eligible": false,
@@ -20905,7 +20905,7 @@
         "growth": 0,
         "balance_sheet": 0,
         "cash_flow": 0,
-        "valuation": 8,
+        "valuation": 5.0,
         "dividends": 0
       },
       "metric_details": {
@@ -20970,7 +20970,7 @@
           "available": false
         },
         "pe_sector_premium_pct": {
-          "points": 8,
+          "points": 5.0,
           "max": 8,
           "available": true
         },
@@ -20997,10 +20997,10 @@
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 15.04,
-        "price_vs_ema200_pct": -20.01,
-        "return_30d_pct": -6.44,
-        "max_drawdown_30d_pct": -14.0,
+        "ema200": 15.01,
+        "price_vs_ema200_pct": -19.85,
+        "return_30d_pct": -13.27,
+        "max_drawdown_30d_pct": -14.07,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
@@ -21066,10 +21066,10 @@
         "revenue_cagr_3y": -39.72331777850924,
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 3,
-        "pe_sector_premium_pct": -41.82,
-        "sector_median_pe": 10.295,
-        "sector_median_dividend_yield": 6.425511919226319,
-        "dividend_yield_premium_pct": -42.47,
+        "pe_sector_premium_pct": -41.45,
+        "sector_median_pe": 10.23,
+        "sector_median_dividend_yield": 6.48183548063606,
+        "dividend_yield_premium_pct": -42.97,
         "earnings_growth_pct": null,
         "sector_median_earnings_growth_pct": -103.95,
         "earnings_growth_gap_pp": null
@@ -21083,9 +21083,9 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T11:13:04.537Z",
+        "calculated_at": "2026-12-21T14:36:37.727Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
-        "price_session": "2026-12-18",
+        "price_session": "2026-12-21",
         "data_status": "delayed",
         "delayed": true,
         "methodology": "psx-lens-ta/1.0",
@@ -21095,10 +21095,10 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 10.295,
-        "pe_premium_pct": -41.82,
-        "sector_median_dividend_yield": 6.425511919226319,
-        "dividend_yield_premium_pct": -42.47,
+        "sector_median_pe": 10.23,
+        "pe_premium_pct": -41.45,
+        "sector_median_dividend_yield": 6.48183548063606,
+        "dividend_yield_premium_pct": -42.97,
         "earnings_growth_gap_pp": null
       },
       "dividend_quality": {
@@ -21112,31 +21112,31 @@
         "omissions": 0
       },
       "liquidity_quality": {
-        "median_value_traded_20d": 75403419.245,
-        "median_value_traded_50d": 82942871.595,
+        "median_value_traded_20d": 71755375.0,
+        "median_value_traded_50d": 81237733.16999999,
         "trading_days_pct_20d": 100.0,
         "zero_volume_days_20d": 0.0,
         "liquidity_percentile_in_sector": null
       },
       "historical_context": {
         "price_percentile_1y": 0.0,
-        "volatility_percentile_1y": 2.8,
+        "volatility_percentile_1y": 2.4,
         "rsi_percentile_1y": 0.0,
-        "distance_from_52w_high_pct": -52.31,
+        "distance_from_52w_high_pct": -53.35,
         "distance_from_52w_low_pct": 0.0
       },
       "technical_context": {
         "trend": "bearish",
         "momentum": "mixed",
         "volatility": "moderate",
-        "volume_confirmation": "mixed",
+        "volume_confirmation": "weak",
         "bars_used": 320.0
       },
       "shariah_screening": {
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T11:13:21+00:00"
+        "checked_at": "2026-12-21T14:35:53+00:00"
       },
       "score": null,
       "raw_score": 19,
@@ -21244,10 +21244,10 @@
         }
       },
       "long_term_trend": {
-        "ema200": 52.62,
-        "price_vs_ema200_pct": -22.88,
-        "return_30d_pct": -19.81,
-        "max_drawdown_30d_pct": -24.22,
+        "ema200": 52.52,
+        "price_vs_ema200_pct": -22.73,
+        "return_30d_pct": -25.87,
+        "max_drawdown_30d_pct": -25.87,
         "return_1y_pct": null,
         "return_5y_cagr_pct": null,
         "max_drawdown_1y_pct": null,
