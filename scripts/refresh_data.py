@@ -508,7 +508,25 @@ def parse_secondary_facts(csv_text, symbols, max_years=6):
 SECONDARY_ACCEPTED_STATUSES = {"admitted_checked", "collected_checked"}
 SECONDARY_OFFICIAL_PREFIX = "https://dps.psx.com.pk/download/document/"
 
-def derive_fundamentals_from_secondary(company):
+# Material consolidation-perimeter changes make selected cross-period ratios
+# non-comparable even when each source fact is individually admitted-checked.
+# MLCF obtained control of Pioneer Cement on 2026-02-20; FY2026 consolidated
+# results therefore include a newly consolidated subsidiary, unlike FY2025.
+# Evidence: https://dps.psx.com.pk/download/document/270820.pdf
+NON_COMPARABLE_PERIOD_EVENTS = {
+    "MLCF": {
+        2026: {
+            "reason": "Pioneer Cement became a consolidated subsidiary on 2026-02-20; FY2026 group assets and earnings are not directly comparable with FY2025.",
+            "source_url": "https://dps.psx.com.pk/download/document/270820.pdf",
+            "affected_metrics": {
+                "roe", "roa", "revenue_cagr_3y", "revenue_cagr_5y",
+                "eps_cagr_3y", "eps_cagr_5y"
+            }
+        }
+    }
+}
+
+def derive_fundamentals_from_secondary(company, symbol=None):
     """Derive ratios only from unambiguous, same-period, same-basis annual filing facts."""
     if not isinstance(company, dict) or company.get("status") != "available":
         return {"basis": None, "values": {}, "scoring_values": {}, "details": {},
@@ -597,6 +615,11 @@ def derive_fundamentals_from_secondary(company):
     values = {}
     scoring_values = {}
     details = {}
+    symbol = str(symbol or company.get("symbol") or "").upper()
+    event_warnings = []
+    for year, event in NON_COMPARABLE_PERIOD_EVENTS.get(symbol, {}).items():
+        if year in years:
+            event_warnings.append(f"FY {year} comparability warning: {event['reason']} Source: {event['source_url']}")
 
     def put(key, result, years_used, formula, records):
         if result is None or not isinstance(result, (int, float)) or not __import__("math").isfinite(result):
@@ -614,22 +637,32 @@ def derive_fundamentals_from_secondary(company):
         source_facts = [source_fact(x) for x in unique]
         values[key] = round(float(result), 4)
         # Only the upstream admitted-check tier may affect score coverage.
-        scoring_eligible = bool(source_facts) and all(
+        blocked_events = [
+            event for event_year, event in NON_COMPARABLE_PERIOD_EVENTS.get(symbol, {}).items()
+            if event_year in years_used and key in event["affected_metrics"]
+        ]
+        all_admitted = bool(source_facts) and all(
             str(item.get("status") or "").lower() == "admitted_checked"
             for item in source_facts
         )
+        scoring_eligible = all_admitted and not blocked_events
         if scoring_eligible:
             scoring_values[key] = values[key]
+        if blocked_events:
+            confidence_note = "Display only: a material consolidation-perimeter change makes these fiscal years non-comparable for this metric. " + " ".join(x["reason"] for x in blocked_events)
+        elif scoring_eligible:
+            confidence_note = "Admitted-check tier; still verify the original filing."
+        else:
+            confidence_note = "Display only: at least one source fact is collected_checked; structural/source checks are not independent audit assurance."
         details[key] = {
             "value": values[key], "formula": formula,
             "fiscal_years": list(years_used), "basis": basis,
             "scoring_eligible": scoring_eligible,
-            "confidence_note": (
-                "Admitted-check tier; still verify the original filing."
-                if scoring_eligible else
-                "Display only: at least one source fact is collected_checked; "
-                "structural/source checks are not independent audit assurance."
-            ),
+            "confidence_note": confidence_note,
+            "comparability_events": [
+                {"reason": x["reason"], "source_url": x["source_url"]}
+                for x in blocked_events
+            ],
             "source_facts": source_facts
         }
 
@@ -768,7 +801,7 @@ def derive_fundamentals_from_secondary(company):
         "status": "derived" if values else "no_derivable_metrics",
         "years_available": years,
         "excluded_ambiguous_period_years": ambiguous_years,
-        "data_quality_warnings": warnings
+        "data_quality_warnings": warnings + event_warnings
     }
 
 def load_secondary_financials(symbols):
@@ -1223,7 +1256,7 @@ def main():
     for row in stocks:
         sym=row["symbol"]
         row["secondary_financials"]=secondary_data.get("companies",{}).get(sym,{"status":"no_data","basis":None,"years_available":[],"latest_period":None,"record_count":0,"records":[]})
-        derived = derive_fundamentals_from_secondary(row["secondary_financials"])
+        derived = derive_fundamentals_from_secondary(row["secondary_financials"], symbol=sym)
         row["secondary_derived_fundamentals"] = derived
         # Display all source-linked derived metrics, but only admitted_checked
         # observations may fill a missing scoring input.
