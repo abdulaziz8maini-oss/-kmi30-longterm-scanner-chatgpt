@@ -22,6 +22,27 @@ The source is a partial dataset, not a complete KMI-30 financial database. Missi
 ## Shariah and universe controls
 The primary universe is the provider's KMI-30 constituents endpoint. If that endpoint returns fewer than 20 constituents, the script uses a clearly labelled fallback list. A fallback list is not a fresh Shariah certification. KMI-30 membership is an index-universe basis only; it is not permanent certification for every future date. The API does not provide an independent Shariah screening decision. Verify the latest official PSX/Meezan screening notice before investing.
 
+
+## Additional source integrations
+
+The refresh workflow now checks three more public sources, keeping each dataset separate from the PSX Lens scoring inputs:
+
+- **psxdata REST API** (psxdata-api.fastapicloud.dev): checks the KMI-30 index list, market screener fields and company financial-report links. Its documented company fundamentals endpoint is a report-link listing, not a normalized statement API. The service documents a 60-request/minute free limit. Its underlying market data is sourced from PSX, so the library's MIT code licence does not override PSX data-use restrictions.
+- **SuperX**: retrieves each company's public financials page and extracts explicit annual table rows only. It is not a documented public API. Page markup may change; failures are recorded per company. Values remain separate from the core score until reporting basis, units and original filing references can be reconciled. SuperX says its prices, indices, sectors and dividends originate from PSX and its other figures from company filings, NCCPL, CDC and SBP.
+- **Open Doors for All**: reads the public Key Financials table and retains year, raw values, source text and URL. The page does not state the units for its absolute amounts, so these values must not be compared with PKR amounts from other providers or fed into score calculations until units and accounting basis are verified. Coverage is uneven and some date fields may be anomalous.
+
+### pyPSX.com, Yahoo Finance and Investing.com
+
+The separate pyPSX.com Trading API documents yearly statements (income statement, balance sheet, cash flow, equity and ratios) from 2008 for 342 companies, plus adjusted daily prices and corporate actions. Its API requires a key pair; a free paper key is documented. It is not enabled in the workflow until the owner adds the key ID and secret as GitHub Actions secrets. Do not paste API secrets into chat or commit them to the repository. Once configured, the workflow can add this as another separately labelled source.
+
+Investing.com states that it does not offer a public API, so the scanner does not scrape it. Yahoo Finance has no official public PSX fundamentals API suitable for this workflow; unofficial endpoints can change or omit PSX symbols, so it is not treated as a trusted fundamental source. It may be used only for manual cross-checks where a symbol is actually covered.
+
+### Data-use and source-quality warning
+
+PSX's Data Portal legal notice restricts dissemination, transmission, sale and commercial use of its market-data feed without the relevant PSX rights/licence. PSX website terms also restrict automated spiders/robots and limit public website content use to personal, non-commercial purposes. The GitHub Pages scanner is publicly accessible. Before publicly redistributing PSX-derived quotes, prices, index constituents, volumes or screener fields, obtain permission/licensing from PSX or keep those values private/local. Third-party API/library licences do not automatically grant rights to the underlying PSX data. This scanner keeps provider attribution and provenance, but attribution alone is not a data licence.
+
+No source is silently treated as audited or fully independent: PSXData, SuperX and pyPSX all use PSX-published market data for at least some datasets. Cross-checks are not independent confirmation when they ultimately originate from the same exchange feed. Open Doors and SuperX filing-derived figures still require reconciliation to the original issuer/PSX report. None of these supplemental datasets automatically changes the quality score or 60% ranking threshold.
+
 ## Long-term quality model (100 weighted points)
 
 ### Non-bank companies
