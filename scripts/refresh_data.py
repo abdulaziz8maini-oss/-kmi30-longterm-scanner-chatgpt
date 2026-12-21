@@ -99,13 +99,6 @@ def find_section(obj,names):
     return None
 
 
-def shape_summary(obj,depth=3):
-    """Compact response-shape diagnostic; logs keys and list sizes, never full payloads."""
-    if depth<=0:return type(obj).__name__
-    if isinstance(obj,dict):return {str(k):shape_summary(v,depth-1) for k,v in list(obj.items())[:35]}
-    if isinstance(obj,list):return {"list_length":len(obj),"first":shape_summary(obj[0],depth-1) if obj else None}
-    return type(obj).__name__
-
 def all_dict_rows(obj):
     out=[]
     if isinstance(obj,dict):
@@ -401,9 +394,6 @@ def main():
         combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"price_history":price_history,"screener":screen,"quote":quote}
         sector=deep_find(profile,("sector","sector_name","industry")) or deep_find(research,("sector","sector_name","industry"))
         fundamentals=norm_stock(sym,combined,financials,dividends)
-        if sym in ("FFC","MEBL"):
-            print("RESEARCH SCHEMA",sym,json.dumps({"research":shape_summary(research),"profile":shape_summary(profile),"financials":shape_summary(financials),"dividends":shape_summary(dividends),"quote":shape_summary(quote),"fundamentals":fundamentals},ensure_ascii=False)[:12000])
-            print("FINANCIAL SAMPLE",sym,json.dumps(financials[:8] if isinstance(financials,list) else financials,ensure_ascii=False,default=str)[:7000])
         # Screener fallbacks are normalized to percentage points too.
         for key,aliases in {
           "pe":("pe_ttm","pe","pe_ratio"),"dividend_yield":("dividend_yield","yield"),
