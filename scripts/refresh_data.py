@@ -268,7 +268,14 @@ def main():
         # prices, financials, dividends, technicals and freshness in one request.
         research={}
         try:
-            research=unwrap(get(f"/stocks/{sym}/research"))
+            raw_research=get(f"/stocks/{sym}/research")
+            # Unwrap only an explicit response envelope. Do not unwrap a nested
+            # "financials" member and accidentally discard quote/price/technical data.
+            research=raw_research
+            if isinstance(raw_research,dict):
+                for envelope in ("data","result","results"):
+                    if isinstance(raw_research.get(envelope),(dict,list)):
+                        research=raw_research[envelope];break
             if not isinstance(research,dict) or not research:research={}
         except Exception as e:
             errors.append(f"{sym} research package unavailable; using legacy endpoints: {e}")
