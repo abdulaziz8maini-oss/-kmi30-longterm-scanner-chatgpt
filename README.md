@@ -20,10 +20,10 @@ The primary universe is the provider's KMI-30 constituents endpoint. If that end
 
 ### Non-bank companies
 - Profitability (20): ROE, net margin, ROA.
-- Growth (20): 5-year revenue CAGR, 5-year EPS CAGR, positive-EPS years.
+- Growth (20): 5Y revenue/EPS CAGR and five-year EPS consistency when enough history exists; otherwise clearly labelled 3Y CAGR and four-year EPS consistency.
 - Balance sheet (20): debt/equity, interest coverage, current ratio.
 - Cash flow (15): positive FCF years and FCF/net-income conversion.
-- Valuation (15): P/E, P/B, EV/EBITDA.
+- Valuation (15): sector-relative P/E premium/discount where available (absolute P/E fallback), P/B, EV/EBITDA.
 - Dividends (10): dividend-paying years, payout ratio and dividend yield.
 
 ### Commercial banks — separate peer model
