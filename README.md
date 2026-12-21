@@ -46,7 +46,7 @@ Only actual commercial-bank sectors use the bank model. Investment holding compa
 - Five-year CAGR is only calculated when six annual observations are available (five year-to-year intervals) and every included value is positive. The positive-EPS-years count is separate.
 
 ## Long-term price context
-The separate five-year price-history endpoint is used, where available, to calculate EMA200, price versus EMA200, 1-year return, 5-year CAGR and 1-year maximum drawdown. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
+The research package's recent price bars are used to calculate returns and drawdown only when the requested history is actually present. EMA200 is read from the provider's technicals package when local bars are shorter than 200 sessions. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
 
 ## Sector context
 - Cement: gross/EBITDA margins, net debt/EBITDA, capacity utilisation.
