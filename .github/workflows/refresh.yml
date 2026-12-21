@@ -42,9 +42,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Only the generated snapshot is changed in this job. Preserve it,
+          # reset to the latest main (which may have received dashboard commits),
+          # then commit the snapshot on top without a content-merge conflict.
+          cp data/market.json /tmp/market-snapshot.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/market-snapshot.json data/market.json
           git add data/market.json
           git diff --cached --quiet || git commit -m "chore: refresh PSX market data"
-          # A human code update can land while the data job is running; rebase
-          # the generated snapshot on top of the latest main before pushing.
-          git pull --rebase origin main
           git push
