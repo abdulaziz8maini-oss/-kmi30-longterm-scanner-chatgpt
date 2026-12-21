@@ -609,13 +609,19 @@ def derive_fundamentals_from_secondary(company):
                  ("balance_sheet", ("total_equity",))])
             break
 
+    # Interest coverage must use a reported operating-profit / EBIT line.
+    # PBT can include associates, investment income, levies and other non-operating
+    # items; adding finance cost back to PBT can materially overstate debt service capacity.
     for year in reversed(years):
-        pbt = value(year, "income_statement", "profit_before_tax")
+        operating_profit = value(year, "income_statement",
+                                 "operating_profit", "profit_from_operations",
+                                 "operating_income", "ebit")
         finance_cost = value(year, "income_statement", "finance_cost")
-        if pbt is not None and finance_cost is not None and abs(finance_cost) > 0:
-            put("interest_coverage", (pbt + abs(finance_cost)) / abs(finance_cost), [year],
-                "(profit_before_tax + finance_cost expense) / finance_cost expense",
-                [("income_statement", ("profit_before_tax",)),
+        if operating_profit is not None and finance_cost is not None and abs(finance_cost) > 0:
+            put("interest_coverage", operating_profit / abs(finance_cost), [year],
+                "reported operating_profit / absolute(finance_cost expense)",
+                [("income_statement", ("operating_profit", "profit_from_operations",
+                                       "operating_income", "ebit")),
                  ("income_statement", ("finance_cost",))])
             break
 
