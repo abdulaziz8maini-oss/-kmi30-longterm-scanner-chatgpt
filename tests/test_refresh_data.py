@@ -285,3 +285,18 @@ if __name__ == "__main__":
         result = MOD.derive_fundamentals_from_secondary(
             {"status": "available", "basis": "consolidated", "records": records})
         self.assertNotIn("debt_to_equity", result["values"])
+
+
+    def test_secondary_cagr_does_not_skip_loss_years(self):
+        records = []
+        for year, revenue in [(2022, 100), (2023, -10), (2024, 120), (2025, 130)]:
+            records.append({
+                "fiscal_year": year, "period_end": f"{year}-12-31",
+                "statement": "income_statement", "line_item": "revenue",
+                "value": revenue, "unit": "PKR", "basis": "consolidated",
+                "status": "admitted_checked",
+                "source_url": "https://dps.psx.com.pk/download/document/1.pdf"
+            })
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertNotIn("revenue_cagr_3y", result["values"])
