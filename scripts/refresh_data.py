@@ -226,12 +226,20 @@ def norm_stock(symbol, stock, financials, dividends):
     annual_profit=annual_metric_map(financials,"net_profit")
     annual_gross=annual_metric_map(financials,"gross_profit")
     annual_fcf=annual_metric_map(financials,"free_cash_flow")
+    f["revenue_growth_years"]=5 if len(annual_revenue)>=6 else (3 if len(annual_revenue)>=4 else None)
+    f["eps_growth_years"]=5 if len(annual_eps)>=6 else (3 if len(annual_eps)>=4 else None)
     if f["revenue_cagr_5y"] is None and len(annual_revenue)>=6:
         f["revenue_cagr_5y"]=cagr(list(annual_revenue.values())[-6:])
     if f["eps_cagr_5y"] is None and len(annual_eps)>=6:
         f["eps_cagr_5y"]=cagr(list(annual_eps.values())[-6:])
-    if f["positive_eps_years_5y"] is None and annual_eps:
+    if f.get("revenue_cagr_3y") is None and len(annual_revenue)>=4:
+        f["revenue_cagr_3y"]=cagr(list(annual_revenue.values())[-4:])
+    if f.get("eps_cagr_3y") is None and len(annual_eps)>=4:
+        f["eps_cagr_3y"]=cagr(list(annual_eps.values())[-4:])
+    if f["positive_eps_years_5y"] is None and len(annual_eps)>=5:
         f["positive_eps_years_5y"]=sum(v>0 for v in list(annual_eps.values())[-5:])
+    if f.get("positive_eps_years_4y") is None and len(annual_eps)>=4:
+        f["positive_eps_years_4y"]=sum(v>0 for v in list(annual_eps.values())[-4:])
     common=sorted(set(annual_revenue)&set(annual_profit))
     if common:
         latest=common[-1]
@@ -246,6 +254,7 @@ def norm_stock(symbol, stock, financials, dividends):
         if f["fcf_to_net_income"] is None and common_fcf:
             latest=common_fcf[-1]
             if annual_profit[latest]>0:f["fcf_to_net_income"]=annual_fcf[latest]/annual_profit[latest]
+    f.setdefault("revenue_cagr_3y",None);f.setdefault("eps_cagr_3y",None);f.setdefault("positive_eps_years_4y",None)
     # Dividend years are calculated only from explicit dated dividend records.
     divrows=rows_from(unwrap(dividends)); years=set()
     current_year=dt.datetime.now(dt.timezone.utc).year
@@ -294,6 +303,23 @@ def score(row):
         "cash_flow":{"fcf_positive_years_5y":(8,[(lambda x:x>=5,8),(lambda x:x>=4,6),(lambda x:x>=3,3),(lambda x:x>=1,1)]),"fcf_to_net_income":(7,[(lambda x:x>=1,7),(lambda x:x>=.8,6),(lambda x:x>=.5,4),(lambda x:x>0,2)])},
         "valuation":{"pe":(8,[(lambda x:0<x<=12,8),(lambda x:0<x<=16,6),(lambda x:0<x<=22,3)]),"pb":(4,[(lambda x:0<x<=1.5,4),(lambda x:0<x<=2.5,3),(lambda x:0<x<=4,1)]),"ev_ebitda":(3,[(lambda x:0<x<=6,3),(lambda x:0<x<=9,2),(lambda x:0<x<=12,1)])},
         "dividends":{"dividend_years_5y":(4,[(lambda x:x>=5,4),(lambda x:x>=4,3),(lambda x:x>=3,2),(lambda x:x>=1,1)]),"payout_ratio":(3,[(lambda x:0<x<=60,3),(lambda x:0<x<=80,2),(lambda x:0<x<=100,1)]),"dividend_yield":(3,[(lambda x:x>=6,3),(lambda x:x>=3,2),(lambda x:x>0,1)])}}
+    # Prefer true 5Y observations; when the provider has only FY2022–FY2025,
+    # use clearly labelled 3Y CAGRs and four-year EPS consistency with slightly
+    # lower growth weights. Never relabel a 3Y result as a 5Y result.
+    growth={}
+    if f.get("revenue_cagr_5y") is not None:
+        growth["revenue_cagr_5y"]=(8,[(lambda x:x>=15,8),(lambda x:x>=10,6),(lambda x:x>=5,4),(lambda x:x>0,1)])
+    elif f.get("revenue_cagr_3y") is not None:
+        growth["revenue_cagr_3y"]=(7,[(lambda x:x>=20,7),(lambda x:x>=12,5),(lambda x:x>=5,3),(lambda x:x>0,1)])
+    if f.get("eps_cagr_5y") is not None:
+        growth["eps_cagr_5y"]=(8,[(lambda x:x>=15,8),(lambda x:x>=10,6),(lambda x:x>=5,4),(lambda x:x>0,1)])
+    elif f.get("eps_cagr_3y") is not None:
+        growth["eps_cagr_3y"]=(7,[(lambda x:x>=20,7),(lambda x:x>=12,5),(lambda x:x>=5,3),(lambda x:x>0,1)])
+    if f.get("positive_eps_years_5y") is not None:
+        growth["positive_eps_years_5y"]=(4,[(lambda x:x>=5,4),(lambda x:x>=4,3),(lambda x:x>=3,2)])
+    elif f.get("positive_eps_years_4y") is not None:
+        growth["positive_eps_years_4y"]=(6,[(lambda x:x>=4,6),(lambda x:x>=3,4),(lambda x:x>=2,2)])
+    specs["growth"]=growth
     earned=available=0; breakdown={}; details={}
     for group,items in specs.items():
         g=0
