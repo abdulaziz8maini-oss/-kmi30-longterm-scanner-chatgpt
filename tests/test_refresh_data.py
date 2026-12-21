@@ -26,6 +26,13 @@ class ScannerDataTests(unittest.TestCase):
         self.assertFalse(row["ranking_eligible"])
         self.assertIn("specialist model", row["peer_model"])
 
+    def test_sector_relative_pe_replaces_absolute_pe_without_double_counting(self):
+        row = {"sector": "CEMENT", "fundamentals": {"pe": 10.0, "pe_sector_premium_pct": -25.0}}
+        MOD.score(row)
+        self.assertIn("pe_sector_premium_pct", row["metric_details"])
+        self.assertNotIn("pe", row["metric_details"])
+        self.assertEqual(row["metric_details"]["pe_sector_premium_pct"]["max"], 8)
+
     def test_cagr_does_not_skip_loss_years(self):
         self.assertIsNone(MOD.cagr([10, -2, 20]))
         self.assertAlmostEqual(MOD.cagr([100, 110, 121]), 10.0)
