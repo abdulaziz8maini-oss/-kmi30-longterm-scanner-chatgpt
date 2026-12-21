@@ -689,7 +689,7 @@ def _api_data(body):
 def _find_symbol_rows(body):
     data=_api_data(body)
     if isinstance(data,dict):
-        for key in ("stocks","matches","symbols","constituents","items"):
+        for key in ("stocks","matches","symbols","constituents","items","reports","financial_reports","statements"):
             if isinstance(data.get(key),list):return data[key]
         # Index endpoints may return a map of index -> symbols.
         for value in data.values():
@@ -755,7 +755,7 @@ def load_psxdata_market(symbols):
         except Exception as exc:
             # Report-link endpoint may not cover every symbol; screener/index remain useful.
             companies[symbol]["report_error"]=str(exc)[:120]
-        time.sleep(1.05)
+        time.sleep(1.2)
     meta["report_link_companies"]=sum(bool(x.get("reports")) for x in companies.values())
     meta["status"]="available" if meta["screener_count"] or meta["kmi30_symbols"] else "unavailable"
     meta["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
