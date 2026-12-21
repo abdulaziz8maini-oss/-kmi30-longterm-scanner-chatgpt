@@ -464,6 +464,13 @@ def parse_secondary_facts(csv_text, symbols, max_years=6):
         previous = grouped.setdefault(symbol, {}).setdefault(basis, {}).get(key)
         if previous is None or SECONDARY_STATUS_PRIORITY.get(row["status"], 0) > SECONDARY_STATUS_PRIORITY.get(previous["status"], 0):
             grouped[symbol][basis][key] = row
+        elif (SECONDARY_STATUS_PRIORITY.get(row["status"], 0) ==
+              SECONDARY_STATUS_PRIORITY.get(previous["status"], 0) and
+              row["value"] != previous["value"]):
+            # Same-period, same-tier conflicting transcriptions must never be
+            # resolved by CSV row order. Keep the conflict visible and exclude it.
+            previous["conflict"] = True
+            previous["conflicting_values"] = sorted({previous["value"], row["value"]})
 
     companies = {}
     total_records = 0
@@ -502,36 +509,59 @@ SECONDARY_ACCEPTED_STATUSES = {"admitted_checked", "collected_checked"}
 SECONDARY_OFFICIAL_PREFIX = "https://dps.psx.com.pk/download/document/"
 
 def derive_fundamentals_from_secondary(company):
-    """Derive only ratios supported by same-basis annual facts linked to official PSX filings."""
+    """Derive ratios only from unambiguous, same-period, same-basis annual filing facts."""
     if not isinstance(company, dict) or company.get("status") != "available":
-        return {"basis": None, "values": {}, "details": {}, "status": "no_verified_facts"}
+        return {"basis": None, "values": {}, "scoring_values": {}, "details": {},
+                "status": "no_verified_facts", "data_quality_warnings": []}
     basis = str(company.get("basis") or "").lower()
     if basis not in ("consolidated", "standalone"):
-        return {"basis": basis or None, "values": {}, "details": {}, "status": "unsupported_basis"}
-    annual = {}
+        return {"basis": basis or None, "values": {}, "scoring_values": {}, "details": {},
+                "status": "unsupported_basis", "data_quality_warnings": []}
+
+    candidates = {}
+    periods_by_year = {}
     for record in company.get("records", []):
-        if not isinstance(record, dict):
+        if not isinstance(record, dict) or record.get("conflict"):
             continue
         if str(record.get("basis") or "").lower() != basis:
             continue
         if str(record.get("status") or "").lower() not in SECONDARY_ACCEPTED_STATUSES:
             continue
-        if str(record.get("source_url") or "").startswith(SECONDARY_OFFICIAL_PREFIX) is False:
+        if not str(record.get("source_url") or "").startswith(SECONDARY_OFFICIAL_PREFIX):
             continue
-        if str(record.get("unit") or "").upper() not in ("PKR", "PKR/SHARE"):
+        unit = str(record.get("unit") or "").strip().upper().replace(" ", "")
+        if unit not in ("PKR", "PKR/SHARE"):
+            continue
+        currency = str(record.get("currency") or "").strip().upper()
+        if currency and currency not in ("PKR", "RS", "RUPEE", "RUPEES"):
             continue
         try:
             year = int(record.get("fiscal_year"))
             value = float(record.get("value"))
+            period_end = dt.date.fromisoformat(str(record.get("period_end") or "")[:10])
         except (TypeError, ValueError):
             continue
-        if not 1990 <= year <= 2100:
+        if not 1990 <= year <= 2100 or not __import__("math").isfinite(value):
             continue
         statement = str(record.get("statement") or "").lower()
         line = str(record.get("line_item") or "").lower()
-        annual.setdefault(year, {}).setdefault(statement, {})[line] = record
+        if not statement or not line:
+            continue
+        periods_by_year.setdefault(year, set()).add(period_end.isoformat())
+        candidates.setdefault(year, {}).setdefault(statement, {})[line] = record
 
+    # A fiscal-year label alone is not enough: annual rows for the same FY must
+    # refer to one and only one reporting date across all three statements.
+    ambiguous_years = sorted(y for y, dates in periods_by_year.items() if len(dates) != 1)
+    annual = {y: rows for y, rows in candidates.items() if y not in set(ambiguous_years)}
     years = sorted(annual)
+    period_dates = {
+        y: dt.date.fromisoformat(next(iter(periods_by_year[y])))
+        for y in years
+    }
+    warnings = ([f"FY {y} excluded: conflicting annual period_end dates {sorted(periods_by_year[y])}."
+                 for y in ambiguous_years])
+
     def fact(year, statement, *lines):
         section = annual.get(year, {}).get(statement, {})
         for line in lines:
@@ -539,162 +569,207 @@ def derive_fundamentals_from_secondary(company):
             if record is not None:
                 return record
         return None
+
     def value(year, statement, *lines):
         record = fact(year, statement, *lines)
         return num(record.get("value")) if record else None
-    def refs(years_used, specs):
-        found = []
-        for year in years_used:
-            for statement, lines in specs:
-                rec = fact(year, statement, *lines)
-                if rec:
-                    found.append({"fiscal_year": year, "line_item": rec.get("line_item"),
-                                  "value": rec.get("value"), "unit": rec.get("unit"),
-                                  "source_url": rec.get("source_url"), "page": rec.get("page"),
-                                  "status": rec.get("status")})
-        return found
+
+    def period_aligned(years_used):
+        dates = [period_dates.get(y) for y in years_used]
+        return all(d is not None for d in dates) and len({(d.month, d.day) for d in dates}) == 1
+
+    def source_fact(record):
+        return {
+            "fiscal_year": record.get("fiscal_year"),
+            "period_end": record.get("period_end"),
+            "statement": record.get("statement"),
+            "line_item": record.get("line_item"),
+            "reported_label": record.get("reported_label"),
+            "value": record.get("value"),
+            "unit": record.get("unit"),
+            "currency": record.get("currency"),
+            "source_url": record.get("source_url"),
+            "page": record.get("page"),
+            "document_id": record.get("document_id"),
+            "status": record.get("status")
+        }
+
     values = {}
     scoring_values = {}
     details = {}
-    def put(key, result, years_used, formula, specs):
+
+    def put(key, result, years_used, formula, records):
         if result is None or not isinstance(result, (int, float)) or not __import__("math").isfinite(result):
             return
+        unique = []
+        seen = set()
+        for record in records:
+            if record is not None:
+                ident = (record.get("fiscal_year"), record.get("period_end"),
+                         record.get("statement"), record.get("line_item"),
+                         record.get("source_url"), record.get("page"))
+                if ident not in seen:
+                    seen.add(ident)
+                    unique.append(record)
+        source_facts = [source_fact(x) for x in unique]
         values[key] = round(float(result), 4)
-        source_facts = refs(years_used, specs)
-        # Only the upstream admitted annual-floor/reconciled tier can affect
-        # ranking. collected_checked remains visible for research but is not
-        # independent audit assurance and must not increase score coverage.
+        # Only the upstream admitted-check tier may affect score coverage.
         scoring_eligible = bool(source_facts) and all(
             str(item.get("status") or "").lower() == "admitted_checked"
             for item in source_facts
         )
         if scoring_eligible:
             scoring_values[key] = values[key]
-        details[key] = {"value": values[key], "formula": formula,
-                        "fiscal_years": list(years_used), "basis": basis,
-                        "scoring_eligible": scoring_eligible,
-                        "confidence_note": (
-                            "Admitted-check tier; still verify the original filing."
-                            if scoring_eligible else
-                            "Display only: at least one source fact is collected_checked; "
-                            "structural/source checks are not independent audit assurance."
-                        ),
-                        "source_facts": source_facts}
+        details[key] = {
+            "value": values[key], "formula": formula,
+            "fiscal_years": list(years_used), "basis": basis,
+            "scoring_eligible": scoring_eligible,
+            "confidence_note": (
+                "Admitted-check tier; still verify the original filing."
+                if scoring_eligible else
+                "Display only: at least one source fact is collected_checked; "
+                "structural/source checks are not independent audit assurance."
+            ),
+            "source_facts": source_facts
+        }
 
-    # Average-balance ratios use consecutive audited fiscal years, never a single closing balance.
+    # Average-balance ratios: profit is from the latest year; only opening/closing
+    # balance-sheet values are used for the denominator.
     for year in reversed(years):
         prior = year - 1
-        pat = value(year, "income_statement", "profit_after_tax")
-        equity_now = value(year, "balance_sheet", "total_equity")
-        equity_prev = value(prior, "balance_sheet", "total_equity")
-        assets_now = value(year, "balance_sheet", "total_assets")
-        assets_prev = value(prior, "balance_sheet", "total_assets")
+        if prior not in annual or not period_aligned([prior, year]):
+            continue
+        pat_rec = fact(year, "income_statement", "profit_after_tax")
+        equity_now_rec = fact(year, "balance_sheet", "total_equity")
+        equity_prev_rec = fact(prior, "balance_sheet", "total_equity")
+        pat = num(pat_rec.get("value")) if pat_rec else None
+        equity_now = num(equity_now_rec.get("value")) if equity_now_rec else None
+        equity_prev = num(equity_prev_rec.get("value")) if equity_prev_rec else None
         if pat is not None and equity_now is not None and equity_prev is not None and equity_now + equity_prev > 0:
             put("roe", pat / ((equity_now + equity_prev) / 2) * 100, [prior, year],
-                "profit_after_tax / average(total_equity) × 100",
-                [("income_statement", ("profit_after_tax",)), ("balance_sheet", ("total_equity",))])
+                "profit_after_tax (current FY) / average(opening and closing total_equity) × 100",
+                [pat_rec, equity_now_rec, equity_prev_rec])
             break
+
     for year in reversed(years):
         prior = year - 1
-        pat = value(year, "income_statement", "profit_after_tax")
-        assets_now = value(year, "balance_sheet", "total_assets")
-        assets_prev = value(prior, "balance_sheet", "total_assets")
+        if prior not in annual or not period_aligned([prior, year]):
+            continue
+        pat_rec = fact(year, "income_statement", "profit_after_tax")
+        assets_now_rec = fact(year, "balance_sheet", "total_assets")
+        assets_prev_rec = fact(prior, "balance_sheet", "total_assets")
+        pat = num(pat_rec.get("value")) if pat_rec else None
+        assets_now = num(assets_now_rec.get("value")) if assets_now_rec else None
+        assets_prev = num(assets_prev_rec.get("value")) if assets_prev_rec else None
         if pat is not None and assets_now is not None and assets_prev is not None and assets_now + assets_prev > 0:
             put("roa", pat / ((assets_now + assets_prev) / 2) * 100, [prior, year],
-                "profit_after_tax / average(total_assets) × 100",
-                [("income_statement", ("profit_after_tax",)), ("balance_sheet", ("total_assets",))])
+                "profit_after_tax (current FY) / average(opening and closing total_assets) × 100",
+                [pat_rec, assets_now_rec, assets_prev_rec])
             break
 
     for year in reversed(years):
-        current_assets = value(year, "balance_sheet", "total_current_assets")
-        current_liabilities = value(year, "balance_sheet", "total_current_liabilities", "current_liabilities")
-        if current_assets is not None and current_liabilities is not None and current_liabilities > 0:
-            put("current_ratio", current_assets / current_liabilities, [year],
-                "total_current_assets / total_current_liabilities",
-                [("balance_sheet", ("total_current_assets",)),
-                 ("balance_sheet", ("total_current_liabilities", "current_liabilities"))])
+        ca_rec = fact(year, "balance_sheet", "total_current_assets")
+        cl_rec = fact(year, "balance_sheet", "total_current_liabilities", "current_liabilities")
+        ca = num(ca_rec.get("value")) if ca_rec else None
+        cl = num(cl_rec.get("value")) if cl_rec else None
+        if ca is not None and cl is not None and cl > 0:
+            put("current_ratio", ca / cl, [year],
+                "total_current_assets / total_current_liabilities", [ca_rec, cl_rec])
             break
 
     for year in reversed(years):
-        short_debt = value(year, "balance_sheet", "short_term_borrowings", "short_term_debt")
-        long_debt = value(year, "balance_sheet", "long_term_borrowings", "long_term_debt")
-        equity = value(year, "balance_sheet", "total_equity")
+        short_rec = fact(year, "balance_sheet", "short_term_borrowings", "short_term_debt")
+        long_rec = fact(year, "balance_sheet", "long_term_borrowings", "long_term_debt")
+        equity_rec = fact(year, "balance_sheet", "total_equity")
+        short_debt = num(short_rec.get("value")) if short_rec else None
+        long_debt = num(long_rec.get("value")) if long_rec else None
+        equity = num(equity_rec.get("value")) if equity_rec else None
         if short_debt is not None and long_debt is not None and equity is not None and equity > 0:
             put("debt_to_equity", (max(0, short_debt) + max(0, long_debt)) / equity, [year],
-                "(short_term_borrowings + long_term_borrowings) / total_equity",
-                [("balance_sheet", ("short_term_borrowings", "short_term_debt")),
-                 ("balance_sheet", ("long_term_borrowings", "long_term_debt")),
-                 ("balance_sheet", ("total_equity",))])
+                "(short_term_borrowings + long_term_borrowings) / total_equity; lease liabilities may be excluded",
+                [short_rec, long_rec, equity_rec])
             break
 
-    # Interest coverage must use a reported operating-profit / EBIT line.
-    # PBT can include associates, investment income, levies and other non-operating
-    # items; adding finance cost back to PBT can materially overstate debt service capacity.
+    # Interest coverage uses reported operating profit / EBIT, not PBT plus finance cost.
     for year in reversed(years):
-        operating_profit = value(year, "income_statement",
-                                 "operating_profit", "profit_from_operations",
-                                 "operating_income", "ebit")
-        finance_cost = value(year, "income_statement", "finance_cost")
+        op_rec = fact(year, "income_statement",
+                      "operating_profit", "profit_from_operations", "operating_income", "ebit")
+        finance_rec = fact(year, "income_statement", "finance_cost")
+        operating_profit = num(op_rec.get("value")) if op_rec else None
+        finance_cost = num(finance_rec.get("value")) if finance_rec else None
         if operating_profit is not None and finance_cost is not None and abs(finance_cost) > 0:
             put("interest_coverage", operating_profit / abs(finance_cost), [year],
                 "reported operating_profit / absolute(finance_cost expense)",
-                [("income_statement", ("operating_profit", "profit_from_operations",
-                                       "operating_income", "ebit")),
-                 ("income_statement", ("finance_cost",))])
+                [op_rec, finance_rec])
             break
 
     fcf_by_year = {}
+    fcf_records = {}
     for year in years:
-        cfo = value(year, "cash_flow", "operating_cash_flow", "net_cash_from_operating_activities")
-        capex = value(year, "cash_flow", "capital_expenditure", "purchase_of_property_plant_equipment")
+        cfo_rec = fact(year, "cash_flow", "operating_cash_flow", "net_cash_from_operating_activities")
+        capex_rec = fact(year, "cash_flow", "capital_expenditure", "purchase_of_property_plant_equipment")
+        cfo = num(cfo_rec.get("value")) if cfo_rec else None
+        capex = num(capex_rec.get("value")) if capex_rec else None
         if cfo is not None and capex is not None:
             fcf_by_year[year] = cfo - abs(capex)
+            fcf_records[year] = [cfo_rec, capex_rec]
     if fcf_by_year:
         latest_fcf_year = max(fcf_by_year)
-        pat = value(latest_fcf_year, "income_statement", "profit_after_tax")
+        pat_rec = fact(latest_fcf_year, "income_statement", "profit_after_tax")
+        pat = num(pat_rec.get("value")) if pat_rec else None
         if pat is not None and pat > 0:
             put("fcf_to_net_income", fcf_by_year[latest_fcf_year] / pat,
                 [latest_fcf_year], "(operating_cash_flow - absolute(capital_expenditure)) / profit_after_tax",
-                [("cash_flow", ("operating_cash_flow", "net_cash_from_operating_activities")),
-                 ("cash_flow", ("capital_expenditure", "purchase_of_property_plant_equipment")),
-                 ("income_statement", ("profit_after_tax",))])
+                fcf_records[latest_fcf_year] + [pat_rec])
         last5 = list(range(latest_fcf_year - 4, latest_fcf_year + 1))
-        if all(y in fcf_by_year for y in last5):
+        if all(y in fcf_by_year for y in last5) and period_aligned(last5):
+            all_inputs = [r for y in last5 for r in fcf_records[y]]
             put("fcf_positive_years_5y", sum(fcf_by_year[y] > 0 for y in last5), last5,
                 "count of positive annual free cash flow years in five consecutive fiscal years",
-                [("cash_flow", ("operating_cash_flow", "net_cash_from_operating_activities")),
-                 ("cash_flow", ("capital_expenditure", "purchase_of_property_plant_equipment"))])
+                all_inputs)
 
-    # Fill growth/earnings consistency only when the required uninterrupted annual history exists.
+    # Growth is comparable only when all annual observations are consecutive and
+    # each fiscal year ends on the same month/day (avoids changed year-end periods).
     for field, line in (("revenue", "revenue"), ("eps", "basic_eps")):
-        series = [(y, value(y, "income_statement", line)) for y in years]
-        series = [(y, v) for y, v in series if v is not None]
+        series = [(y, fact(y, "income_statement", line)) for y in years]
+        series = [(y, rec) for y, rec in series if rec is not None]
         for horizon, intervals in ((5, 5), (3, 3)):
             needed = intervals + 1
             if len(series) >= needed:
                 tail = series[-needed:]
-                if all(tail[i][0] + 1 == tail[i+1][0] for i in range(len(tail)-1)):
-                    growth = cagr([v for _, v in tail])
+                tail_years = [y for y, _ in tail]
+                if (all(tail_years[i] + 1 == tail_years[i+1] for i in range(len(tail)-1))
+                    and period_aligned(tail_years)):
+                    growth = cagr([num(rec.get("value")) for _, rec in tail])
                     key = f"{field}_cagr_{horizon}y"
                     if growth is not None:
-                        put(key, growth, [y for y, _ in tail],
+                        put(key, growth, tail_years,
                             f"{line} CAGR across {intervals} consecutive annual intervals",
-                            [("income_statement", (line,))])
+                            [rec for _, rec in tail])
                         break
-    eps_years = [(y, value(y, "income_statement", "basic_eps")) for y in years]
-    eps_years = [(y, v) for y, v in eps_years if v is not None]
-    for horizon in (5, 4):
-        tail = eps_years[-horizon:] if len(eps_years) >= horizon else []
-        if len(tail) == horizon and all(tail[i][0] + 1 == tail[i+1][0] for i in range(horizon-1)):
-            key = f"positive_eps_years_{horizon}y"
-            put(key, sum(v > 0 for _, v in tail), [y for y, _ in tail],
-                f"count of positive basic EPS values in {horizon} consecutive fiscal years",
-                [("income_statement", ("basic_eps",))])
 
-    return {"basis": basis, "values": values, "scoring_values": scoring_values,
-            "details": details,
-            "status": "derived" if values else "no_derivable_metrics",
-            "years_available": years}
+    eps_series = [(y, fact(y, "income_statement", "basic_eps")) for y in years]
+    eps_series = [(y, rec) for y, rec in eps_series if rec is not None]
+    for horizon in (5, 4):
+        tail = eps_series[-horizon:] if len(eps_series) >= horizon else []
+        tail_years = [y for y, _ in tail]
+        if (len(tail) == horizon
+            and all(tail_years[i] + 1 == tail_years[i+1] for i in range(horizon-1))
+            and period_aligned(tail_years)):
+            put(f"positive_eps_years_{horizon}y",
+                sum(num(rec.get("value")) > 0 for _, rec in tail),
+                tail_years,
+                f"count of positive basic EPS values in {horizon} consecutive fiscal years",
+                [rec for _, rec in tail])
+
+    return {
+        "basis": basis, "values": values, "scoring_values": scoring_values,
+        "details": details,
+        "status": "derived" if values else "no_derivable_metrics",
+        "years_available": years,
+        "excluded_ambiguous_period_years": ambiguous_years,
+        "data_quality_warnings": warnings
+    }
 
 def load_secondary_financials(symbols):
     """Download the public CSV once per refresh; failure never blocks primary data."""
