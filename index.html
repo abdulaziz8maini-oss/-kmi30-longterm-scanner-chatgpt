@@ -71,7 +71,7 @@ function signal(r,stale){return stale?'INSUFFICIENT DATA':(r.signal||'INSUFFICIE
 function renderAdditionalSources(x){
  const od=x.open_doors_financials||[], sx=x.superx_financials||{}, px=x.psxdata_crosscheck||{}, py=x.pypsx_financials||{};
  const escv=v=>v===null||v===undefined||v===''?'—':esc(v);
- let out='<b>Independent data-source checks</b>';
+ let out='<b>Additional source data (not used in score)</b>';
  out+='<div>PSXData KMI-30 membership: '+(px.kmi30_member===true?'member':px.kmi30_member===false?'not in returned index list':'not verified')+'</div>';
  const sc=px.screener||{};
  if(Object.values(sc).some(v=>v!==null&&v!==undefined))out+='<div>PSXData screener (cross-check only): price '+escv(sc.price)+' · P/E '+escv(sc.pe_ratio)+' · yield '+escv(sc.dividend_yield)+' · 1Y '+escv(sc.change_1y_pct)+'</div>';
@@ -92,7 +92,7 @@ function renderAdditionalSources(x){
  out+='<div><b>pyPSX annual statements:</b> '+escv(py.status||'not configured')+' · '+escv(py.record_count||0)+' records';
  if(py.source_url)out+=' · <a target="_blank" rel="noopener" href="'+esc(py.source_url)+'">source API</a>';
  out+='</div>';
- return out+'<div>These source checks are shown separately and do not change the quality score. Confirm important figures against the original PSX/company filing.</div>';
+ return out+'<div>These sources are shown separately and do not change the quality score. Confirm important figures against the original PSX/company filing.</div>';
 }
 
 function render(){
