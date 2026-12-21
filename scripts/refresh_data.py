@@ -377,6 +377,40 @@ def score(row):
     row.update(score=quality_score if coverage>=60 else None,raw_score=round(earned,1),available_weight=coverage,coverage_pct=coverage,ranking_eligible=coverage>=60,score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general")
     row["signal"]="INSUFFICIENT DATA" if coverage<60 else ("HIGH QUALITY CANDIDATE" if quality_score>=75 else ("RESEARCH WATCHLIST" if quality_score>=55 else "WEAK / NOT QUALIFIED"))
 
+
+def build_data_audit(stocks):
+    """Summarize coverage using only metrics applicable to each company's scoring model."""
+    buckets={"0-39%":0,"40-59%":0,"60-69%":0,"70%+":0}
+    models={}
+    coverage=[]
+    for row in stocks:
+        cov=row.get("coverage_pct")
+        if isinstance(cov,(int,float)):
+            coverage.append(float(cov))
+            if cov < 40: buckets["0-39%"]+=1
+            elif cov < 60: buckets["40-59%"]+=1
+            elif cov < 70: buckets["60-69%"]+=1
+            else: buckets["70%+"]+=1
+        model=row.get("peer_model") or "Unclassified"
+        entry=models.setdefault(model,{"companies":0,"metrics":{}})
+        entry["companies"]+=1
+        for key,detail in (row.get("metric_details") or {}).items():
+            metric=entry["metrics"].setdefault(key,{"applicable":0,"available":0})
+            metric["applicable"]+=1
+            if detail.get("available"): metric["available"]+=1
+    model_output=[]
+    for name,entry in sorted(models.items()):
+        metrics=[]
+        for key,counts in entry["metrics"].items():
+            applicable=counts["applicable"]
+            metrics.append({"metric":key,"applicable":applicable,"available":counts["available"],
+                            "coverage_pct":round(counts["available"]/applicable*100,1) if applicable else None})
+        metrics.sort(key=lambda x:(x["coverage_pct"] if x["coverage_pct"] is not None else 101,x["metric"]))
+        model_output.append({"model":name,"companies":entry["companies"],"metrics":metrics})
+    return {"company_count":len(stocks),"average_coverage_pct":round(sum(coverage)/len(coverage),1) if coverage else 0,
+            "ranking_eligible":sum(bool(x.get("ranking_eligible")) for x in stocks),
+            "coverage_buckets":buckets,"models":model_output}
+
 def main():
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); universe=[]; errors=[]
     # Official PSX index feed if exposed by provider; otherwise clearly identify fallback.
@@ -500,7 +534,8 @@ def main():
         trend["trend_context"]="Historical price context; not a buy/sell signal"
         row["long_term_trend"]=trend
         stocks.append(row);time.sleep(0.7)
-    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
+    data_audit=build_data_audit(stocks)
+    payload={"data_audit":data_audit,"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
     coverage_values=[x.get("coverage_pct") for x in stocks if isinstance(x.get("coverage_pct"),(int,float))]
     avg=round(sum(coverage_values)/len(coverage_values),1) if coverage_values else 0
