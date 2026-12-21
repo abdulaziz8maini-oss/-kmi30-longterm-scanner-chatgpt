@@ -125,9 +125,9 @@ def annual_metric_map(financials,field):
         period_label=str(pick(row,"period_label","fiscal_year","year","period","period_end","date") or "")
         if any(token in period_type for token in ("quarter","quarterly","interim")) or re.match(r"^q[1-4]",period_type):
             continue
-        if re.search(r"\\bq[1-4]\\b|quarter",period_label.lower()):
+        if re.search(r"\bq[1-4]\b|quarter",period_label.lower()):
             continue
-        match=re.search(r"20\\d{2}",period_label)
+        match=re.search(r"20\d{2}",period_label)
         value=num(pick(row,field))
         if match and value is not None:
             out[int(match.group())]=value
