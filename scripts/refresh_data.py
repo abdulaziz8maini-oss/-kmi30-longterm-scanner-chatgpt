@@ -116,6 +116,23 @@ def all_dict_rows(obj):
             out.extend(all_dict_rows(v))
     return out
 
+
+def annual_metric_map(financials,field):
+    """Extract year-keyed annual statement values from research-package rows."""
+    out={}
+    for row in rows_from(unwrap(financials)):
+        period_type=str(pick(row,"period_type","frequency","interval") or "").lower()
+        period_label=str(pick(row,"period_label","fiscal_year","year","period","period_end","date") or "")
+        if any(token in period_type for token in ("quarter","quarterly","interim")) or re.match(r"^q[1-4]",period_type):
+            continue
+        if re.search(r"\\bq[1-4]\\b|quarter",period_label.lower()):
+            continue
+        match=re.search(r"20\\d{2}",period_label)
+        value=num(pick(row,field))
+        if match and value is not None:
+            out[int(match.group())]=value
+    return {year:out[year] for year in sorted(out)}
+
 def price_bars(obj):
     """Find the deepest/longest OHLCV-like list in a research payload."""
     candidates=[]
@@ -202,6 +219,33 @@ def norm_stock(symbol, stock, financials, dividends):
         v=annual_values(("earnings per share","eps")); f["eps_cagr_5y"]=cagr(v) if len(v)>=6 else None
     if f["positive_eps_years_5y"] is None:
         v=annual_values(("earnings per share","eps")); f["positive_eps_years_5y"]=sum(x>0 for x in v[-5:]) if v else None
+    # Research-package annual rows use one row per period (period_label, period_type,
+    # revenue, net_profit, EPS). Derive only from annual periods with explicit years.
+    annual_revenue=annual_metric_map(financials,"revenue")
+    annual_eps=annual_metric_map(financials,"eps")
+    annual_profit=annual_metric_map(financials,"net_profit")
+    annual_gross=annual_metric_map(financials,"gross_profit")
+    annual_fcf=annual_metric_map(financials,"free_cash_flow")
+    if f["revenue_cagr_5y"] is None and len(annual_revenue)>=6:
+        f["revenue_cagr_5y"]=cagr(list(annual_revenue.values())[-6:])
+    if f["eps_cagr_5y"] is None and len(annual_eps)>=6:
+        f["eps_cagr_5y"]=cagr(list(annual_eps.values())[-6:])
+    if f["positive_eps_years_5y"] is None and annual_eps:
+        f["positive_eps_years_5y"]=sum(v>0 for v in list(annual_eps.values())[-5:])
+    common=sorted(set(annual_revenue)&set(annual_profit))
+    if common:
+        latest=common[-1]
+        if f["net_margin"] is None and annual_revenue[latest]>0:
+            f["net_margin"]=annual_profit[latest]/annual_revenue[latest]*100
+        if f["gross_margin"] is None and latest in annual_gross and annual_revenue[latest]>0:
+            f["gross_margin"]=annual_gross[latest]/annual_revenue[latest]*100
+    if annual_fcf:
+        if f["fcf_positive_years_5y"] is None:
+            f["fcf_positive_years_5y"]=sum(v>0 for v in list(annual_fcf.values())[-5:])
+        common_fcf=sorted(set(annual_fcf)&set(annual_profit))
+        if f["fcf_to_net_income"] is None and common_fcf:
+            latest=common_fcf[-1]
+            if annual_profit[latest]>0:f["fcf_to_net_income"]=annual_fcf[latest]/annual_profit[latest]
     # Dividend years are calculated only from explicit dated dividend records.
     divrows=rows_from(unwrap(dividends)); years=set()
     current_year=dt.datetime.now(dt.timezone.utc).year
