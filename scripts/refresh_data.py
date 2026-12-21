@@ -613,17 +613,35 @@ def parse_open_doors_financials(html_text,symbols):
             "available_companies":available,"company_count":len(allowed),
             "record_count":sum(len(v) for v in grouped.values()),"companies":grouped}
 
-def load_open_doors_financials(symbols):
-    try:
-        response=S.get(OPENDOORS_URL,timeout=12);response.raise_for_status()
-        result=parse_open_doors_financials(response.text,symbols)
-        result["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        return result
-    except Exception as exc:
-        return {"source":"Open Doors for All","url":OPENDOORS_URL,"status":"unavailable",
-                "error":str(exc)[:250],"available_companies":0,"company_count":len(symbols),
-                "record_count":0,"retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                "companies":{str(s).upper():[] for s in symbols}}
+def load_open_doors_financials(symbols,names_by_symbol=None):
+    """Use each company's public profile page; the global table is only a short first-page preview."""
+    names_by_symbol=names_by_symbol or {}
+    companies={str(s).upper():[] for s in symbols};errors=[];consecutive_failures=0
+    from urllib.parse import quote_plus
+    for i,symbol in enumerate(symbols):
+        name=str(names_by_symbol.get(str(symbol).upper()) or symbol).strip()
+        company_query=name+"- OpenDoors.Pk"
+        url="https://opendoors.pk/company-profiles/?c="+quote_plus(company_query)+"&symbol="+quote_plus(str(symbol))
+        try:
+            response=S.get(url,timeout=8);response.raise_for_status()
+            parsed=parse_open_doors_financials(response.text,[symbol])
+            records=parsed.get("companies",{}).get(str(symbol).upper(),[])
+            for record in records:record["source_url"]=url
+            companies[str(symbol).upper()]=records
+            consecutive_failures=0
+        except Exception as exc:
+            errors.append(f"{symbol}: {str(exc)[:120]}")
+            consecutive_failures+=1
+            if consecutive_failures>=3:
+                break
+        time.sleep(1.05)
+    available=sum(bool(v) for v in companies.values())
+    return {"source":"Open Doors for All company profiles","url":"https://opendoors.pk/company-profiles/",
+            "status":"available" if available else ("unavailable" if errors else "no_data"),
+            "available_companies":available,"company_count":len(symbols),
+            "record_count":sum(len(v) for v in companies.values()),
+            "retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "errors":errors[:12],"companies":companies}
 
 def parse_superx_financials(html_text,symbol):
     """Extract only explicit annual table values from SuperX's public financial page."""
@@ -682,7 +700,8 @@ def load_superx_financials(symbols):
                 break
         time.sleep(1.05)
     available=sum(x["status"]=="available" for x in companies.values())
-    return {"source":"SuperX","base_url":"https://superx.pk/data/","status":"available" if available else "unavailable",
+    status="available" if available else ("blocked" if any("403" in e for e in errors) else "unavailable")
+    return {"source":"SuperX","base_url":"https://superx.pk/data/","status":status,
             "company_count":len(symbols),"available_companies":available,
             "record_count":sum(x.get("record_count",0) for x in companies.values()),
             "retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -926,7 +945,7 @@ def main():
         stocks.append(row);time.sleep(0.7)
     symbols=[x["symbol"] for x in stocks]
     secondary_data=load_secondary_financials(symbols)
-    open_doors_data=load_open_doors_financials(symbols)
+    open_doors_data=load_open_doors_financials(symbols,{x["symbol"]:x["name"] for x in stocks})
     superx_data=load_superx_financials(symbols)
     psxdata_market=load_psxdata_market(symbols)
     pypsx_data=load_pypsx_financials(symbols)
