@@ -441,5 +441,66 @@ FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,120,PKR,PKR,adm
         derived = MOD.derive_fundamentals_from_secondary(parsed["companies"]["FFC"])
         self.assertEqual(derived["values"], {})
 
+    def test_mlcf_acquisition_year_blocks_non_comparable_return_and_growth_metrics(self):
+        records = []
+        def add(year, statement, line, value):
+            records.append({
+                "fiscal_year": year, "period_end": f"{year}-06-30",
+                "statement": statement, "line_item": line, "value": value,
+                "unit": "PKR/SHARE" if line == "basic_eps" else "PKR",
+                "currency": "PKR", "basis": "consolidated",
+                "status": "admitted_checked",
+                "source_url": "https://dps.psx.com.pk/download/document/281787.pdf"
+            })
+        for year, revenue, eps in [
+            (2023, 1000, 5.0), (2024, 1100, 6.0),
+            (2025, 1200, 8.0), (2026, 1500, 9.0)
+        ]:
+            add(year, "income_statement", "revenue", revenue)
+            add(year, "income_statement", "basic_eps", eps)
+        add(2025, "balance_sheet", "total_equity", 700)
+        add(2026, "balance_sheet", "total_equity", 900)
+        add(2025, "balance_sheet", "total_assets", 1200)
+        add(2026, "balance_sheet", "total_assets", 2400)
+        add(2026, "income_statement", "profit_after_tax", 120)
+        add(2026, "balance_sheet", "short_term_borrowings", 100)
+        add(2026, "balance_sheet", "long_term_borrowings", 300)
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records},
+            symbol="MLCF")
+        for metric in ("roe", "roa", "revenue_cagr_3y", "eps_cagr_3y"):
+            self.assertIn(metric, result["values"])
+            self.assertNotIn(metric, result["scoring_values"])
+            self.assertFalse(result["details"][metric]["scoring_eligible"])
+            self.assertTrue(result["details"][metric]["comparability_events"])
+        self.assertIn("debt_to_equity", result["scoring_values"])
+        self.assertTrue(any("Pioneer Cement" in w for w in result["data_quality_warnings"]))
+
+    def test_mlcf_non_comparable_period_rule_does_not_apply_to_other_symbols(self):
+        records = []
+        for year in (2025, 2026):
+            for line, value in (
+                ("total_equity", 700 + year - 2025),
+                ("total_assets", 1200 + year - 2025),
+            ):
+                records.append({
+                    "fiscal_year": year, "period_end": f"{year}-06-30",
+                    "statement": "balance_sheet", "line_item": line, "value": value,
+                    "unit": "PKR", "basis": "consolidated", "status": "admitted_checked",
+                    "source_url": "https://dps.psx.com.pk/download/document/1.pdf"
+                })
+            records.append({
+                "fiscal_year": year, "period_end": f"{year}-06-30",
+                "statement": "income_statement", "line_item": "profit_after_tax",
+                "value": 100, "unit": "PKR", "basis": "consolidated",
+                "status": "admitted_checked",
+                "source_url": "https://dps.psx.com.pk/download/document/1.pdf"
+            })
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records},
+            symbol="FFC")
+        self.assertIn("roe", result["scoring_values"])
+        self.assertNotIn("Pioneer Cement", " ".join(result["data_quality_warnings"]))
+
 if __name__ == "__main__":
     unittest.main()
