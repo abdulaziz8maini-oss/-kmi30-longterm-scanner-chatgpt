@@ -13,6 +13,12 @@ The refresh script prefers the PSX Lens all-in-one research package at `/v1/stoc
 
 The API publishes delayed end-of-day data, not live quotes. Its documentation says some balance-sheet lines are not exposed in the API, so ROE, P/B and debt/equity may remain unavailable unless a filing-derived value is supplied. Financial statement records may appear only after the relevant company filing has been ingested. Check important figures against audited annual reports and PSX filings.
 
+## Secondary filing-data source
+
+The refresh job also downloads the public wasayijaz/psx-financials facts CSV once per run. It stores a separate, source-labelled secondary_financials section for each KMI-30 company; this dataset is supplementary and does not overwrite PSX Lens fundamentals, change the 60% eligibility threshold, or contribute points to the quality score. Annual periods are kept separate from quarterly/interim periods, and consolidated/standalone bases are not mixed. The selected basis is the one with the broadest annual coverage (consolidated wins ties). Each retained fact carries its fiscal year, statement, reported label, unit/currency, upstream verification status, checks, original PSX filing URL/page, publication date and upstream retrieval date. The dashboard shows the latest source-linked facts under each company's Research detail.
+
+The source is a partial dataset, not a complete KMI-30 financial database. Missing symbols remain explicitly marked as having no data; missing line items are not treated as zero. Dataset compilation attribution is to Wasay Ijaz under CC BY 4.0; underlying issuer/PSX filings retain their own rights. If the secondary source is unavailable, the primary PSX Lens refresh still completes and the dashboard reports the secondary-source failure. Verify material facts against the original filing before relying on them.
+
 ## Shariah and universe controls
 The primary universe is the provider's KMI-30 constituents endpoint. If that endpoint returns fewer than 20 constituents, the script uses a clearly labelled fallback list. A fallback list is not a fresh Shariah certification. KMI-30 membership is an index-universe basis only; it is not permanent certification for every future date. The API does not provide an independent Shariah screening decision. Verify the latest official PSX/Meezan screening notice before investing.
 
