@@ -2,28 +2,31 @@
 
 A static website and scheduled data-refresh workflow for long-term fundamental research of the KMI-30 universe. It is not a trading-signal product.
 
-## Deploy
-1. Create a GitHub repository and upload the contents of this folder.
-2. In Settings → Pages, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Open Actions and manually run **Refresh PSX KMI-30 data** once.
-4. Open the GitHub Pages URL. Scheduled refresh runs on weekdays; GitHub Actions availability and provider rate limits apply.
+## Deploy and refresh
+1. GitHub Pages serves the static dashboard from the repository root.
+2. The GitHub Actions workflow refreshes data on weekdays at 11:30 and 15:30 Pakistan time.
+3. The dashboard's **Reload snapshot** button reloads the last committed data file; it does not start a new API job.
+4. GitHub Actions validates Python syntax, extracts and checks the dashboard JavaScript with Node, runs regression tests, then refreshes the data.
 
 ## Data integrations
-The refresh script uses the documented PSX Lens API endpoints: `/v1/stocks/{symbol}`, `/v1/financials/{symbol}`, and `/v1/dividends/{symbol}`. Its public documentation describes company profiles/ratios, annual and quarterly financials, dividend histories, and KMI-30/index data. API response schemas can change. The script uses explicit field aliases and only computes 5-year CAGR/positive-EPS years from annual rows it can identify. It does not invent missing values. Review the API docs and its terms before relying on or redistributing the data.
+The refresh script prefers the PSX Lens all-in-one research package at `/v1/stocks/{symbol}/research`. This package is documented to include quote, price history, analytics, financials, dividends, valuation, sector, peers, announcements, liquidity, technicals and data freshness. If the package is unavailable, the script falls back to the individual company, financials, quote and dividend endpoints. The API also documents a bulk compare endpoint and annual/quarterly statement data. All values remain source-derived; missing fields are never filled with guesses.
 
-If the provider's KMI-30 constituent endpoint is unavailable, the script uses a fallback list. That list must be checked against the latest official PSX recomposition notice. KMI-30 membership is a useful Shariah-screened starting universe, not a guarantee of permanent Shariah status. Verify the latest PSX/Meezan screening information before investment.
+The API publishes delayed end-of-day data, not live quotes. Its documentation says some balance-sheet lines are not exposed in the API, so ROE, P/B and debt/equity may remain unavailable unless a filing-derived value is supplied. Financial statement records may appear only after the relevant company filing has been ingested. Check important figures against audited annual reports and PSX filings.
 
-## Long-term quality model (100 points)
+## Shariah and universe controls
+The primary universe is the provider's KMI-30 constituents endpoint. If that endpoint returns fewer than 20 constituents, the script uses a clearly labelled fallback list. A fallback list is not a fresh Shariah certification. KMI-30 membership is an index-universe basis only; it is not permanent certification for every future date. The API does not provide an independent Shariah screening decision. Verify the latest official PSX/Meezan screening notice before investing.
+
+## Long-term quality model (100 weighted points)
 
 ### Non-bank companies
 - Profitability (20): ROE, net margin, ROA.
-- Growth (20): 5-year revenue CAGR, 5-year EPS CAGR, profitable EPS years.
+- Growth (20): 5-year revenue CAGR, 5-year EPS CAGR, positive-EPS years.
 - Balance sheet (20): debt/equity, interest coverage, current ratio.
 - Cash flow (15): positive FCF years and FCF/net-income conversion.
 - Valuation (15): P/E, P/B, EV/EBITDA.
 - Dividends (10): dividend-paying years and payout ratio.
 
-### Banks — separate peer model
+### Commercial banks — separate peer model
 - Profitability (20): ROE, NIM, ROA.
 - Growth (20): 5-year revenue and EPS growth.
 - Capital adequacy / asset quality (20): CAR, infection/NPL ratio, provision coverage.
@@ -31,9 +34,21 @@ If the provider's KMI-30 constituent endpoint is unavailable, the script uses a 
 - Valuation (15): P/E, P/B, dividend yield.
 - Shareholder returns (10): dividend consistency and payout ratio.
 
-Banks are not scored with industrial debt/equity, current-ratio or FCF assumptions. Thresholds are screening heuristics and should be compared within the same sector, not treated as universal fair-value rules.
+Only actual commercial-bank sectors use the bank model. Investment holding companies and securities companies are not classified as commercial banks merely because their sector label contains the word "investment". Banks are not scored with industrial debt/equity, current-ratio or FCF assumptions.
 
-## Sector-specific context (display-only unless explicitly scored above)
+## Score and coverage interpretation
+- Metric percentages expressed as fractions by the provider are normalized to percentage points before scoring (for example, 0.0545 yield becomes 5.45%).
+- The quality score is normalized over the model weights for which sourced metrics are available.
+- Below 60% metric-weight coverage, the quality score is suppressed and the company is not ranked. Its raw points and available model weight remain visible for transparency.
+- 60–69% coverage is partial; 70%+ is stronger data coverage. A 75+ score with at least 60% coverage is a **HIGH QUALITY CANDIDATE**, not an automatic buy.
+- A missing metric is not the same as a zero metric. Missing values reduce coverage; a sourced metric that fails a threshold can receive zero points while still counting as available.
+- Non-positive P/E/P/B/EV-EBITDA values do not receive valuation points.
+- CAGR is not calculated by skipping negative EPS years; the positive-EPS-years count is separate.
+
+## Long-term price context
+The research package's historical bars are used, where supplied, to calculate EMA200, price versus EMA200, 1-year return, 5-year CAGR and 1-year maximum drawdown. Adjusted close is preferred when supplied. A period return is left blank when the history does not cover that period. These technical and performance fields are context only and do not affect the fundamental quality score.
+
+## Sector context
 - Cement: gross/EBITDA margins, net debt/EBITDA, capacity utilisation.
 - Fertilizer: gross/EBITDA margins and capacity utilisation.
 - Oil & gas: production growth, reserve-replacement ratio, lifting cost, margins and leverage.
@@ -41,14 +56,6 @@ Banks are not scored with industrial debt/equity, current-ratio or FCF assumptio
 - Textiles: margins, inventory days, receivable days.
 - Technology: recurring revenue, export revenue, gross margin.
 
-These metrics are shown only when a source field is available. They are not imputed and do not change the base score. The sector mapping and provider's classification should be checked; some diversified groups may not fit a single peer group.
-
-## Data quality rules
-- A missing metric earns no points and reduces coverage.
-- Below 60% available metric weight, label is **INSUFFICIENT DATA**.
-- A score of 75+ with at least 60% coverage is **HIGH QUALITY CANDIDATE**, not an automatic buy.
-- Negative or non-positive P/E/P/B/EV-EBITDA values do not receive valuation points.
-- Financial statement values, corporate actions, one-off items, fiscal years and consolidated/unconsolidated reporting must be checked against audited annual reports and quarterly filings.
-- Sector-specific ratios may be unavailable or differently defined by the provider. Never compare banks with industrial firms using the same leverage metrics.
+Sector-specific metrics are display-only unless explicitly included in the core score. They are not imputed.
 
 This is an independent research utility, not affiliated with PSX or any listed company. Data may be delayed, incomplete, revised or subject to third-party terms. It is not personalized investment advice.
