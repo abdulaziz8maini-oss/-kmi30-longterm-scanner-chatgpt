@@ -257,37 +257,51 @@ def main():
     except Exception as e:errors.append("Screener endpoint: "+str(e))
     stocks=[]
     for sym,name in universe:
+        # Prefer the documented all-in-one research package. It includes quote,
+        # prices, financials, dividends, technicals and freshness in one request.
+        research={}
         try:
-            stock=get(f"/stocks/{sym}")
-            stock=unwrap(stock)
-            if not isinstance(stock,dict) or not stock:
-                raise ValueError("empty stock payload")
-        except Exception as primary_error:
+            research=unwrap(get(f"/stocks/{sym}/research"))
+            if not isinstance(research,dict) or not research:research={}
+        except Exception as e:
+            errors.append(f"{sym} research package unavailable; using legacy endpoints: {e}")
+        if research:
+            profile=find_section(research,("profile","company")) or research
+            financials=find_section(research,("financials","financial_statements","statements")) or research
+            dividends=find_section(research,("dividends","dividend_history","payout_history")) or research
+            quote=find_section(research,("quote","latest_quote")) or research
+        else:
             try:
-                stock=unwrap(get(f"/companies/{sym}"))
-            except Exception as fallback_error:
-                stock={}
-                errors.append(f"{sym} profile: stocks endpoint: {primary_error}; companies endpoint: {fallback_error}")
-        try:financials=get(f"/financials/{sym}")
-        except Exception as e:financials={};errors.append(f"{sym} financials: {e}")
-        try:quote=unwrap(get(f"/quotes/{sym}"))
-        except Exception as e:quote={};errors.append(f"{sym} quote: {e}")
-        if isinstance(stock,dict) and isinstance(quote,dict):
-            stock={**quote,**stock}
-        try:dividends=get(f"/dividends/{sym}")
-        except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
-        profile=stock if isinstance(stock,dict) else {}
+                profile=unwrap(get(f"/stocks/{sym}"))
+                if not isinstance(profile,dict) or not profile:raise ValueError("empty stock payload")
+            except Exception as primary_error:
+                try:profile=unwrap(get(f"/companies/{sym}"))
+                except Exception as fallback_error:
+                    profile={};errors.append(f"{sym} profile: {primary_error}; companies endpoint: {fallback_error}")
+            try:financials=get(f"/financials/{sym}")
+            except Exception as e:financials={};errors.append(f"{sym} financials: {e}")
+            try:quote=unwrap(get(f"/quotes/{sym}"))
+            except Exception as e:quote={};errors.append(f"{sym} quote: {e}")
+            try:dividends=get(f"/dividends/{sym}")
+            except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
         screen=screener_map.get(sym,{})
-        combined={"profile":profile,"screener":screen,"quote":quote}
+        combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"screener":screen,"quote":quote}
         sector=deep_find(combined,("sector","sector_name","industry"))
         fundamentals=norm_stock(sym,combined,financials,dividends)
-        # Prefer company endpoint values; fill only genuinely missing values from screener.
+        # Screener fallbacks are normalized to percentage points too.
         for key,aliases in {
           "pe":("pe_ttm","pe","pe_ratio"),"dividend_yield":("dividend_yield","yield"),
           "payout_ratio":("payout_ratio","dividend_payout_ratio")
         }.items():
-            if fundamentals.get(key) is None:fundamentals[key]=num(deep_find(screen,aliases))
-        row={"symbol":sym,"name":str(deep_find(combined,("name","company_name","company")) or name),"sector":sector,"price":num(deep_find(combined,("price","current_price","close","last_price"))),"market_cap":num(deep_find(combined,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"stock":bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+            if fundamentals.get(key) is None:
+                value=num(deep_find(screen,aliases))
+                fundamentals[key]=norm_pct(value) if key in ("dividend_yield","payout_ratio") else value
+        row={"symbol":sym,"name":str(deep_find(combined,("name","company_name","company")) or name),"sector":sector,"price":num(deep_find(combined,("price","current_price","close","last_price"))),"market_cap":num(deep_find(combined,("market_cap","market_capitalization","market_cap_rs"))),"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+        freshness=find_section(research,("freshness","data_freshness")) if research else None
+        if freshness:row["data_freshness"]=freshness
+        status=deep_find(research,("data_status","quote_status")) if research else None
+        row["source_status"]=str(status) if status is not None else "not reported"
+        row["shariah_screening"]={"basis":"KMI-30 constituent universe","status":"Index-membership basis only; verify latest PSX/Meezan screening notice","universe_source":universe_source,"checked_at":now}
         score(row)
         sec=(sector or "").lower()
         sector_keys=(
@@ -303,15 +317,19 @@ def main():
             if any(t in sec for t in terms):
                 row["sector_context_metrics"]["metrics"]={k:fundamentals.get(k) for k in keys}
                 break
-        # No 200-day technical indicator is part of the quality score.
-        tech=pick(profile,"technicals","technical_indicators")
-        row["long_term_trend"]={"trend_context":"See price history / 200-day average if supplied","ema200":num(pick(tech or {},"ema200","sma200")) if isinstance(tech,dict) else None}
-        stocks.append(row);time.sleep(1.0)
-    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed market data; validate financial statements against PSX filings","universe_source":universe_source,"provider_errors":errors[:30],"data_limitations":["PSX Lens documents that balance-sheet line items are not available through its API; ROE, debt/equity and P/B may remain unavailable.","Financial coverage is the proportion of score metrics with sourced values, not an estimate of overall company quality."],"model":"Long-term quality + sector-adjusted fundamentals v3","stocks":sorted(stocks,key=lambda x:x["score"],reverse=True)}
+        # Price history is context only and never adds to the fundamental quality score.
+        bars=price_bars(research) if research else []
+        trend=trend_from_bars(bars)
+        trend["trend_context"]="Historical price context; not a buy/sell signal"
+        row["long_term_trend"]=trend
+        stocks.append(row);time.sleep(0.7)
+    payload={"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
     avg=round(sum(x.get("coverage_pct",0) for x in stocks)/len(stocks),1) if stocks else 0
-    prof=sum(bool(x.get("source_records",{}).get("stock")) for x in stocks)
+    prof=sum(bool(x.get("source_records",{}).get("profile")) for x in stocks)
+    research_count=sum(bool(x.get("source_records",{}).get("research_package")) for x in stocks)
+    ranked=sum(bool(x.get("ranking_eligible")) for x in stocks)
     screen=sum(bool(x.get("source_records",{}).get("screener")) for x in stocks)
-    print(f"Wrote {len(stocks)} company rows; average metric coverage={avg}%; profile records={prof}; screener records={screen}; source warnings={len(errors)}")
+    print(f"Wrote {len(stocks)} company rows; average metric coverage={avg}%; research packages={research_count}; profile records={prof}; ranking-eligible={ranked}; screener records={screen}; source warnings={len(errors)}")
     for warning in errors[:12]:print("SOURCE WARNING:",warning)
 if __name__=="__main__":main()
