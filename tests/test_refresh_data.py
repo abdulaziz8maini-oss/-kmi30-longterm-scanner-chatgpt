@@ -250,6 +250,13 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertNotIn("fcf_positive_years_5y", result["values"])
         self.assertIn("roe", result["scoring_values"])
         self.assertTrue(result["details"]["roe"]["scoring_eligible"])
+        roe_inputs = result["details"]["roe"]["source_facts"]
+        self.assertEqual(len(roe_inputs), 3)
+        self.assertEqual(
+            {(x["fiscal_year"], x["line_item"]) for x in roe_inputs},
+            {(2024, "total_equity"), (2025, "total_equity"), (2025, "profit_after_tax")}
+        )
+        self.assertTrue(all(x.get("period_end") for x in roe_inputs))
 
     def test_secondary_facts_reject_unverified_units_and_mixed_basis(self):
         base = {"fiscal_year": 2025, "period_end": "2025-12-31",
@@ -379,6 +386,60 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertFalse(result["details"]["roe"]["scoring_eligible"])
         self.assertIn("structural/source checks", result["details"]["roe"]["confidence_note"])
 
+
+    def test_annual_facts_with_multiple_period_end_dates_are_excluded(self):
+        records = [
+            {"fiscal_year": 2025, "period_end": "2025-06-30", "statement": "income_statement",
+             "line_item": "profit_after_tax", "value": 50, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked", "source_url": "https://dps.psx.com.pk/download/document/1.pdf"},
+            {"fiscal_year": 2025, "period_end": "2025-12-31", "statement": "balance_sheet",
+             "line_item": "total_equity", "value": 100, "unit": "PKR", "basis": "consolidated",
+             "status": "admitted_checked", "source_url": "https://dps.psx.com.pk/download/document/2.pdf"},
+        ]
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertEqual(result["years_available"], [])
+        self.assertEqual(result["excluded_ambiguous_period_years"], [2025])
+        self.assertTrue(result["data_quality_warnings"])
+        self.assertEqual(result["values"], {})
+
+    def test_growth_is_not_compared_across_changed_fiscal_year_end(self):
+        records = []
+        for year, revenue, end in [
+            (2022, 100, "2022-06-30"), (2023, 110, "2023-06-30"),
+            (2024, 120, "2024-09-30"), (2025, 130, "2025-09-30")
+        ]:
+            records.append({
+                "fiscal_year": year, "period_end": end, "statement": "income_statement",
+                "line_item": "revenue", "value": revenue, "unit": "PKR",
+                "basis": "consolidated", "status": "admitted_checked",
+                "source_url": "https://dps.psx.com.pk/download/document/1.pdf"
+            })
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": records})
+        self.assertNotIn("revenue_cagr_3y", result["values"])
+
+    def test_non_pkr_currency_facts_are_excluded(self):
+        record = {"fiscal_year": 2025, "period_end": "2025-12-31",
+                  "statement": "income_statement", "line_item": "revenue",
+                  "value": 100, "unit": "PKR", "currency": "USD",
+                  "basis": "consolidated", "status": "admitted_checked",
+                  "source_url": "https://dps.psx.com.pk/download/document/1.pdf"}
+        result = MOD.derive_fundamentals_from_secondary(
+            {"status": "available", "basis": "consolidated", "records": [record]})
+        self.assertEqual(result["values"], {})
+
+    def test_same_tier_conflicting_duplicate_fact_is_marked_not_arbitrarily_selected(self):
+        csv_text = """symbol,statement,line_item,period_end,period_type,fiscal_year,basis,value,unit,currency,status,source_url
+FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,100,PKR,PKR,admitted_checked,https://dps.psx.com.pk/download/document/1.pdf
+FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,120,PKR,PKR,admitted_checked,https://dps.psx.com.pk/download/document/2.pdf
+"""
+        parsed = MOD.parse_secondary_facts(csv_text, ["FFC"])
+        fact = parsed["companies"]["FFC"]["records"][0]
+        self.assertTrue(fact.get("conflict"))
+        self.assertEqual(fact.get("conflicting_values"), [100.0, 120.0])
+        derived = MOD.derive_fundamentals_from_secondary(parsed["companies"]["FFC"])
+        self.assertEqual(derived["values"], {})
 
 if __name__ == "__main__":
     unittest.main()
