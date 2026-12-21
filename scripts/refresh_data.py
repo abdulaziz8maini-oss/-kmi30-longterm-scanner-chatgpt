@@ -515,6 +515,242 @@ def load_secondary_financials(symbols):
                     for x in symbols}}
 
 
+
+# Additional public-source integrations. Each source remains separately labelled.
+PSXDATA_BASE = "https://psxdata-api.fastapicloud.dev"
+PSXDATA_DOCS = "https://psxdata.mintlify.app"
+SUPERX_BASE = "https://superx.pk/stocks"
+OPENDOORS_URL = "https://opendoors.pk/financials/"
+
+class _TableReader(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables=[]; self._table_depth=0; self._rows=[]; self._row=None; self._cell=None
+    def handle_starttag(self, tag, attrs):
+        if tag=="table":
+            if self._table_depth==0:self._rows=[]
+            self._table_depth+=1
+        elif self._table_depth and tag=="tr":
+            if self._table_depth==1:self._row=[]
+        elif self._table_depth and tag in ("td","th"):
+            if self._table_depth==1:self._cell=[]
+    def handle_data(self, data):
+        if self._cell is not None:self._cell.append(data)
+    def handle_endtag(self, tag):
+        if tag in ("td","th") and self._cell is not None:
+            if self._row is not None:self._row.append(" ".join(" ".join(self._cell).split()))
+            self._cell=None
+        elif tag=="tr" and self._row is not None:
+            if any(x.strip() for x in self._row):self._rows.append(self._row)
+            self._row=None
+        elif tag=="table" and self._table_depth:
+            self._table_depth-=1
+            if self._table_depth==0 and self._rows:self.tables.append(self._rows)
+
+def _html_tables(source):
+    parser=_TableReader()
+    parser.feed(source or "")
+    return parser.tables
+
+def _clean_header(value):
+    return re.sub(r"[^a-z0-9]+"," ",str(value or "").lower()).strip()
+
+def _display_number(value):
+    """Parse a displayed amount while retaining original text in the record."""
+    if value is None:return None
+    s=str(value).strip().replace(",","")
+    if not s or s in ("—","-","–","N/A","n/a"):return None
+    negative=s.startswith("(") and s.endswith(")")
+    s=s.strip("()").replace("Rs.","").replace("Rs","").replace("PKR","").strip()
+    scale=1.0
+    low=s.lower()
+    for token,mult in (("billion",1e9),(" bn",1e9),("million",1e6),(" mn",1e6),("crore",1e7),("lakh",1e5)):
+        if token in low:
+            scale=mult;s=re.sub(re.escape(token),"",s,flags=re.I).strip();break
+    s=s.replace("%","").replace("x","").strip()
+    match=re.search(r"[-+]?\d+(?:\.\d+)?",s)
+    if not match:return None
+    try:
+        n=float(match.group())*scale
+        return -n if negative else n
+    except Exception:return None
+
+def parse_open_doors_financials(html_text,symbols):
+    """Parse the public Key Financials table; absolute amounts keep the site's unspecified unit."""
+    allowed={str(x).upper() for x in symbols}; grouped={s:[] for s in allowed}
+    for table in _html_tables(html_text):
+        if not table:continue
+        header_index=None;headers=[]
+        for i,row in enumerate(table[:4]):
+            normalized=[_clean_header(x) for x in row]
+            joined=" ".join(normalized)
+            if "symbol" in normalized and "year" in normalized and "sales" in normalized and "equity" in normalized:
+                header_index=i;headers=normalized;break
+        if header_index is None:continue
+        for cells in table[header_index+1:]:
+            if len(cells)<len(headers):continue
+            raw=dict(zip(headers,cells));symbol=str(raw.get("symbol","")).strip().upper()
+            if symbol not in allowed:continue
+            year_num=_display_number(raw.get("year"))
+            if year_num is None:continue
+            year=int(year_num)
+            if year<1990 or year>2100:continue
+            record={"fiscal_year":year,"period_end":raw.get("year end"),
+                    "basis":"not stated by source","unit":"source unit not stated on page",
+                    "source":"Open Doors for All — public Key Financials",
+                    "source_url":OPENDOORS_URL,"status":"source-published; not independently reconciled",
+                    "raw":{},"values":{}}
+            for key in ("share capital","face value","shares","equity","assets","sales","interest ex","ebt","net income","eps","dividend"):
+                if key in raw:
+                    record["raw"][key]=raw[key]
+                    record["values"][key.replace(" ","_")]=_display_number(raw[key])
+            grouped[symbol].append(record)
+    for symbol in grouped:
+        grouped[symbol].sort(key=lambda x:x["fiscal_year"],reverse=True)
+    available=sum(bool(v) for v in grouped.values())
+    return {"source":"Open Doors for All","url":OPENDOORS_URL,"status":"available" if available else "no_data",
+            "available_companies":available,"company_count":len(allowed),
+            "record_count":sum(len(v) for v in grouped.values()),"companies":grouped}
+
+def load_open_doors_financials(symbols):
+    try:
+        response=S.get(OPENDOORS_URL,timeout=35);response.raise_for_status()
+        result=parse_open_doors_financials(response.text,symbols)
+        result["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        return result
+    except Exception as exc:
+        return {"source":"Open Doors for All","url":OPENDOORS_URL,"status":"unavailable",
+                "error":str(exc)[:250],"available_companies":0,"company_count":len(symbols),
+                "record_count":0,"retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "companies":{str(s).upper():[] for s in symbols}}
+
+def parse_superx_financials(html_text,symbol):
+    """Extract only explicit annual table values from SuperX's public financial page."""
+    annual={}
+    source_url=f"{SUPERX_BASE}/{symbol}/financials/"
+    for table in _html_tables(html_text):
+        if not table:continue
+        header=None
+        for row in table[:4]:
+            h=[_clean_header(x) for x in row]
+            joined=" ".join(h)
+            if "year" in h and (("earnings per share" in joined) or ("revenue" in joined and "equity" in joined)):
+                header=h;break
+        if not header:continue
+        for cells in table[1:]:
+            if not cells:continue
+            row={header[i]:cells[i] for i in range(min(len(header),len(cells)))}
+            first=" ".join(cells)
+            match=re.search(r"(?:19|20)\d{2}",first)
+            if not match:continue
+            year=int(match.group())
+            if year<1990 or year>2100:continue
+            item=annual.setdefault(year,{"fiscal_year":year,"source":"SuperX company financials",
+                "source_url":source_url,"status":"transcribed from filed-account tables; verify original filing",
+                "basis":None,"raw":{},"values":{}})
+            for key,value in row.items():
+                norm=_clean_header(key)
+                if not norm:continue
+                item["raw"][norm]=value
+                parsed=_display_number(value)
+                if parsed is not None:item["values"][norm.replace(" ","_")]=parsed
+                if norm=="basis" and value.strip():item["basis"]=value.strip().lower()
+    records=[annual[y] for y in sorted(annual,reverse=True)]
+    return {"status":"available" if records else "no_data","source":"SuperX",
+            "source_url":source_url,"record_count":len(records),"years_available":sorted(annual),
+            "records":records[:12]}
+
+def load_superx_financials(symbols):
+    companies={};errors=[]
+    for symbol in symbols:
+        url=f"{SUPERX_BASE}/{symbol}/financials/"
+        try:
+            response=S.get(url,timeout=30);response.raise_for_status()
+            companies[str(symbol).upper()]=parse_superx_financials(response.text,str(symbol).upper())
+        except Exception as exc:
+            companies[str(symbol).upper()]={"status":"unavailable","source":"SuperX",
+                "source_url":url,"record_count":0,"years_available":[],"records":[],"error":str(exc)[:180]}
+            errors.append(f"{symbol}: {str(exc)[:120]}")
+        time.sleep(1.05)
+    available=sum(x["status"]=="available" for x in companies.values())
+    return {"source":"SuperX","base_url":"https://superx.pk/data/","status":"available" if available else "unavailable",
+            "company_count":len(symbols),"available_companies":available,
+            "record_count":sum(x.get("record_count",0) for x in companies.values()),
+            "retrieved_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "errors":errors[:12],"companies":companies}
+
+def _api_data(body):
+    if isinstance(body,dict):
+        for key in ("data","results","result"):
+            if key in body and isinstance(body[key],(dict,list)):return body[key]
+    return body
+
+def _find_symbol_rows(body):
+    data=_api_data(body)
+    if isinstance(data,dict):
+        for key in ("stocks","matches","symbols","constituents","items"):
+            if isinstance(data.get(key),list):return data[key]
+        # Index endpoints may return a map of index -> symbols.
+        for value in data.values():
+            if isinstance(value,list) and value and all(isinstance(x,str) for x in value):return value
+    return data if isinstance(data,list) else []
+
+def load_psxdata_market(symbols):
+    """Use psxdata for independent index membership, screener and PSX report-link checks."""
+    allowed={str(x).upper() for x in symbols};companies={s:{"screener":None,"reports":[],"status":"no_data"} for s in allowed}
+    meta={"source":"psxdata open-source PSX data service","base_url":PSXDATA_BASE,
+          "docs":PSXDATA_DOCS,"status":"unavailable","kmi30_symbols":[],"screener_count":0,
+          "report_link_companies":0,"companies":companies,"errors":[]}
+    def request(path):
+        response=S.get(PSXDATA_BASE+path,timeout=30);response.raise_for_status();return response.json()
+    try:
+        index_body=request("/indices/KMI30")
+        index_rows=_find_symbol_rows(index_body)
+        index_symbols=[]
+        for item in index_rows:
+            if isinstance(item,str):index_symbols.append(item.upper())
+            elif isinstance(item,dict):
+                value=pick(item,"symbol","ticker","code")
+                if value:index_symbols.append(str(value).upper())
+        meta["kmi30_symbols"]=sorted(set(index_symbols))
+        meta["kmi30_verified"]=bool(set(index_symbols))
+    except Exception as exc:meta["errors"].append("KMI30: "+str(exc)[:160])
+    try:
+        screener_body=request("/screener")
+        screen_rows=_find_symbol_rows(screener_body)
+        screen_map={str(pick(x,"symbol","ticker","code") or "").upper():x for x in screen_rows if isinstance(x,dict)}
+        meta["screener_count"]=len(screen_map)
+        for symbol in allowed:
+            if symbol in screen_map:
+                companies[symbol]["screener"]=screen_map[symbol]
+                companies[symbol]["status"]="available"
+    except Exception as exc:meta["errors"].append("screener: "+str(exc)[:160])
+    # The documented fundamentals route returns filing links, not standardized statements.
+    for symbol in sorted(allowed):
+        try:
+            body=request(f"/stocks/{symbol}/fundamentals")
+            rows=_find_symbol_rows(body)
+            if isinstance(rows,dict):rows=[rows]
+            clean=[]
+            if isinstance(rows,list):
+                for item in rows[:30]:
+                    if isinstance(item,dict):
+                        url=pick(item,"url","file_url","download_url","link","report_url")
+                        clean.append({"title":str(pick(item,"title","name","report_name","type") or "Financial report"),
+                                      "year":pick(item,"year","fiscal_year"),"period":pick(item,"period","period_end"),
+                                      "url":str(url) if url else None,"source":"psxdata report listing"})
+            companies[symbol]["reports"]=clean
+            if clean:companies[symbol]["status"]="available"
+        except Exception as exc:
+            # Report-link endpoint may not cover every symbol; screener/index remain useful.
+            companies[symbol]["report_error"]=str(exc)[:120]
+        time.sleep(1.05)
+    meta["report_link_companies"]=sum(bool(x.get("reports")) for x in companies.values())
+    meta["status"]="available" if meta["screener_count"] or meta["kmi30_symbols"] else "unavailable"
+    meta["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    return meta
+
+
 def main():
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); universe=[]; errors=[]
     # Official PSX index feed if exposed by provider; otherwise clearly identify fallback.
