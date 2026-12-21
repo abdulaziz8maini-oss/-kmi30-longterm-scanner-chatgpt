@@ -425,6 +425,17 @@ def main():
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
         row["source_status"]=str(status) if status is not None else "not reported"
+        sector_rel=find_section(research,("sector_relative",)) or {}
+        div_health=find_section(research,("dividend_sustainability",)) or {}
+        liquidity=find_section(research,("liquidity_quality",)) or {}
+        historical=find_section(research,("historical_context",)) or {}
+        technicals=find_section(research,("technicals",)) or {}
+        technical_summary=pick(technicals,"summary") if isinstance(technicals,dict) else {}
+        row["sector_valuation"]={"sector_median_pe":num(pick(sector_rel,"sector_median_pe")),"pe_premium_pct":num(pick(sector_rel,"pe_premium_pct")),"sector_median_dividend_yield":norm_pct(pick(sector_rel,"sector_median_dividend_yield")),"dividend_yield_premium_pct":num(pick(sector_rel,"dividend_yield_premium_pct")),"earnings_growth_gap_pp":num(pick(sector_rel,"earnings_growth_gap_pp"))}
+        row["dividend_quality"]={"consecutive_years_paid":num(pick(div_health,"consecutive_years_paid")),"years_paid":num(pick(div_health,"years_paid")),"earnings_coverage":num(pick(div_health,"earnings_coverage")),"operating_cash_flow_coverage":num(pick(div_health,"operating_cash_flow_coverage")),"free_cash_flow_coverage":num(pick(div_health,"free_cash_flow_coverage")),"special_dependency_pct":num(pick(div_health,"special_dependency_pct")),"cuts":len(pick(div_health,"cuts") or []),"omissions":len(pick(div_health,"omissions") or [])}
+        row["liquidity_quality"]={"median_value_traded_20d":num(pick(liquidity,"median_value_traded_20d")),"median_value_traded_50d":num(pick(liquidity,"median_value_traded_50d")),"trading_days_pct_20d":num(pick(liquidity,"trading_days_pct_20d")),"zero_volume_days_20d":num(pick(liquidity,"zero_volume_days_20d")),"liquidity_percentile_in_sector":num(pick(liquidity,"liquidity_percentile_in_sector"))}
+        row["historical_context"]={"price_percentile_1y":num(pick(historical,"price_percentile_1y")),"volatility_percentile_1y":num(pick(historical,"volatility_percentile_1y")),"rsi_percentile_1y":num(pick(historical,"rsi_percentile_1y")),"distance_from_52w_high_pct":num(pick(historical,"distance_from_52w_high_pct")),"distance_from_52w_low_pct":num(pick(historical,"distance_from_52w_low_pct"))}
+        row["technical_context"]={"trend":pick(technical_summary or {},"trend"),"momentum":pick(technical_summary or {},"momentum"),"volatility":pick(technical_summary or {},"volatility"),"volume_confirmation":pick(technical_summary or {},"volume_confirmation"),"bars_used":num(pick(technicals,"bars_used"))}
         verified_universe=universe_source.startswith("Provider KMI-30")
         row["shariah_screening"]={"basis":"Provider KMI-30 constituents" if verified_universe else "Fallback list — not verified against latest KMI-30 notice","status":"Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice" if verified_universe else "Not verified — fallback universe only; do not assume current Shariah status","universe_source":universe_source,"checked_at":now}
         score(row)
