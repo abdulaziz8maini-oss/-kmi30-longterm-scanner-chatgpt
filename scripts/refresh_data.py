@@ -134,6 +134,9 @@ def trend_from_bars(bars):
         if len(rows)<2:return None
         cutoff=(dt.datetime.fromisoformat(rows[-1][0][:10]).date()-dt.timedelta(days=days)).isoformat() if re.match(r"^20\d\d-\d\d-\d\d",rows[-1][0]) else None
         if not cutoff:return None
+        target=dt.date.fromisoformat(cutoff)
+        first=dt.date.fromisoformat(rows[0][0][:10]) if re.match(r"^20\d\d-\d\d-\d\d",rows[0][0]) else None
+        if first is None or first>target+dt.timedelta(days=30):return None
         prior=next((x for x in rows if x[0][:10]>=cutoff),None)
         return (adj_latest/prior[2]-1)*100 if prior and prior[2] and prior[2]>0 else None
     one=period_return(365);five=period_return(365*5)
