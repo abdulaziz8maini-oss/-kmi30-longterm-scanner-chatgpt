@@ -722,7 +722,17 @@ def load_psxdata_market(symbols):
         meta["screener_count"]=len(screen_map)
         for symbol in allowed:
             if symbol in screen_map:
-                companies[symbol]["screener"]=screen_map[symbol]
+                item=screen_map[symbol]
+                companies[symbol]["screener"]={
+                    "symbol":symbol,
+                    "price":pick(item,"price","close","current_price"),
+                    "pe_ratio":pick(item,"pe_ratio","pe","trailing_pe"),
+                    "dividend_yield":pick(item,"dividend_yield","yield"),
+                    "market_cap":pick(item,"market_cap","market_capitalization"),
+                    "change_1y_pct":pick(item,"change_1y_pct","one_year_return","return_1y"),
+                    "average_volume_30d":pick(item,"average_volume_30d","avg_volume_30d","volume_30d"),
+                    "free_float":pick(item,"free_float","free_float_pct")
+                }
                 companies[symbol]["status"]="available"
     except Exception as exc:meta["errors"].append("screener: "+str(exc)[:160])
     # The documented fundamentals route returns filing links, not standardized statements.
@@ -885,6 +895,7 @@ def main():
         row["open_doors_financials"]=open_doors_data.get("companies",{}).get(sym,[])
         row["superx_financials"]=superx_data.get("companies",{}).get(sym,{"status":"no_data","record_count":0,"records":[]})
         row["psxdata_crosscheck"]=psxdata_market.get("companies",{}).get(sym,{"status":"no_data","screener":None,"reports":[]})
+        row["psxdata_crosscheck"]["kmi30_member"]=sym in set(psxdata_market.get("kmi30_symbols",[]))
     data_audit=build_data_audit(stocks)
     payload={"additional_sources":{
         "psxdata":{"source":psxdata_market.get("source"),"base_url":psxdata_market.get("base_url"),"docs":psxdata_market.get("docs"),"status":psxdata_market.get("status"),"retrieved_at":psxdata_market.get("retrieved_at"),"kmi30_count":len(psxdata_market.get("kmi30_symbols",[])),"screener_count":psxdata_market.get("screener_count",0),"report_link_companies":psxdata_market.get("report_link_companies",0),"errors":psxdata_market.get("errors",[])},
