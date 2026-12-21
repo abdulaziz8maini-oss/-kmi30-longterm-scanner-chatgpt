@@ -16,8 +16,15 @@ class ScannerDataTests(unittest.TestCase):
         self.assertIsNone(MOD.norm_pct(None))
 
     def test_investment_company_is_not_misclassified_as_bank(self):
-        self.assertEqual(MOD.sector_model("INV. BANKS / INV. COS. / SECURITIES COS."), "non_bank")
+        self.assertEqual(MOD.sector_model("INV. BANKS / INV. COS. / SECURITIES COS."), "investment_company")
         self.assertEqual(MOD.sector_model("COMMERCIAL BANKS"), "bank")
+
+    def test_investment_company_is_not_scored_as_an_industrial(self):
+        row = {"sector": "INV. BANKS / INV. COS. / SECURITIES COS.", "fundamentals": {"pe": 8.0}}
+        MOD.score(row)
+        self.assertIsNone(row["score"])
+        self.assertFalse(row["ranking_eligible"])
+        self.assertIn("specialist model", row["peer_model"])
 
     def test_cagr_does_not_skip_loss_years(self):
         self.assertIsNone(MOD.cagr([10, -2, 20]))
