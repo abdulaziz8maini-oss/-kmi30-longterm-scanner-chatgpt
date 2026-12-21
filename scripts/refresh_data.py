@@ -420,7 +420,7 @@ SECONDARY_DATASET_URL = "https://github.com/wasayijaz/psx-financials"
 SECONDARY_LICENSE = "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights"
 SECONDARY_STATUS_PRIORITY = {"admitted_checked": 2, "collected_checked": 1}
 
-def parse_secondary_facts(csv_text, symbols, max_years=5):
+def parse_secondary_facts(csv_text, symbols, max_years=6):
     """Parse source-linked annual facts without mixing bases or changing primary scores."""
     allowed = {str(x).upper() for x in symbols}
     grouped = {}
