@@ -656,7 +656,7 @@ def derive_fundamentals_from_secondary(company):
                         put(key, growth, [y for y, _ in tail],
                             f"{line} CAGR across {intervals} consecutive annual intervals",
                             [("income_statement", (line,))])
-                    break
+                        break
     eps_years = [(y, value(y, "income_statement", "basic_eps")) for y in years]
     eps_years = [(y, v) for y, v in eps_years if v is not None]
     for horizon in (5, 4):
