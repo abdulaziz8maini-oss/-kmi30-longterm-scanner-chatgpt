@@ -144,9 +144,9 @@ def trend_from_bars(bars):
     return {"ema200":round(ema,4),"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2),"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
 
 def cagr(series):
+    # Do not skip loss-making years: doing so would manufacture a misleading CAGR.
     vals=[num(x) for x in series if num(x) is not None]
-    vals=[x for x in vals if x>0]
-    if len(vals)<2:return None
+    if len(vals)<2 or vals[0]<=0 or vals[-1]<=0:return None
     return ((vals[-1]/vals[0])**(1/(len(vals)-1))-1)*100
 
 def norm_stock(symbol, stock, financials, dividends):
@@ -160,7 +160,7 @@ def norm_stock(symbol, stock, financials, dividends):
       "interest_coverage":m("interest_coverage","interest_coverage_ratio"),"current_ratio":m("current_ratio"),
       "fcf_positive_years_5y":m("fcf_positive_years_5y","positive_fcf_years_5y"),"fcf_to_net_income":m("fcf_to_net_income","fcf_net_income_ratio"),
       "pe":m("pe","pe_ratio","trailing_pe","pe_ttm"),"pb":m("pb","pb_ratio","price_to_book","pb_mrq"),"ev_ebitda":m("ev_ebitda","ev_to_ebitda"),"dividend_yield":m("dividend_yield","dividend_yield_pct","yield","dividend_yield_ttm"),
-      "dividend_years_5y":m("dividend_years_5y","dividend_consistency_5y"),"payout_ratio":m("payout_ratio","dividend_payout_ratio"),
+      "dividend_years_5y":m("dividend_years_5y","dividend_consistency_5y","years_paid_5y","dividend_years_paid_5y","dividend_consistency_years_5y"),"payout_ratio":m("payout_ratio","dividend_payout_ratio"),
       # Banking-specific metrics; only used for bank sector peer model.
       "capital_adequacy_ratio":m("capital_adequacy_ratio","car","capital_adequacy"),"infection_ratio":m("infection_ratio","non_performing_loans_ratio","npl_ratio"),
       "provision_coverage":m("provision_coverage","coverage_ratio","npl_coverage"),"nim":m("nim","net_interest_margin"),"cost_to_income":m("cost_to_income","cost_income_ratio"),"casa_ratio":m("casa_ratio","casa"),"deposit_growth_5y":m("deposit_growth_5y","deposit_growth") ,
@@ -186,10 +186,13 @@ def norm_stock(symbol, stock, financials, dividends):
         v=annual_values(("earnings per share","eps")); f["positive_eps_years_5y"]=sum(x>0 for x in v) if v else None
     # Dividend years are calculated only from explicit dated dividend records.
     divrows=rows_from(unwrap(dividends)); years=set()
+    current_year=dt.datetime.now(dt.timezone.utc).year
     for d in divrows:
-        date=str(pick(d,"date","ex_date","announcement_date","year","fiscal_year") or "")
+        date=str(pick(d,"date","ex_date","announcement_date","year","fiscal_year","financial_year") or "")
         match=re.search(r"20\d{2}",date)
-        if match and (num(pick(d,"amount","cash_amount","dividend","dps")) or 0)>0:years.add(match.group())
+        amount=num(pick(d,"amount","cash_amount","dividend","dps","cash_dividend","dividend_per_share","cash_per_share"))
+        if match and current_year-4<=int(match.group())<=current_year and amount is not None and amount>0:
+            years.add(match.group())
     if f["dividend_years_5y"] is None and years:f["dividend_years_5y"]=len(years)
     return f
 
