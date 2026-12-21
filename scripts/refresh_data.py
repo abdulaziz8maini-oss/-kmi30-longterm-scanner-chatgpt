@@ -169,7 +169,7 @@ def trend_from_bars(bars):
     for v in recent:
         peak=v if peak is None else max(peak,v)
         if peak:dd=min(dd,(v/peak-1)*100)
-    return {"ema200":round(ema,4),"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2),"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
+    return {"ema200":round(ema,4) if ema is not None else None,"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2),"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
 
 def cagr(series):
     # Do not skip loss-making years: doing so would manufacture a misleading CAGR.
