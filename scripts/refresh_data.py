@@ -615,7 +615,7 @@ def parse_open_doors_financials(html_text,symbols):
 
 def load_open_doors_financials(symbols):
     try:
-        response=S.get(OPENDOORS_URL,timeout=35);response.raise_for_status()
+        response=S.get(OPENDOORS_URL,timeout=12);response.raise_for_status()
         result=parse_open_doors_financials(response.text,symbols)
         result["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         return result
@@ -663,15 +663,23 @@ def parse_superx_financials(html_text,symbol):
 
 def load_superx_financials(symbols):
     companies={};errors=[]
-    for symbol in symbols:
+    consecutive_failures=0
+    for i,symbol in enumerate(symbols):
         url=f"{SUPERX_BASE}/{symbol}/financials/"
         try:
-            response=S.get(url,timeout=30);response.raise_for_status()
+            response=S.get(url,timeout=10);response.raise_for_status()
             companies[str(symbol).upper()]=parse_superx_financials(response.text,str(symbol).upper())
+            consecutive_failures=0
         except Exception as exc:
             companies[str(symbol).upper()]={"status":"unavailable","source":"SuperX",
                 "source_url":url,"record_count":0,"years_available":[],"records":[],"error":str(exc)[:180]}
             errors.append(f"{symbol}: {str(exc)[:120]}")
+            consecutive_failures+=1
+            if consecutive_failures>=3:
+                for remaining in symbols[i+1:]:
+                    companies[str(remaining).upper()]={"status":"skipped_source_unavailable","source":"SuperX",
+                        "source_url":f"{SUPERX_BASE}/{remaining}/financials/","record_count":0,"years_available":[],"records":[]}
+                break
         time.sleep(1.05)
     available=sum(x["status"]=="available" for x in companies.values())
     return {"source":"SuperX","base_url":"https://superx.pk/data/","status":"available" if available else "unavailable",
@@ -703,7 +711,7 @@ def load_psxdata_market(symbols):
           "docs":PSXDATA_DOCS,"status":"unavailable","kmi30_symbols":[],"screener_count":0,
           "report_link_companies":0,"companies":companies,"errors":[]}
     def request(path):
-        response=S.get(PSXDATA_BASE+path,timeout=30);response.raise_for_status();return response.json()
+        response=S.get(PSXDATA_BASE+path,timeout=10);response.raise_for_status();return response.json()
     try:
         index_body=request("/indices/KMI30")
         index_rows=_find_symbol_rows(index_body)
@@ -736,27 +744,10 @@ def load_psxdata_market(symbols):
                 }
                 companies[symbol]["status"]="available"
     except Exception as exc:meta["errors"].append("screener: "+str(exc)[:160])
-    # The documented fundamentals route returns filing links, not standardized statements.
-    for symbol in sorted(allowed):
-        try:
-            body=request(f"/stocks/{symbol}/fundamentals")
-            rows=_find_symbol_rows(body)
-            if isinstance(rows,dict):rows=[rows]
-            clean=[]
-            if isinstance(rows,list):
-                for item in rows[:30]:
-                    if isinstance(item,dict):
-                        url=pick(item,"url","file_url","download_url","link","report_url")
-                        clean.append({"title":str(pick(item,"title","name","report_name","type") or "Financial report"),
-                                      "year":pick(item,"year","fiscal_year"),"period":pick(item,"period","period_end"),
-                                      "url":str(url) if url else None,"source":"psxdata report listing"})
-            companies[symbol]["reports"]=clean
-            if clean:companies[symbol]["status"]="available"
-        except Exception as exc:
-            # Report-link endpoint may not cover every symbol; screener/index remain useful.
-            companies[symbol]["report_error"]=str(exc)[:120]
-        time.sleep(1.2)
-    meta["report_link_companies"]=sum(bool(x.get("reports")) for x in companies.values())
+    # Per-symbol report-link endpoints are intentionally not polled here:
+    # filing links are available in the supplementary facts source; this API's bulk
+    # screener and KMI-30 endpoints provide the cross-check in two requests.
+    meta["report_link_companies"]=0
     meta["status"]="available" if meta["screener_count"] or meta["kmi30_symbols"] else "unavailable"
     meta["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     return meta
