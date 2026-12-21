@@ -94,6 +94,7 @@ class ScannerDataTests(unittest.TestCase):
         self.assertIsNone(trend["return_1y_pct"])
         self.assertEqual(trend["observations"], 28)
         self.assertIsNone(trend["ema200"])
+        self.assertIsNone(trend["max_drawdown_1y_pct"])
 
     def test_ema200_requires_at_least_200_price_observations(self):
         import datetime
