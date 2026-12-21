@@ -331,6 +331,10 @@ def main():
         verified_universe=universe_source.startswith("Provider KMI-30")
         row["shariah_screening"]={"basis":"Provider KMI-30 constituents" if verified_universe else "Fallback list — not verified against latest KMI-30 notice","status":"Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice" if verified_universe else "Not verified — fallback universe only; do not assume current Shariah status","universe_source":universe_source,"checked_at":now}
         score(row)
+        status_text=str(row.get("source_status","")).lower()
+        if any(flag in status_text for flag in ("stale","unverified","rejected","invalid")):
+            row.update(score=None,ranking_eligible=False,signal="INSUFFICIENT DATA")
+            row["ranking_block_reason"]="Provider marks source data stale or unverified; refresh/verify before ranking."
         sec=(sector or "").lower()
         sector_keys=(
           ("cement",["gross_margin","ebitda_margin","net_debt_to_ebitda","capacity_utilization"]),
