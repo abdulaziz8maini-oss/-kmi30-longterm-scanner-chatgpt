@@ -1,0 +1,48 @@
+import importlib.util
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("refresh_data", ROOT / "scripts" / "refresh_data.py")
+MOD = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MOD)
+
+
+class ScannerDataTests(unittest.TestCase):
+    def test_fractional_percentages_are_normalized(self):
+        self.assertAlmostEqual(MOD.norm_pct(0.0545), 5.45)
+        self.assertAlmostEqual(MOD.norm_pct(0.6094), 60.94)
+        self.assertAlmostEqual(MOD.norm_pct(5.45), 5.45)
+        self.assertIsNone(MOD.norm_pct(None))
+
+    def test_investment_company_is_not_misclassified_as_bank(self):
+        self.assertEqual(MOD.sector_model("INV. BANKS / INV. COS. / SECURITIES COS."), "non_bank")
+        self.assertEqual(MOD.sector_model("COMMERCIAL BANKS"), "bank")
+
+    def test_cagr_does_not_skip_loss_years(self):
+        self.assertIsNone(MOD.cagr([10, -2, 20]))
+        self.assertAlmostEqual(MOD.cagr([100, 110, 121]), 10.0)
+
+    def test_dividend_years_are_distinct_and_limited_to_five_years(self):
+        current = MOD.dt.datetime.now(MOD.dt.timezone.utc).year
+        records = [{"fiscal_year": y, "cash_per_share": 2.0} for y in range(current - 5, current + 1)]
+        fundamentals = MOD.norm_stock("TEST", {}, {}, records)
+        self.assertEqual(fundamentals["dividend_years_5y"], 5)
+
+    def test_low_coverage_has_no_rank_or_quality_score(self):
+        row = {"sector": "FERTILIZER", "fundamentals": {"pe": 8.0}}
+        MOD.score(row)
+        self.assertFalse(row["ranking_eligible"])
+        self.assertIsNone(row["score"])
+        self.assertEqual(row["signal"], "INSUFFICIENT DATA")
+
+    def test_price_history_without_full_year_does_not_claim_one_year_return(self):
+        bars = [{"date": f"2026-01-{day:02d}", "close": 100 + day, "adjusted_close": 100 + day}
+                for day in range(1, 29)]
+        trend = MOD.trend_from_bars(bars)
+        self.assertIsNone(trend["return_1y_pct"])
+        self.assertEqual(trend["observations"], 28)
+
+
+if __name__ == "__main__":
+    unittest.main()
