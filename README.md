@@ -36,6 +36,9 @@ The primary universe is the provider's KMI-30 constituents endpoint. If that end
 
 Only actual commercial-bank sectors use the bank model. Investment holding companies and securities companies are kept out of both the bank and generic industrial models until a suitable NAV/holding-company peer model is implemented; they remain unranked rather than receiving an unsuitable score. Banks are not scored with industrial debt/equity, current-ratio or FCF assumptions.
 
+## Automatic data-gap audit
+Every refresh now records a model-aware coverage audit in `data/market.json`. It shows the coverage distribution, how many companies are eligible for ranking, and metric availability within each scoring model. Bank-only and non-bank-only metrics are counted only where applicable, so an irrelevant missing metric is not treated as a data gap. The dashboard displays the weakest-covered metrics to guide future free-source research. This audit does not lower the 60% ranking threshold or infer missing values.
+
 ## Score and coverage interpretation
 - Metric percentages expressed as fractions by the provider are normalized to percentage points before scoring (for example, 0.0545 yield becomes 5.45%).
 - The quality score is normalized over the model weights for which sourced metrics are available. Revenue/EPS growth uses a true 5Y CAGR when six annual observations exist; where only four annual periods are available, the scanner uses a clearly labelled 3Y CAGR and four-year positive-EPS count instead.
