@@ -139,6 +139,28 @@ def price_bars(obj):
     walk(obj)
     return max(candidates,key=len) if candidates else []
 
+
+def provider_ema200(research):
+    """Read EMA200 from the provider's technicals package when locally fetched bars are short."""
+    tech=find_section(research,("technicals",)) or {}
+    direct=deep_find(tech,("ema200","ema_200","ema_200d","ema200_value"))
+    direct_value=num(direct)
+    if direct_value is not None:return direct_value
+    moving=pick(tech,"moving_averages") if isinstance(tech,dict) else None
+    if isinstance(moving,dict):
+        ema=pick(moving,"ema")
+        if isinstance(ema,list):
+            for item in ema:
+                period=num(pick(item,"period","length","window","days","timeperiod"))
+                if period is not None and int(period)==200:
+                    value=num(pick(item,"value","ema","current","price","last"))
+                    if value is not None:return value
+        for key,value in moving.items():
+            if "ema" in str(key).lower() and "200" in str(key).lower():
+                found=num(value)
+                if found is not None:return found
+    return None
+
 def trend_from_bars(bars):
     rows=[]
     for b in bars:
@@ -400,13 +422,8 @@ def main():
             except Exception as e:quote={};errors.append(f"{sym} quote: {e}")
             try:dividends=get(f"/dividends/{sym}")
             except Exception as e:dividends={};errors.append(f"{sym} dividends: {e}")
-        try:
-            price_history=get(f"/prices/{sym}?range=5Y")
-        except Exception as e:
-            price_history={}
-            errors.append(f"{sym} 5Y price history: {e}")
         screen=screener_map.get(sym,{})
-        combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"price_history":price_history,"screener":screen,"quote":quote}
+        combined={"research":research,"profile":profile,"financials":financials,"dividends":dividends,"screener":screen,"quote":quote}
         sector=deep_find(profile,("sector","sector_name","industry")) or deep_find(research,("sector","sector_name","industry"))
         fundamentals=norm_stock(sym,combined,financials,dividends)
         # Screener fallbacks are normalized to percentage points too.
@@ -420,7 +437,7 @@ def main():
         current_price=num(deep_find(quote,("price","current_price","close","last_price"))) or num(deep_find(profile,("price","current_price","close","last_price")))
         market_cap=num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))) or num(deep_find(research,("market_cap","market_capitalization","market_cap_rs")))
         company_name=deep_find(profile,("name","company_name","company")) or deep_find(research,("name","company_name")) or name
-        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"price_history":bool(price_history),"screener":bool(screen)}}
+        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
         freshness=find_section(research,("freshness","data_freshness")) if research else None
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
@@ -458,8 +475,14 @@ def main():
                 row["sector_context_metrics"]["metrics"]={k:fundamentals.get(k) for k in keys}
                 break
         # Price history is context only and never adds to the fundamental quality score.
-        bars=price_bars(price_history) or (price_bars(research) if research else [])
+        bars=price_bars(research) if research else []
         trend=trend_from_bars(bars)
+        if trend.get("ema200") is None:
+            provider_ema=provider_ema200(research)
+            if provider_ema is not None:
+                trend["ema200"]=round(provider_ema,4)
+                trend["price_vs_ema200_pct"]=round((current_price/provider_ema-1)*100,2) if current_price and provider_ema else None
+                trend["ema200_source"]="Provider technicals; local price bars are shorter than 200 sessions"
         trend["trend_context"]="Historical price context; not a buy/sell signal"
         row["long_term_trend"]=trend
         stocks.append(row);time.sleep(0.7)
