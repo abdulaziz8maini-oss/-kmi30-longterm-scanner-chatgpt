@@ -70,11 +70,79 @@ def deep_find(obj, aliases):
             if z is not None:return z
     return None
 def rows_from(obj):
-    if isinstance(obj,list):return [x for x in obj if isinstance(x,dict)]
+    rows=all_dict_rows(obj)
+    # Prefer a coherent list of statement/dividend records over flattened nested objects.
+    return rows
+
+def norm_pct(value):
+    """Normalize provider ratios such as 0.0545 to percentage points (5.45)."""
+    n=num(value)
+    if n is None:return None
+    return n*100 if 0 < abs(n) <= 1.0000001 else n
+
+def find_section(obj,names):
+    wanted={str(x).lower() for x in names}
     if isinstance(obj,dict):
+        for k,v in obj.items():
+            if str(k).lower() in wanted and isinstance(v,(dict,list)):return v
         for v in obj.values():
-            if isinstance(v,list) and v and isinstance(v[0],dict):return v
-    return []
+            found=find_section(v,names)
+            if found is not None:return found
+    elif isinstance(obj,list):
+        for v in obj:
+            found=find_section(v,names)
+            if found is not None:return found
+    return None
+
+def all_dict_rows(obj):
+    out=[]
+    if isinstance(obj,dict):
+        for v in obj.values():out.extend(all_dict_rows(v))
+    elif isinstance(obj,list):
+        for v in obj:
+            if isinstance(v,dict):out.append(v)
+            out.extend(all_dict_rows(v))
+    return out
+
+def price_bars(obj):
+    """Find the deepest/longest OHLCV-like list in a research payload."""
+    candidates=[]
+    def walk(x):
+        if isinstance(x,list):
+            rows=[r for r in x if isinstance(r,dict) and any(k in r for k in ("close","adjusted_close","adj_close"))]
+            if rows:candidates.append(rows)
+            for v in x:walk(v)
+        elif isinstance(x,dict):
+            for v in x.values():walk(v)
+    walk(obj)
+    return max(candidates,key=len) if candidates else []
+
+def trend_from_bars(bars):
+    rows=[]
+    for b in bars:
+        close=num(pick(b,"close","price"))
+        adj=num(pick(b,"adjusted_close","adj_close")) or close
+        date=str(pick(b,"date","session_date","timestamp") or "")
+        if close is not None and close>0:rows.append((date,close,adj))
+    rows.sort(key=lambda x:x[0])
+    if not rows:return {"ema200":None,"price_vs_ema200_pct":None,"return_1y_pct":None,"return_5y_cagr_pct":None,"max_drawdown_1y_pct":None,"observations":0}
+    closes=[x[1] for x in rows]
+    ema=None;alpha=2/(200+1)
+    for value in closes:ema=value if ema is None else alpha*value+(1-alpha)*ema
+    latest=rows[-1][1];adj_latest=rows[-1][2]
+    def period_return(days):
+        if len(rows)<2:return None
+        cutoff=(dt.datetime.fromisoformat(rows[-1][0][:10]).date()-dt.timedelta(days=days)).isoformat() if re.match(r"^20\\d\\d-\\d\\d-\\d\\d",rows[-1][0]) else None
+        prior=next((x for x in rows if cutoff and x[0][:10]>=cutoff),rows[0])
+        return (adj_latest/prior[2]-1)*100 if prior[2] and prior[2]>0 else None
+    one=period_return(365);five=period_return(365*5)
+    recent=[x[2] for x in rows if not re.match(r"^20\\d\\d-\\d\\d-\\d\\d",x[0]) or x[0][:10]>= (dt.date.today()-dt.timedelta(days=365)).isoformat()]
+    peak=None;dd=0.0
+    for v in recent:
+        peak=v if peak is None else max(peak,v)
+        if peak:dd=min(dd,(v/peak-1)*100)
+    return {"ema200":round(ema,4),"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2),"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
+
 def cagr(series):
     vals=[num(x) for x in series if num(x) is not None]
     vals=[x for x in vals if x>0]
@@ -97,6 +165,9 @@ def norm_stock(symbol, stock, financials, dividends):
       "capital_adequacy_ratio":m("capital_adequacy_ratio","car","capital_adequacy"),"infection_ratio":m("infection_ratio","non_performing_loans_ratio","npl_ratio"),
       "provision_coverage":m("provision_coverage","coverage_ratio","npl_coverage"),"nim":m("nim","net_interest_margin"),"cost_to_income":m("cost_to_income","cost_income_ratio"),"casa_ratio":m("casa_ratio","casa"),"deposit_growth_5y":m("deposit_growth_5y","deposit_growth") ,
       "gross_margin":m("gross_margin","gross_profit_margin"),"ebitda_margin":m("ebitda_margin","operating_ebitda_margin"),"net_debt_to_ebitda":m("net_debt_to_ebitda","net_debt_ebitda"),"capacity_utilization":m("capacity_utilization","capacity_utilisation"),"production_growth_5y":m("production_growth_5y","production_growth"),"reserve_replacement_ratio":m("reserve_replacement_ratio","reserve_replacement"),"lifting_cost":m("lifting_cost","unit_lifting_cost"),"receivable_days":m("receivable_days","days_sales_outstanding"),"inventory_days":m("inventory_days","days_inventory_outstanding"),"plant_availability":m("plant_availability","plant_availability_factor"),"recurring_revenue_pct":m("recurring_revenue_pct","recurring_revenue"),"export_revenue_pct":m("export_revenue_pct","exports_pct") }
+    # Provider commonly returns percentage ratios as fractions (e.g. 0.15 = 15%).
+    for key in ("roe","net_margin","roa","revenue_cagr_5y","eps_cagr_5y","dividend_yield","payout_ratio","capital_adequacy_ratio","infection_ratio","provision_coverage","nim","cost_to_income","casa_ratio","gross_margin","ebitda_margin","capacity_utilization","production_growth_5y","reserve_replacement_ratio","plant_availability","recurring_revenue_pct","export_revenue_pct"):
+        f[key]=norm_pct(f.get(key))
     # Extract 5-year trends from annual statement rows when provider supplies line-item history.
     annual=rows_from(unwrap(financials))
     def annual_values(names):
@@ -129,8 +200,10 @@ def pts(v,bands):
         if test(v):return score,True
     return 0,True
 def sector_model(sector):
-    s=(sector or "").lower()
-    return "bank" if any(x in s for x in ("bank","commercial banking","investment banking")) else "non_bank"
+    # Only actual commercial-bank sectors use bank accounting. Investment/holding
+    # companies must not be classified as banks merely because their sector says "investment".
+    s=re.sub(r"[^a-z]+"," ",(sector or "").lower()).strip()
+    return "bank" if s in ("commercial banks","commercial banking") else "non_bank"
 def score(row):
     f=row["fundamentals"]; bank=sector_model(row.get("sector"))=="bank"
     if bank:
@@ -156,8 +229,10 @@ def score(row):
             if known:available+=weight
             details[key]={"points":p,"max":weight,"available":known}
         breakdown[group]=round(g,1)
-    row.update(score=round(earned,1),coverage_pct=round(available,1),score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general")
-    row["signal"]="INSUFFICIENT DATA" if available<60 else ("HIGH QUALITY CANDIDATE" if earned>=75 else ("RESEARCH WATCHLIST" if earned>=55 else "WEAK / NOT QUALIFIED"))
+    coverage=round(available,1)
+    quality_score=round((earned/available)*100,1) if available>0 else None
+    row.update(score=quality_score if coverage>=60 else None,raw_score=round(earned,1),available_weight=coverage,coverage_pct=coverage,ranking_eligible=coverage>=60,score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general")
+    row["signal"]="INSUFFICIENT DATA" if coverage<60 else ("HIGH QUALITY CANDIDATE" if quality_score>=75 else ("RESEARCH WATCHLIST" if quality_score>=55 else "WEAK / NOT QUALIFIED"))
 
 def main():
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); universe=[]; errors=[]
