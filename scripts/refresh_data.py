@@ -497,6 +497,180 @@ def parse_secondary_facts(csv_text, symbols, max_years=5):
             "record_count": total_records, "companies": companies}
 
 
+
+SECONDARY_ACCEPTED_STATUSES = {"admitted_checked", "collected_checked"}
+SECONDARY_OFFICIAL_PREFIX = "https://dps.psx.com.pk/download/document/"
+
+def derive_fundamentals_from_secondary(company):
+    """Derive only ratios supported by same-basis annual facts linked to official PSX filings."""
+    if not isinstance(company, dict) or company.get("status") != "available":
+        return {"basis": None, "values": {}, "details": {}, "status": "no_verified_facts"}
+    basis = str(company.get("basis") or "").lower()
+    if basis not in ("consolidated", "standalone"):
+        return {"basis": basis or None, "values": {}, "details": {}, "status": "unsupported_basis"}
+    annual = {}
+    for record in company.get("records", []):
+        if not isinstance(record, dict):
+            continue
+        if str(record.get("basis") or "").lower() != basis:
+            continue
+        if str(record.get("status") or "").lower() not in SECONDARY_ACCEPTED_STATUSES:
+            continue
+        if str(record.get("source_url") or "").startswith(SECONDARY_OFFICIAL_PREFIX) is False:
+            continue
+        if str(record.get("unit") or "").upper() not in ("PKR", "PKR/SHARE"):
+            continue
+        try:
+            year = int(record.get("fiscal_year"))
+            value = float(record.get("value"))
+        except (TypeError, ValueError):
+            continue
+        if not 1990 <= year <= 2100:
+            continue
+        statement = str(record.get("statement") or "").lower()
+        line = str(record.get("line_item") or "").lower()
+        annual.setdefault(year, {}).setdefault(statement, {})[line] = record
+
+    years = sorted(annual)
+    def fact(year, statement, *lines):
+        section = annual.get(year, {}).get(statement, {})
+        for line in lines:
+            record = section.get(line)
+            if record is not None:
+                return record
+        return None
+    def value(year, statement, *lines):
+        record = fact(year, statement, *lines)
+        return num(record.get("value")) if record else None
+    def refs(years_used, specs):
+        found = []
+        for year in years_used:
+            for statement, lines in specs:
+                rec = fact(year, statement, *lines)
+                if rec:
+                    found.append({"fiscal_year": year, "line_item": rec.get("line_item"),
+                                  "value": rec.get("value"), "unit": rec.get("unit"),
+                                  "source_url": rec.get("source_url"), "page": rec.get("page"),
+                                  "status": rec.get("status")})
+        return found
+    values = {}
+    details = {}
+    def put(key, result, years_used, formula, specs):
+        if result is None or not isinstance(result, (int, float)) or not __import__("math").isfinite(result):
+            return
+        values[key] = round(float(result), 4)
+        details[key] = {"value": values[key], "formula": formula,
+                        "fiscal_years": list(years_used), "basis": basis,
+                        "source_facts": refs(years_used, specs)}
+
+    # Average-balance ratios use consecutive audited fiscal years, never a single closing balance.
+    for year in reversed(years):
+        prior = year - 1
+        pat = value(year, "income_statement", "profit_after_tax")
+        equity_now = value(year, "balance_sheet", "total_equity")
+        equity_prev = value(prior, "balance_sheet", "total_equity")
+        assets_now = value(year, "balance_sheet", "total_assets")
+        assets_prev = value(prior, "balance_sheet", "total_assets")
+        if pat is not None and equity_now is not None and equity_prev is not None and equity_now + equity_prev > 0:
+            put("roe", pat / ((equity_now + equity_prev) / 2) * 100, [prior, year],
+                "profit_after_tax / average(total_equity) × 100",
+                [("income_statement", ("profit_after_tax",)), ("balance_sheet", ("total_equity",))])
+            break
+    for year in reversed(years):
+        prior = year - 1
+        pat = value(year, "income_statement", "profit_after_tax")
+        assets_now = value(year, "balance_sheet", "total_assets")
+        assets_prev = value(prior, "balance_sheet", "total_assets")
+        if pat is not None and assets_now is not None and assets_prev is not None and assets_now + assets_prev > 0:
+            put("roa", pat / ((assets_now + assets_prev) / 2) * 100, [prior, year],
+                "profit_after_tax / average(total_assets) × 100",
+                [("income_statement", ("profit_after_tax",)), ("balance_sheet", ("total_assets",))])
+            break
+
+    for year in reversed(years):
+        current_assets = value(year, "balance_sheet", "total_current_assets")
+        current_liabilities = value(year, "balance_sheet", "total_current_liabilities", "current_liabilities")
+        if current_assets is not None and current_liabilities is not None and current_liabilities > 0:
+            put("current_ratio", current_assets / current_liabilities, [year],
+                "total_current_assets / total_current_liabilities",
+                [("balance_sheet", ("total_current_assets",)),
+                 ("balance_sheet", ("total_current_liabilities", "current_liabilities"))])
+            break
+
+    for year in reversed(years):
+        short_debt = value(year, "balance_sheet", "short_term_borrowings", "short_term_debt")
+        long_debt = value(year, "balance_sheet", "long_term_borrowings", "long_term_debt")
+        equity = value(year, "balance_sheet", "total_equity")
+        if short_debt is not None and long_debt is not None and equity is not None and equity > 0:
+            put("debt_to_equity", (max(0, short_debt) + max(0, long_debt)) / equity, [year],
+                "(short_term_borrowings + long_term_borrowings) / total_equity",
+                [("balance_sheet", ("short_term_borrowings", "short_term_debt")),
+                 ("balance_sheet", ("long_term_borrowings", "long_term_debt")),
+                 ("balance_sheet", ("total_equity",))])
+            break
+
+    for year in reversed(years):
+        pbt = value(year, "income_statement", "profit_before_tax")
+        finance_cost = value(year, "income_statement", "finance_cost")
+        if pbt is not None and finance_cost is not None and abs(finance_cost) > 0:
+            put("interest_coverage", (pbt + abs(finance_cost)) / abs(finance_cost), [year],
+                "(profit_before_tax + finance_cost expense) / finance_cost expense",
+                [("income_statement", ("profit_before_tax",)),
+                 ("income_statement", ("finance_cost",))])
+            break
+
+    fcf_by_year = {}
+    for year in years:
+        cfo = value(year, "cash_flow", "operating_cash_flow", "net_cash_from_operating_activities")
+        capex = value(year, "cash_flow", "capital_expenditure", "purchase_of_property_plant_equipment")
+        if cfo is not None and capex is not None:
+            fcf_by_year[year] = cfo - abs(capex)
+    if fcf_by_year:
+        latest_fcf_year = max(fcf_by_year)
+        pat = value(latest_fcf_year, "income_statement", "profit_after_tax")
+        if pat is not None and pat > 0:
+            put("fcf_to_net_income", fcf_by_year[latest_fcf_year] / pat,
+                [latest_fcf_year], "(operating_cash_flow - absolute(capital_expenditure)) / profit_after_tax",
+                [("cash_flow", ("operating_cash_flow", "net_cash_from_operating_activities")),
+                 ("cash_flow", ("capital_expenditure", "purchase_of_property_plant_equipment")),
+                 ("income_statement", ("profit_after_tax",))])
+        last5 = list(range(latest_fcf_year - 4, latest_fcf_year + 1))
+        if all(y in fcf_by_year for y in last5):
+            put("fcf_positive_years_5y", sum(fcf_by_year[y] > 0 for y in last5), last5,
+                "count of positive annual free cash flow years in five consecutive fiscal years",
+                [("cash_flow", ("operating_cash_flow", "net_cash_from_operating_activities")),
+                 ("cash_flow", ("capital_expenditure", "purchase_of_property_plant_equipment"))])
+
+    # Fill growth/earnings consistency only when the required uninterrupted annual history exists.
+    for field, line in (("revenue", "revenue"), ("eps", "basic_eps")):
+        series = [(y, value(y, "income_statement", line)) for y in years]
+        series = [(y, v) for y, v in series if v is not None and v > 0]
+        for horizon, intervals in ((5, 5), (3, 3)):
+            needed = intervals + 1
+            if len(series) >= needed:
+                tail = series[-needed:]
+                if all(tail[i][0] + 1 == tail[i+1][0] for i in range(len(tail)-1)):
+                    growth = cagr([v for _, v in tail])
+                    key = f"{field}_cagr_{horizon}y"
+                    if growth is not None:
+                        put(key, growth, [y for y, _ in tail],
+                            f"{line} CAGR across {intervals} consecutive annual intervals",
+                            [("income_statement", (line,))])
+                    break
+    eps_years = [(y, value(y, "income_statement", "basic_eps")) for y in years]
+    eps_years = [(y, v) for y, v in eps_years if v is not None]
+    for horizon in (5, 4):
+        tail = eps_years[-horizon:] if len(eps_years) >= horizon else []
+        if len(tail) == horizon and all(tail[i][0] + 1 == tail[i+1][0] for i in range(horizon-1)):
+            key = f"positive_eps_years_{horizon}y"
+            put(key, sum(v > 0 for _, v in tail), [y for y, _ in tail],
+                f"count of positive basic EPS values in {horizon} consecutive fiscal years",
+                [("income_statement", ("basic_eps",))])
+
+    return {"basis": basis, "values": values, "details": details,
+            "status": "derived" if values else "no_derivable_metrics",
+            "years_available": years}
+
 def load_secondary_financials(symbols):
     """Download the public CSV once per refresh; failure never blocks primary data."""
     try:
@@ -912,11 +1086,6 @@ def main():
         row["technical_context"]={"trend":pick(technical_summary or {},"trend"),"momentum":pick(technical_summary or {},"momentum"),"volatility":pick(technical_summary or {},"volatility"),"volume_confirmation":pick(technical_summary or {},"volume_confirmation"),"bars_used":num(pick(technicals,"bars_used"))}
         verified_universe=universe_source.startswith("Provider KMI-30")
         row["shariah_screening"]={"basis":"Provider KMI-30 constituents" if verified_universe else "Fallback list — not verified against latest KMI-30 notice","status":"Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice" if verified_universe else "Not verified — fallback universe only; do not assume current Shariah status","universe_source":universe_source,"checked_at":now}
-        score(row)
-        status_text=str(row.get("source_status","")).lower()
-        if any(flag in status_text for flag in ("stale","unverified","rejected","invalid")):
-            row.update(score=None,ranking_eligible=False,signal="INSUFFICIENT DATA")
-            row["ranking_block_reason"]="Provider marks source data stale or unverified; refresh/verify before ranking."
         sec=(sector or "").lower()
         sector_keys=(
           ("cement",["gross_margin","ebitda_margin","net_debt_to_ebitda","capacity_utilization"]),
@@ -954,11 +1123,21 @@ def main():
     for row in stocks:
         sym=row["symbol"]
         row["secondary_financials"]=secondary_data.get("companies",{}).get(sym,{"status":"no_data","basis":None,"years_available":[],"latest_period":None,"record_count":0,"records":[]})
+        derived = derive_fundamentals_from_secondary(row["secondary_financials"])
+        row["secondary_derived_fundamentals"] = derived
+        for metric, derived_value in derived.get("values", {}).items():
+            if row["fundamentals"].get(metric) is None:
+                row["fundamentals"][metric] = derived_value
         row["open_doors_financials"]=open_doors_data.get("companies",{}).get(sym,[])
         row["superx_financials"]=superx_data.get("companies",{}).get(sym,{"status":"no_data","record_count":0,"records":[]})
         row["psxdata_crosscheck"]=psxdata_market.get("companies",{}).get(sym,{"status":"no_data","screener":None,"reports":[]})
         row["psxdata_crosscheck"]["kmi30_member"]=sym in set(psxdata_market.get("kmi30_symbols",[]))
         row["pypsx_financials"]=pypsx_data.get("companies",{}).get(sym,{"status":"not_configured","record_count":0,"data":None})
+        score(row)
+        status_text=str(row.get("source_status","")).lower()
+        if any(flag in status_text for flag in ("stale","unverified","rejected","invalid")):
+            row.update(score=None,ranking_eligible=False,signal="INSUFFICIENT DATA")
+            row["ranking_block_reason"]="Provider marks source data stale or unverified; refresh/verify before ranking."
     data_audit=build_data_audit(stocks)
     payload={"additional_sources":{
         "psxdata":{"source":psxdata_market.get("source"),"base_url":psxdata_market.get("base_url"),"docs":psxdata_market.get("docs"),"status":psxdata_market.get("status"),"retrieved_at":psxdata_market.get("retrieved_at"),"kmi30_count":len(psxdata_market.get("kmi30_symbols",[])),"screener_count":psxdata_market.get("screener_count",0),"report_link_companies":psxdata_market.get("report_link_companies",0),"errors":psxdata_market.get("errors",[])},
