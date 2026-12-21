@@ -216,7 +216,7 @@ def sector_model(sector):
 def score(row):
     f=row["fundamentals"]; model=sector_model(row.get("sector"))
     if model=="investment_company":
-        row.update(score=None,raw_score=0,available_weight=0,coverage_pct=0,ranking_eligible=False,score_breakdown={},metric_details={},peer_model="Investment / holding company — specialist model required")
+        row.update(score=None,raw_score=None,available_weight=None,coverage_pct=None,ranking_eligible=False,score_breakdown={},metric_details={},peer_model="Investment / holding company — specialist model required")
         row["signal"]="INSUFFICIENT DATA"
         row["ranking_block_reason"]="A specialist investment-company / holding-company model is required; industrial ratios are not applied."
         return
