@@ -118,7 +118,7 @@ function render(){
      return m.model+' ('+m.companies+' companies) — lowest coverage: '+(weak||'no scored metrics');
    }).join(' | ');
    $('audit').textContent='Data audit: '+audit.ranking_eligible+'/'+audit.company_count+' ranking-eligible · coverage bands '+bucket+'. '+models;
-   const secondary=DATA.secondary_financials||{}; $('audit').textContent+=' · Secondary filing dataset: '+(secondary.available_companies??0)+'/'+(secondary.company_count??DATA.stocks.length)+' companies; '+(secondary.record_count??0)+' source-linked facts';
+   const secondary=DATA.secondary_financials||{}; const derivedCount=DATA.stocks.filter(x=>Object.keys((x.secondary_derived_fundamentals||{}).values||{}).length>0).length; $('audit').textContent+=' · Secondary filing dataset: '+(secondary.available_companies??0)+'/'+(secondary.company_count??DATA.stocks.length)+' companies; '+(secondary.record_count??0)+' source-linked facts; verified derived ratios for '+derivedCount+' companies';
    const sources=DATA.additional_sources||{},sx=sources.superx||{},od=sources.open_doors||{},pd=sources.psxdata||{},py=sources.pypsx||{};
    $('audit').textContent+=' · SuperX '+(sx.available_companies??0)+'/'+(sx.company_count??0)+' companies · OpenDoors '+(od.available_companies??0)+'/'+(od.company_count??0)+' companies · PSXData screener '+(pd.screener_count??0)+' rows / '+(pd.report_link_companies??0)+' report-link companies';
  }else{$('audit').textContent='Data-gap audit will be available after the next successful refresh.'}
