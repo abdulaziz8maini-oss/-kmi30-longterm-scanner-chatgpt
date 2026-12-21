@@ -4,7 +4,7 @@ A static website and scheduled data-refresh workflow for long-term fundamental r
 
 ## Deploy and refresh
 1. GitHub Pages serves the static dashboard from the repository root.
-2. The GitHub Actions workflow refreshes data on weekdays at 11:30 and 15:30 Pakistan time.
+2. The GitHub Actions workflow refreshes data once each weekday at 16:15 Pakistan time, after the PSX end-of-day publication window.
 3. The dashboard's **Reload snapshot** button reloads the last committed data file; it does not start a new API job.
 4. GitHub Actions validates Python syntax, extracts and checks the dashboard JavaScript with Node, runs regression tests, then refreshes the data.
 
