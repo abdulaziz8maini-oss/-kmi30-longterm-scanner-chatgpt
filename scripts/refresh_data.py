@@ -1030,14 +1030,53 @@ def _find_symbol_rows(body):
             if isinstance(value,list) and value and all(isinstance(x,str) for x in value):return value
     return data if isinstance(data,list) else []
 
+def parse_psxdata_price_history(body):
+    """Normalize psxdata REST history into dated raw OHLCV rows; never invent adjusted prices."""
+    data=_api_data(body)
+    candidates=[]
+    def walk(value):
+        if isinstance(value,list):
+            rows=[x for x in value if isinstance(x,dict) and
+                  pick(x,"date","trade_date","session_date","timestamp") is not None and
+                  num(pick(x,"close","closing_price","ldcp","last")) is not None]
+            if rows:candidates.append(rows)
+            for child in value:walk(child)
+        elif isinstance(value,dict):
+            for child in value.values():walk(child)
+    walk(data)
+    source_rows=max(candidates,key=len) if candidates else []
+    normalized={}
+    for item in source_rows:
+        date=str(pick(item,"date","trade_date","session_date","timestamp") or "")[:10]
+        close=num(pick(item,"close","closing_price","ldcp","last"))
+        if not re.match(r"^20\\d{2}-\\d{2}-\\d{2}$",date) or close is None or close<=0:
+            continue
+        normalized[date]={
+            "date":date,
+            "open":num(pick(item,"open","opening_price")),
+            "high":num(pick(item,"high","highest_price")),
+            "low":num(pick(item,"low","lowest_price")),
+            "close":close,
+            "volume":num(pick(item,"volume","turnover_volume","shares_traded"))
+        }
+    return [normalized[key] for key in sorted(normalized)]
+
+
 def load_psxdata_market(symbols):
-    """Use psxdata for independent index membership, screener and PSX report-link checks."""
-    allowed={str(x).upper() for x in symbols};companies={s:{"screener":None,"reports":[],"status":"no_data"} for s in allowed}
-    meta={"source":"psxdata open-source PSX data service","base_url":PSXDATA_BASE,
-          "docs":PSXDATA_DOCS,"status":"unavailable","kmi30_symbols":[],"screener_count":0,
-          "report_link_companies":0,"companies":companies,"errors":[]}
-    def request(path):
-        response=S.get(PSXDATA_BASE+path,timeout=10);response.raise_for_status();return response.json()
+    """Fetch free public PSX market history, screener and KMI-30 constituents via psxdata REST."""
+    from urllib.parse import quote
+    allowed=[str(x).upper() for x in symbols]
+    companies={s:{"screener":None,"reports":[],"price_history":[],"history_status":"not_fetched","status":"no_data"} for s in allowed}
+    meta={"source":"psxdata public REST API (independent open-source wrapper over PSX public data)",
+          "base_url":PSXDATA_BASE,"docs":"https://docs.psxdata.org/rest-api",
+          "status":"unavailable","kmi30_symbols":[],"screener_count":0,
+          "report_link_companies":0,"history_companies":0,"history_rows":0,
+          "history_years":5,"price_basis":"raw, unadjusted PSX OHLCV; not adjusted for dividends, bonus shares or splits",
+          "companies":companies,"errors":[]}
+    def request(path,timeout=25):
+        response=S.get(PSXDATA_BASE+path,timeout=timeout)
+        response.raise_for_status()
+        return response.json()
     try:
         index_body=request("/indices/KMI30")
         index_rows=_find_symbol_rows(index_body)
@@ -1050,6 +1089,7 @@ def load_psxdata_market(symbols):
         meta["kmi30_symbols"]=sorted(set(index_symbols))
         meta["kmi30_verified"]=bool(set(index_symbols))
     except Exception as exc:meta["errors"].append("KMI30: "+str(exc)[:160])
+    screen_map={}
     try:
         screener_body=request("/screener")
         screen_rows=_find_symbol_rows(screener_body)
@@ -1060,7 +1100,7 @@ def load_psxdata_market(symbols):
                 item=screen_map[symbol]
                 companies[symbol]["screener"]={
                     "symbol":symbol,
-                    "price":pick(item,"price","close","current_price"),
+                    "price":pick(item,"price","close","current_price","ldcp"),
                     "pe_ratio":pick(item,"pe_ratio","pe","trailing_pe"),
                     "dividend_yield":pick(item,"dividend_yield","yield"),
                     "market_cap":pick(item,"market_cap","market_capitalization"),
@@ -1070,11 +1110,35 @@ def load_psxdata_market(symbols):
                 }
                 companies[symbol]["status"]="available"
     except Exception as exc:meta["errors"].append("screener: "+str(exc)[:160])
-    # Per-symbol report-link endpoints are intentionally not polled here:
-    # filing links are available in the supplementary facts source; this API's bulk
-    # screener and KMI-30 endpoints provide the cross-check in two requests.
+    # One cached historical request per KMI-30 company; 30 requests remain below
+    # the documented public API ceiling of 60 requests/minute.
+    today=dt.datetime.now(dt.timezone.utc).date()
+    start=today.replace(year=today.year-5) if today.month!=2 or today.day!=29 else today.replace(year=today.year-5,day=28)
+    for symbol in allowed:
+        path=f"/stocks/{quote(symbol,safe='')}/historical?start={start.isoformat()}&end={today.isoformat()}"
+        try:
+            body=request(path,timeout=35)
+            bars=parse_psxdata_price_history(body)
+            companies[symbol]["price_history"]=bars
+            companies[symbol]["history_status"]="available" if bars else "no_rows"
+            companies[symbol]["history_count"]=len(bars)
+            companies[symbol]["history_first_date"]=bars[0]["date"] if bars else None
+            companies[symbol]["history_last_date"]=bars[-1]["date"] if bars else None
+            companies[symbol]["history_source_url"]=PSXDATA_BASE+path
+            if bars:
+                companies[symbol]["status"]="available"
+                meta["history_companies"]+=1
+                meta["history_rows"]+=len(bars)
+        except Exception as exc:
+            companies[symbol]["history_status"]="unavailable"
+            companies[symbol]["history_count"]=0
+            companies[symbol]["history_error"]=str(exc)[:180]
+            meta["errors"].append(f"{symbol} history: {str(exc)[:120]}")
+        time.sleep(1.05)
+    # The /fundamentals endpoint returns filing links, not normalized statement values.
+    # Existing official-PSX-filing facts remain the only supplemental scoring inputs.
     meta["report_link_companies"]=0
-    meta["status"]="available" if meta["screener_count"] or meta["kmi30_symbols"] else "unavailable"
+    meta["status"]="available" if meta["history_companies"] or meta["screener_count"] or meta["kmi30_symbols"] else "unavailable"
     meta["retrieved_at"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     return meta
 
@@ -1265,7 +1329,16 @@ def main():
                 row["fundamentals"][metric] = derived_value
         row["open_doors_financials"]=open_doors_data.get("companies",{}).get(sym,[])
         row["superx_financials"]=superx_data.get("companies",{}).get(sym,{"status":"no_data","record_count":0,"records":[]})
-        row["psxdata_crosscheck"]=psxdata_market.get("companies",{}).get(sym,{"status":"no_data","screener":None,"reports":[]})
+        row["psxdata_crosscheck"]=psxdata_market.get("companies",{}).get(sym,{"status":"no_data","screener":None,"reports":[],"price_history":[]})
+        # Prefer the full five-year daily PSX history for long-term price context when present.
+        psx_history=row["psxdata_crosscheck"].get("price_history") or []
+        if len(psx_history)>=30:
+            psx_trend=trend_from_bars(psx_history)
+            psx_trend["trend_context"]="Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal"
+            psx_trend["history_source"]="psxdata public REST API"
+            psx_trend["price_basis"]="raw_unadjusted"
+            row["long_term_trend"]=psx_trend
+        row["market_history_source"]={"name":"psxdata public REST API","status":row["psxdata_crosscheck"].get("history_status","not_fetched"),"observations":row["psxdata_crosscheck"].get("history_count",0),"first_date":row["psxdata_crosscheck"].get("history_first_date"),"last_date":row["psxdata_crosscheck"].get("history_last_date"),"price_basis":"raw unadjusted; not adjusted for dividends, bonuses or splits"}
         row["psxdata_crosscheck"]["kmi30_member"]=sym in set(psxdata_market.get("kmi30_symbols",[]))
         row["pypsx_financials"]=pypsx_data.get("companies",{}).get(sym,{"status":"not_configured","record_count":0,"data":None})
         score(row)
@@ -1275,7 +1348,7 @@ def main():
             row["ranking_block_reason"]="Provider marks source data stale or unverified; refresh/verify before ranking."
     data_audit=build_data_audit(stocks)
     payload={"additional_sources":{
-        "psxdata":{"source":psxdata_market.get("source"),"base_url":psxdata_market.get("base_url"),"docs":psxdata_market.get("docs"),"status":psxdata_market.get("status"),"retrieved_at":psxdata_market.get("retrieved_at"),"kmi30_count":len(psxdata_market.get("kmi30_symbols",[])),"screener_count":psxdata_market.get("screener_count",0),"report_link_companies":psxdata_market.get("report_link_companies",0),"errors":psxdata_market.get("errors",[])},
+        "psxdata":{"source":psxdata_market.get("source"),"base_url":psxdata_market.get("base_url"),"docs":psxdata_market.get("docs"),"status":psxdata_market.get("status"),"retrieved_at":psxdata_market.get("retrieved_at"),"kmi30_count":len(psxdata_market.get("kmi30_symbols",[])),"screener_count":psxdata_market.get("screener_count",0),"report_link_companies":psxdata_market.get("report_link_companies",0),"history_companies":psxdata_market.get("history_companies",0),"history_rows":psxdata_market.get("history_rows",0),"history_years":psxdata_market.get("history_years",5),"price_basis":psxdata_market.get("price_basis"),"errors":psxdata_market.get("errors",[])},
         "superx":{"source":"SuperX","status":superx_data.get("status"),"retrieved_at":superx_data.get("retrieved_at"),"available_companies":superx_data.get("available_companies",0),"company_count":superx_data.get("company_count",len(stocks)),"record_count":superx_data.get("record_count",0),"errors":superx_data.get("errors",[])},
         "open_doors":{"source":"Open Doors for All","url":open_doors_data.get("url"),"status":open_doors_data.get("status"),"retrieved_at":open_doors_data.get("retrieved_at"),"available_companies":open_doors_data.get("available_companies",0),"company_count":open_doors_data.get("company_count",len(stocks)),"record_count":open_doors_data.get("record_count",0),"error":open_doors_data.get("error")},
         "pypsx":{"source":"pyPSX Trading API","docs":PYPSX_DOCS,"status":pypsx_data.get("status"),"retrieved_at":pypsx_data.get("retrieved_at"),"available_companies":pypsx_data.get("available_companies",0),"company_count":pypsx_data.get("company_count",len(stocks)),"record_count":pypsx_data.get("record_count",0),"errors":pypsx_data.get("errors",[])}
