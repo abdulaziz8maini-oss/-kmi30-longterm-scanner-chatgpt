@@ -359,8 +359,8 @@ def score(row):
     f=row["fundamentals"]; model=sector_model(row.get("sector"))
     if model=="investment_company":
         row.update(score=None,raw_score=None,available_weight=None,coverage_pct=None,ranking_eligible=False,score_breakdown={},metric_details={},peer_model="Investment / holding company — specialist model required")
-        row["signal"]="INSUFFICIENT DATA"
-        row["ranking_block_reason"]="A specialist investment-company / holding-company model is required; industrial ratios are not applied."
+        row["signal"]="MANUAL REVIEW"
+        row["ranking_block_reason"]="Specialist investment / holding-company model required; not ranked with industrial-company ratios."
         return
     bank=model=="bank"
     if bank:
@@ -411,8 +411,15 @@ def score(row):
         breakdown[group]=round(g,1)
     coverage=round(available,1)
     quality_score=round((earned/available)*100,1) if available>0 else None
-    row.update(score=quality_score if coverage>=60 else None,raw_score=round(earned,1),available_weight=coverage,coverage_pct=coverage,ranking_eligible=coverage>=60,score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general")
-    row["signal"]="INSUFFICIENT DATA" if coverage<60 else ("HIGH QUALITY CANDIDATE" if quality_score>=75 else ("RESEARCH WATCHLIST" if quality_score>=55 else "WEAK / NOT QUALIFIED"))
+    row.update(score=quality_score,raw_score=round(earned,1),available_weight=coverage,coverage_pct=coverage,ranking_eligible=quality_score is not None,score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general")
+    row["data_confidence"]="STRONG" if coverage>=70 else ("MODERATE" if coverage>=40 else ("LIMITED" if coverage>0 else "NO SCORED METRICS"))
+    if quality_score is None:
+        row["signal"]="MANUAL REVIEW"
+        row["ranking_block_reason"]="No scored fundamental metrics are available yet."
+    elif coverage<25:
+        row["signal"]="LIMITED DATA WATCH"
+    else:
+        row["signal"]="HIGH QUALITY CANDIDATE" if quality_score>=75 else ("RESEARCH WATCHLIST" if quality_score>=55 else "WEAK / NOT QUALIFIED")
 
 
 def build_data_audit(stocks):
