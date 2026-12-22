@@ -11,6 +11,16 @@ BASE = "https://api.psxlens.com/v1"
 OUT = Path("data/market.json")
 FALLBACK = [
 ("AIRLINK","Air Link Communication Limited"),("ATRL","Attock Refinery Limited"),("CNERGY","Cnergyico PK Limited"),("DGKC","D.G. Khan Cement Company Limited"),("EFERT","Engro Fertilizers Limited"),("ENGROH","Engro Holdings Limited"),("FATIMA","Fatima Fertilizer Company Limited"),("FCCL","Fauji Cement Company Limited"),("FFC","Fauji Fertilizer Company Limited"),("FFL","Fauji Foods Limited"),("GHNI","Ghandhara Industries Limited"),("HUBC","The Hub Power Company Limited"),("LUCK","Lucky Cement Limited"),("MARI","Mari Energies Limited"),("MEBL","Meezan Bank Limited"),("MLCF","Maple Leaf Cement Factory Limited"),("MTL","Millat Tractors Limited"),("NCPL","Nishat Chunian Power Limited"),("NML","Nishat Mills Limited"),("NRL","National Refinery Limited"),("OGDC","Oil & Gas Development Company Limited"),("PAEL","Pak Elektron Limited"),("PIBTL","Pakistan International Bulk Terminal"),("PPL","Pakistan Petroleum Limited"),("PRL","Pakistan Refinery Limited"),("PSO","Pakistan State Oil Company Limited"),("SAZEW","Sazgar Engineering Works Limited"),("SEARL","The Searle Company Limited"),("SNGP","Sui Northern Gas Pipelines Limited"),("SYS","Systems Limited")]
+# Official PSX KMI-30 Annexure A, notice PSX/N-1489 dated 2026-12-01;
+# composition implemented 2026-12-09 for review period 2026-01-01 to 2026-06-30.
+OFFICIAL_KMI30_NOTICE_URL = "https://dps.psx.com.pk/download/attachment/290476-1.pdf"
+OFFICIAL_KMI30_EFFECTIVE_DATE = "2026-12-09"
+OFFICIAL_KMI30_REVIEW_PERIOD = "2026-01-01 to 2026-06-30"
+OFFICIAL_KMI30_SYMBOLS = {
+    "AIRLINK","ATRL","CNERGY","DGKC","EFERT","ENGROH","FATIMA","FCCL","FFC","FFL",
+    "GHNI","HUBC","LUCK","MARI","MEBL","MLCF","MTL","NCPL","NML","NRL","OGDC",
+    "PAEL","PIBTL","PPL","PRL","PSO","SAZEW","SEARL","SNGP","SYS"
+}
 S=requests.Session(); S.headers.update({"User-Agent":"KMI30-LongTerm-Research/3.0","Accept":"application/json"})
 def get(path):
     # Respect provider rate limits instead of silently losing later symbols.
@@ -1344,6 +1354,22 @@ def main():
     open_doors_data=load_open_doors_financials(symbols,open_doors_names)
     superx_data=load_superx_financials(symbols)
     psxdata_market=load_psxdata_market(symbols)
+    psxlens_symbols=set(symbols)
+    psxdata_symbols=set(psxdata_market.get("kmi30_symbols",[]))
+    official_membership={
+        "source":"Pakistan Stock Exchange notice PSX/N-1489, 2026-12-01",
+        "source_url":OFFICIAL_KMI30_NOTICE_URL,
+        "effective_date":OFFICIAL_KMI30_EFFECTIVE_DATE,
+        "review_period":OFFICIAL_KMI30_REVIEW_PERIOD,
+        "official_count":len(OFFICIAL_KMI30_SYMBOLS),
+        "psx_lens_match":psxlens_symbols==OFFICIAL_KMI30_SYMBOLS,
+        "psxdata_match":psxdata_symbols==OFFICIAL_KMI30_SYMBOLS,
+        "psx_lens_missing":sorted(OFFICIAL_KMI30_SYMBOLS-psxlens_symbols),
+        "psx_lens_unexpected":sorted(psxlens_symbols-OFFICIAL_KMI30_SYMBOLS),
+        "psxdata_missing":sorted(OFFICIAL_KMI30_SYMBOLS-psxdata_symbols),
+        "psxdata_unexpected":sorted(psxdata_symbols-OFFICIAL_KMI30_SYMBOLS)
+    }
+    official_membership["status"]="MATCH" if official_membership["psx_lens_match"] and official_membership["psxdata_match"] else "MISMATCH_OR_SOURCE_UNAVAILABLE"
     pypsx_data=load_pypsx_financials(symbols)
     for row in stocks:
         sym=row["symbol"]
@@ -1372,6 +1398,7 @@ def main():
         if not is_private_repo:
             row["psxdata_crosscheck"].pop("price_history",None)
         row["psxdata_crosscheck"]["kmi30_member"]=sym in set(psxdata_market.get("kmi30_symbols",[]))
+        row["official_kmi30_member_2026_12_09"]=sym in OFFICIAL_KMI30_SYMBOLS
         row["pypsx_financials"]=pypsx_data.get("companies",{}).get(sym,{"status":"not_configured","record_count":0,"data":None})
         score(row)
         status_text=str(row.get("source_status","")).lower()
@@ -1384,7 +1411,7 @@ def main():
         "superx":{"source":"SuperX","status":superx_data.get("status"),"retrieved_at":superx_data.get("retrieved_at"),"available_companies":superx_data.get("available_companies",0),"company_count":superx_data.get("company_count",len(stocks)),"record_count":superx_data.get("record_count",0),"errors":superx_data.get("errors",[])},
         "open_doors":{"source":"Open Doors for All","url":open_doors_data.get("url"),"status":open_doors_data.get("status"),"retrieved_at":open_doors_data.get("retrieved_at"),"available_companies":open_doors_data.get("available_companies",0),"company_count":open_doors_data.get("company_count",len(stocks)),"record_count":open_doors_data.get("record_count",0),"error":open_doors_data.get("error")},
         "pypsx":{"source":"pyPSX Trading API","docs":PYPSX_DOCS,"status":pypsx_data.get("status"),"retrieved_at":pypsx_data.get("retrieved_at"),"available_companies":pypsx_data.get("available_companies",0),"company_count":pypsx_data.get("company_count",len(stocks)),"record_count":pypsx_data.get("record_count",0),"errors":pypsx_data.get("errors",[])}
-    },"secondary_financials":{"source":secondary_data.get("source"),"facts_url":secondary_data.get("facts_url"),"license_note":secondary_data.get("license_note"),"status":secondary_data.get("status"),"retrieved_at":secondary_data.get("retrieved_at"),"available_companies":secondary_data.get("available_companies",0),"company_count":secondary_data.get("company_count",len(stocks)),"record_count":secondary_data.get("record_count",0),"error":secondary_data.get("error")},"data_audit":data_audit,"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"shariah_note":"KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price returns use adjusted_close when supplied, otherwise raw close."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
+    },"secondary_financials":{"source":secondary_data.get("source"),"facts_url":secondary_data.get("facts_url"),"license_note":secondary_data.get("license_note"),"status":secondary_data.get("status"),"retrieved_at":secondary_data.get("retrieved_at"),"available_companies":secondary_data.get("available_companies",0),"company_count":secondary_data.get("company_count",len(stocks)),"record_count":secondary_data.get("record_count",0),"error":secondary_data.get("error")},"data_audit":data_audit,"updated_at":now,"market_date":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),"source":"Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings","universe_source":universe_source,"official_kmi30_membership_validation":official_membership,"shariah_note":"The provider KMI-30 universe is cross-checked against PSX notice PSX/N-1489 effective 2026-12-09. Index membership reflects the latest reviewed universe, not a permanent Shariah certification or an independent re-screen by this scanner.","provider_errors":errors[:30],"data_limitations":["The provider API does not expose all balance-sheet line items; ROE, debt/equity and P/B may remain unavailable unless filing-derived values are present.","Financial coverage is the share of model metric weights with sourced values, not an estimate of company quality.","Research package schemas and filing ingestion can change; missing values remain null and are never imputed.","Prices are delayed; historical price changes use adjusted_close only when complete, otherwise raw unadjusted close and are not total returns."],"model":"Long-term quality + sector-adjusted fundamentals v4","stocks":sorted(stocks,key=lambda x:(not x.get("ranking_eligible",False),-(x.get("score") or 0)))}
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(payload,indent=2,allow_nan=False))
     coverage_values=[x.get("coverage_pct") for x in stocks if isinstance(x.get("coverage_pct"),(int,float))]
     avg=round(sum(coverage_values)/len(coverage_values),1) if coverage_values else 0
