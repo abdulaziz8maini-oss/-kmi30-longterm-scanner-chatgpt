@@ -151,6 +151,30 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertAlmostEqual(trend["return_30d_pct"], (128 / 101 - 1) * 100, places=2)
         self.assertEqual(trend["max_drawdown_30d_pct"], 0.0)
 
+    def test_raw_price_history_is_explicitly_not_corporate_action_adjusted(self):
+        import datetime
+        start = datetime.date(2021, 1, 1)
+        bars = [{"trade_date": (start + datetime.timedelta(days=i)).isoformat(),
+                 "close": 100 + i * 0.1, "adjusted_close": None}
+                for i in range(1900)]
+        trend = MOD.trend_from_bars(bars)
+        self.assertEqual(trend["performance_basis"], "raw_close_unadjusted")
+        self.assertFalse(trend["corporate_action_adjusted"])
+        self.assertIsNotNone(trend["price_cagr_5y_pct"])
+        self.assertEqual(trend["history_basis"],
+                         "raw close; not adjusted for dividends, bonuses or splits")
+
+    def test_adjusted_price_series_is_used_only_when_complete(self):
+        import datetime
+        start = datetime.date(2021, 1, 1)
+        bars = [{"trade_date": (start + datetime.timedelta(days=i)).isoformat(),
+                 "close": 100 + i * 0.1, "adjusted_close": 90 + i * 0.1}
+                for i in range(1900)]
+        trend = MOD.trend_from_bars(bars)
+        self.assertEqual(trend["performance_basis"], "adjusted_close")
+        self.assertTrue(trend["corporate_action_adjusted"])
+        self.assertIsNotNone(trend["price_cagr_5y_pct"])
+
     def test_ema200_requires_at_least_200_price_observations(self):
         import datetime
         start = datetime.date(2025, 1, 1)
