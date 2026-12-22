@@ -42,6 +42,7 @@ jobs:
         env:
           PYPSX_API_KEY_ID: ${{ secrets.PYPSX_API_KEY_ID }}
           PYPSX_API_SECRET_KEY: ${{ secrets.PYPSX_API_SECRET_KEY }}
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
         run: python scripts/refresh_data.py
       - name: Commit refreshed data
         run: |
