@@ -191,10 +191,10 @@ def trend_from_bars(bars):
     perf_latest=performance[-1]
     def period_change(days):
         if len(rows)<2:return None
-        if not re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[-1][0]):return None
+        if not re.match(r"^20\d{2}-\d{2}-\d{2}",rows[-1][0]):return None
         last_date=dt.date.fromisoformat(rows[-1][0][:10])
         cutoff=(last_date-dt.timedelta(days=days)).isoformat()
-        if not re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[0][0]):return None
+        if not re.match(r"^20\d{2}-\d{2}-\d{2}",rows[0][0]):return None
         first_date=dt.date.fromisoformat(rows[0][0][:10])
         if first_date>last_date-dt.timedelta(days=days-30):return None
         prior_index=next((i for i,x in enumerate(rows) if x[0][:10]>=cutoff),None)
@@ -211,7 +211,7 @@ def trend_from_bars(bars):
             if peak:worst=min(worst,(value/peak-1)*100)
         return round(worst,2) if values else None
     recent_year=[]
-    if re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[-1][0]) and re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[0][0]):
+    if re.match(r"^20\d{2}-\d{2}-\d{2}",rows[-1][0]) and re.match(r"^20\d{2}-\d{2}-\d{2}",rows[0][0]):
         last_date=dt.date.fromisoformat(rows[-1][0][:10])
         first_date=dt.date.fromisoformat(rows[0][0][:10])
         if first_date<=last_date-dt.timedelta(days=335):
