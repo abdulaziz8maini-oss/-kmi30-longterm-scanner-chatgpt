@@ -1,20 +1,24 @@
 {
   "additional_sources": {
     "psxdata": {
-      "source": "psxdata open-source PSX data service",
+      "source": "psxdata public REST API (independent open-source wrapper over PSX public data)",
       "base_url": "https://psxdata-api.fastapicloud.dev",
-      "docs": "https://psxdata.mintlify.app",
+      "docs": "https://docs.psxdata.org/rest-api",
       "status": "available",
-      "retrieved_at": "2026-12-21T20:18:14+00:00",
+      "retrieved_at": "2026-12-22T04:03:03+00:00",
       "kmi30_count": 30,
       "screener_count": 760,
       "report_link_companies": 0,
+      "history_companies": 30,
+      "history_rows": 37144,
+      "history_years": 5,
+      "price_basis": "raw, unadjusted PSX OHLCV; not adjusted for dividends, bonus shares or splits",
       "errors": []
     },
     "superx": {
       "source": "SuperX",
       "status": "blocked",
-      "retrieved_at": "2026-12-21T20:18:12+00:00",
+      "retrieved_at": "2026-12-22T04:01:26+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -28,7 +32,7 @@
       "source": "Open Doors for All",
       "url": "https://opendoors.pk/company-profiles/",
       "status": "available",
-      "retrieved_at": "2026-12-21T20:18:09+00:00",
+      "retrieved_at": "2026-12-22T04:01:23+00:00",
       "available_companies": 27,
       "company_count": 30,
       "record_count": 252,
@@ -38,7 +42,7 @@
       "source": "pyPSX Trading API",
       "docs": "https://docs.pypsx.com/data-coverage/",
       "status": "requires_credentials",
-      "retrieved_at": "2026-12-21T20:18:14+00:00",
+      "retrieved_at": "2026-12-22T04:03:03+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -50,7 +54,7 @@
     "facts_url": "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv",
     "license_note": "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights",
     "status": "available",
-    "retrieved_at": "2026-12-21T20:16:24+00:00",
+    "retrieved_at": "2026-12-22T03:59:01+00:00",
     "available_companies": 12,
     "company_count": 30,
     "record_count": 752,
@@ -296,8 +300,8 @@
       }
     ]
   },
-  "updated_at": "2026-12-21T20:15:34+00:00",
-  "market_date": "2026-12-21",
+  "updated_at": "2026-12-22T03:58:14+00:00",
+  "market_date": "2026-12-22",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
   "shariah_note": "KMI-30 membership is an index-universe indicator, not permanent Shariah certification. Recheck the latest official PSX/Meezan screening notice before investing.",
@@ -375,7 +379,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:12.955Z",
+        "calculated_at": "2026-12-22T03:57:07.949Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -428,7 +432,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -441,17 +445,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 304.08,
+        "ema200": 304.0919,
         "price_vs_ema200_pct": -9.32,
         "return_30d_pct": -13.02,
         "max_drawdown_30d_pct": -13.02,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 3.33,
+        "return_5y_cagr_pct": 26.04,
+        "max_drawdown_1y_pct": -23.59,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -1902,13 +1907,26 @@
           "pe_ratio": 4.52,
           "dividend_yield": 4.5,
           "market_cap": 1185981006300.0,
-          "change_1y_pct": 2.9,
+          "change_1y_pct": 3.33,
           "average_volume_30d": null,
           "free_float": 645139260.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/OGDC/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -2083,7 +2101,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:14.574Z",
+        "calculated_at": "2026-12-22T03:57:09.472Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -2136,24 +2154,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "commercial-banks",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 523.54,
-        "price_vs_ema200_pct": 1.77,
+        "ema200": 520.5541,
+        "price_vs_ema200_pct": 2.35,
         "return_30d_pct": -6.65,
         "max_drawdown_30d_pct": -7.11,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 21.24,
+        "return_5y_cagr_pct": 31.26,
+        "max_drawdown_1y_pct": -19.1,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -2539,13 +2558,26 @@
           "pe_ratio": 9.99,
           "dividend_yield": 5.5,
           "market_cap": 962820987494.3999,
-          "change_1y_pct": 21.43,
+          "change_1y_pct": 21.24,
           "average_volume_30d": null,
           "free_float": 451774112.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MEBL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -2720,7 +2752,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:16.170Z",
+        "calculated_at": "2026-12-22T03:57:11.003Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -2773,7 +2805,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -2784,17 +2816,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 551.34,
-        "price_vs_ema200_pct": 4.57,
+        "ema200": 546.1147,
+        "price_vs_ema200_pct": 5.57,
         "return_30d_pct": 0.29,
         "max_drawdown_30d_pct": -1.44,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -1.11,
+        "return_5y_cagr_pct": 42.13,
+        "max_drawdown_1y_pct": -29.97,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -3955,13 +3988,26 @@
           "pe_ratio": 10.34,
           "dividend_yield": 9.24,
           "market_cap": 829654471473.48,
-          "change_1y_pct": -1.45,
+          "change_1y_pct": -1.11,
           "average_volume_30d": null,
           "free_float": 791462794.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFC/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -4136,7 +4182,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:17.750Z",
+        "calculated_at": "2026-12-22T03:57:12.537Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -4189,7 +4235,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -4202,17 +4248,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 673.8,
-        "price_vs_ema200_pct": -0.69,
+        "ema200": 674.3478,
+        "price_vs_ema200_pct": -0.77,
         "return_30d_pct": 0.49,
         "max_drawdown_30d_pct": -9.24,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -5.31,
+        "return_5y_cagr_pct": -16.69,
+        "max_drawdown_1y_pct": -26.33,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -4627,8 +4674,21 @@
           "free_float": 240124500.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MARI/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -4803,7 +4863,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:19.492Z",
+        "calculated_at": "2026-12-22T03:57:14.053Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -4856,7 +4916,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -4868,17 +4928,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 430.38,
-        "price_vs_ema200_pct": -5.75,
+        "ema200": 438.1078,
+        "price_vs_ema200_pct": -7.42,
         "return_30d_pct": -10.08,
         "max_drawdown_30d_pct": -10.08,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -20.89,
+        "return_5y_cagr_pct": -9.94,
+        "max_drawdown_1y_pct": -33.12,
+        "observations": 1234,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -5263,13 +5324,26 @@
           "pe_ratio": 12.09,
           "dividend_yield": 1.2,
           "market_cap": 594233300000.0,
-          "change_1y_pct": -18.72,
+          "change_1y_pct": -20.89,
           "average_volume_30d": null,
           "free_float": 439500000.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1234,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/LUCK/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1234,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -5444,7 +5518,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:21.110Z",
+        "calculated_at": "2026-12-22T03:57:15.649Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -5497,7 +5571,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -5510,17 +5584,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 220.32,
-        "price_vs_ema200_pct": -11.04,
+        "ema200": 219.6522,
+        "price_vs_ema200_pct": -10.77,
         "return_30d_pct": -14.0,
         "max_drawdown_30d_pct": -14.0,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -10.29,
+        "return_5y_cagr_pct": 19.52,
+        "max_drawdown_1y_pct": -30.7,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -5950,13 +6025,26 @@
           "pe_ratio": 5.15,
           "dividend_yield": 5.29,
           "market_cap": 533282429732.52,
-          "change_1y_pct": -10.64,
+          "change_1y_pct": -10.29,
           "average_volume_30d": null,
           "free_float": 669603651.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PPL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -6131,7 +6219,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:22.687Z",
+        "calculated_at": "2026-12-22T03:57:17.157Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -6184,7 +6272,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "inv-banks-inv-cos-securities-cos",
@@ -6195,17 +6283,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 270.34,
-        "price_vs_ema200_pct": 10.33,
+        "ema200": 270.1084,
+        "price_vs_ema200_pct": 10.43,
         "return_30d_pct": 6.95,
         "max_drawdown_30d_pct": -4.34,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 29.38,
+        "return_5y_cagr_pct": 25.71,
+        "max_drawdown_1y_pct": -20.73,
+        "observations": 1222,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -6239,13 +6328,26 @@
           "pe_ratio": 38.09,
           "dividend_yield": 0.0,
           "market_cap": 359186276850.38,
-          "change_1y_pct": 30.11,
+          "change_1y_pct": 29.38,
           "average_volume_30d": null,
           "free_float": 903173996.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1222,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ENGROH/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1222,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -6328,7 +6430,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:24.245Z",
+        "calculated_at": "2026-12-22T03:57:18.684Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -6381,7 +6483,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -6392,17 +6494,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 147.4,
-        "price_vs_ema200_pct": -1.48,
+        "ema200": 145.4488,
+        "price_vs_ema200_pct": -0.16,
         "return_30d_pct": -3.57,
         "max_drawdown_30d_pct": -6.26,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -1.57,
+        "return_5y_cagr_pct": 33.13,
+        "max_drawdown_1y_pct": -34.17,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -6787,13 +6890,26 @@
           "pe_ratio": 12.62,
           "dividend_yield": 1.7,
           "market_cap": 304962000000.0,
-          "change_1y_pct": 1.01,
+          "change_1y_pct": -1.57,
           "average_volume_30d": null,
           "free_float": 315000000.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FATIMA/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -6968,7 +7084,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:25.801Z",
+        "calculated_at": "2026-12-22T03:57:20.185Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -7021,7 +7137,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -7032,17 +7148,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 205.65,
-        "price_vs_ema200_pct": 8.16,
+        "ema200": 203.6035,
+        "price_vs_ema200_pct": 9.25,
         "return_30d_pct": 6.47,
         "max_drawdown_30d_pct": -2.97,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 1.99,
+        "return_5y_cagr_pct": 24.25,
+        "max_drawdown_1y_pct": -28.9,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -7287,13 +7404,26 @@
           "pe_ratio": 12.07,
           "dividend_yield": 6.81,
           "market_cap": 297023992975.0,
-          "change_1y_pct": 1.77,
+          "change_1y_pct": 1.99,
           "average_volume_30d": null,
           "free_float": 600884719.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/EFERT/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -7468,7 +7598,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:27.364Z",
+        "calculated_at": "2026-12-22T03:57:21.704Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -7521,7 +7651,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -7532,17 +7662,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 210.29,
-        "price_vs_ema200_pct": -1.66,
+        "ema200": 207.258,
+        "price_vs_ema200_pct": -0.23,
         "return_30d_pct": -1.48,
         "max_drawdown_30d_pct": -3.3,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -5.81,
+        "return_5y_cagr_pct": 23.36,
+        "max_drawdown_1y_pct": -23.07,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -9610,13 +9741,26 @@
           "pe_ratio": 10.87,
           "dividend_yield": 9.93,
           "market_cap": 268238558376.0,
-          "change_1y_pct": -6.24,
+          "change_1y_pct": -5.81,
           "average_volume_30d": null,
           "free_float": 972865790.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/HUBC/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -9786,7 +9930,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:28.923Z",
+        "calculated_at": "2026-12-22T03:57:23.287Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -9839,7 +9983,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -9850,17 +9994,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 129.2,
-        "price_vs_ema200_pct": -10.24,
+        "ema200": 135.7255,
+        "price_vs_ema200_pct": -14.56,
         "return_30d_pct": -2.04,
         "max_drawdown_30d_pct": -8.36,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -30.55,
+        "return_5y_cagr_pct": -31.34,
+        "max_drawdown_1y_pct": -37.69,
+        "observations": 1237,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -10035,13 +10180,26 @@
           "pe_ratio": 24.83,
           "dividend_yield": 1.68,
           "market_cap": 178042872918.0,
-          "change_1y_pct": -30.8,
+          "change_1y_pct": -30.55,
           "average_volume_30d": null,
           "free_float": 995138856.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1237,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SYS/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1237,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -10216,7 +10374,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:30.496Z",
+        "calculated_at": "2026-12-22T03:57:24.808Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -10269,7 +10427,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -10282,17 +10440,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 373.93,
-        "price_vs_ema200_pct": -8.23,
+        "ema200": 365.2096,
+        "price_vs_ema200_pct": -6.04,
         "return_30d_pct": -5.03,
         "max_drawdown_30d_pct": -8.42,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -24.56,
+        "return_5y_cagr_pct": 14.01,
+        "max_drawdown_1y_pct": -34.68,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -11881,13 +12040,26 @@
           "pe_ratio": 5.16,
           "dividend_yield": 2.85,
           "market_cap": 161095068162.0,
-          "change_1y_pct": -25.3,
+          "change_1y_pct": -24.56,
           "average_volume_30d": null,
           "free_float": 234736650.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PSO/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -12062,7 +12234,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:32.054Z",
+        "calculated_at": "2026-12-22T03:57:26.339Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -12115,7 +12287,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -12127,17 +12299,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 55.1,
-        "price_vs_ema200_pct": 3.83,
+        "ema200": 54.4426,
+        "price_vs_ema200_pct": 5.08,
         "return_30d_pct": -10.06,
         "max_drawdown_30d_pct": -10.06,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 2.05,
+        "return_5y_cagr_pct": 25.96,
+        "max_drawdown_1y_pct": -38.46,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -12522,13 +12695,26 @@
           "pe_ratio": 7.86,
           "dividend_yield": 2.84,
           "market_cap": 140327389456.2,
-          "change_1y_pct": 1.92,
+          "change_1y_pct": 2.05,
           "average_volume_30d": null,
           "free_float": 858496527.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FCCL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -12703,7 +12889,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:33.635Z",
+        "calculated_at": "2026-12-22T03:57:27.842Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -12756,24 +12942,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 364.99,
-        "price_vs_ema200_pct": -20.17,
+        "ema200": 366.4512,
+        "price_vs_ema200_pct": -20.49,
         "return_30d_pct": -1.86,
         "max_drawdown_30d_pct": -4.41,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -43.85,
+        "return_5y_cagr_pct": -19.55,
+        "max_drawdown_1y_pct": -55.49,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -13158,13 +13345,26 @@
           "pe_ratio": 14.91,
           "dividend_yield": 10.41,
           "market_cap": 116269913273.72,
-          "change_1y_pct": 13.38,
+          "change_1y_pct": 12.3,
           "average_volume_30d": null,
           "free_float": 179564352.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MTL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -13339,7 +13539,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:35.201Z",
+        "calculated_at": "2026-12-22T03:57:29.349Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -13392,7 +13592,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -13404,17 +13604,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 98.85,
-        "price_vs_ema200_pct": -0.21,
+        "ema200": 96.6386,
+        "price_vs_ema200_pct": 2.07,
         "return_30d_pct": -8.05,
         "max_drawdown_30d_pct": -9.06,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -17.32,
+        "return_5y_cagr_pct": 23.06,
+        "max_drawdown_1y_pct": -40.5,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -19621,13 +19822,26 @@
           "pe_ratio": 12.96,
           "dividend_yield": 0.0,
           "market_cap": 103331575653.12,
-          "change_1y_pct": -17.1,
+          "change_1y_pct": -17.32,
           "average_volume_30d": null,
           "free_float": 471403174.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MLCF/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -19802,7 +20016,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:36.756Z",
+        "calculated_at": "2026-12-22T03:57:30.886Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -19855,7 +20069,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -19868,17 +20082,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 941.74,
-        "price_vs_ema200_pct": -11.26,
+        "ema200": 947.1603,
+        "price_vs_ema200_pct": -11.77,
         "return_30d_pct": -11.95,
         "max_drawdown_30d_pct": -13.3,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 30.42,
+        "return_5y_cagr_pct": 44.01,
+        "max_drawdown_1y_pct": -32.81,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -21946,13 +22161,26 @@
           "pe_ratio": 2.27,
           "dividend_yield": 1.48,
           "market_cap": 89101332450.0,
-          "change_1y_pct": 29.18,
+          "change_1y_pct": 30.42,
           "average_volume_30d": null,
           "free_float": 42646500.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ATRL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -22127,7 +22355,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:38.336Z",
+        "calculated_at": "2026-12-22T03:57:32.389Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -22180,24 +22408,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 1699.71,
-        "price_vs_ema200_pct": -25.83,
+        "ema200": 1687.9745,
+        "price_vs_ema200_pct": -25.31,
         "return_30d_pct": -16.24,
         "max_drawdown_30d_pct": -18.29,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -23.33,
+        "return_5y_cagr_pct": 65.45,
+        "max_drawdown_1y_pct": -49.92,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -22582,13 +22811,26 @@
           "pe_ratio": 3.28,
           "dividend_yield": 3.51,
           "market_cap": 76203014113.48001,
-          "change_1y_pct": -22.72,
+          "change_1y_pct": -23.33,
           "average_volume_30d": null,
           "free_float": 21156087.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SAZEW/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -22763,7 +23005,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:39.898Z",
+        "calculated_at": "2026-12-22T03:57:33.906Z",
         "price_timestamp": "2026-12-21T15:48:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -22816,7 +23058,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -22828,17 +23070,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 203.44,
-        "price_vs_ema200_pct": -6.07,
+        "ema200": 198.1454,
+        "price_vs_ema200_pct": -3.56,
         "return_30d_pct": -10.5,
         "max_drawdown_30d_pct": -10.5,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -21.84,
+        "return_5y_cagr_pct": 19.96,
+        "max_drawdown_1y_pct": -39.85,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -23356,13 +23599,26 @@
           "pe_ratio": 7.22,
           "dividend_yield": 0.52,
           "market_cap": 83724559436.7,
-          "change_1y_pct": -21.72,
+          "change_1y_pct": -21.84,
           "average_volume_30d": null,
           "free_float": 219059559.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/DGKC/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -23532,7 +23788,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:41.461Z",
+        "calculated_at": "2026-12-22T03:57:35.446Z",
         "price_timestamp": "2026-12-21T15:47:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -23585,7 +23841,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -23598,17 +23854,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 10.79,
-        "price_vs_ema200_pct": 0.28,
+        "ema200": 10.7645,
+        "price_vs_ema200_pct": 0.52,
         "return_30d_pct": -4.67,
         "max_drawdown_30d_pct": -9.08,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 44.07,
+        "return_5y_cagr_pct": 10.83,
+        "max_drawdown_1y_pct": -30.01,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -23809,13 +24066,26 @@
           "pe_ratio": 2.45,
           "dividend_yield": 0.0,
           "market_cap": 59439102718.22,
-          "change_1y_pct": 42.74,
+          "change_1y_pct": 44.07,
           "average_volume_30d": null,
           "free_float": 1373361893.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/CNERGY/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -23985,7 +24255,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:43.018Z",
+        "calculated_at": "2026-12-22T03:57:36.979Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -24038,7 +24308,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -24051,17 +24321,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 99.36,
-        "price_vs_ema200_pct": -19.36,
+        "ema200": 97.8666,
+        "price_vs_ema200_pct": -18.13,
         "return_30d_pct": -14.73,
         "max_drawdown_30d_pct": -15.44,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -31.57,
+        "return_5y_cagr_pct": 18.6,
+        "max_drawdown_1y_pct": -36.24,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -24376,13 +24647,26 @@
           "pe_ratio": 3.39,
           "dividend_yield": 3.27,
           "market_cap": 50813439199.8,
-          "change_1y_pct": -32.41,
+          "change_1y_pct": -31.57,
           "average_volume_30d": null,
           "free_float": 253686666.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SNGP/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -24557,7 +24841,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:44.594Z",
+        "calculated_at": "2026-12-22T03:57:38.481Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -24610,7 +24894,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -24623,17 +24907,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 67.58,
-        "price_vs_ema200_pct": 6.2,
+        "ema200": 67.3772,
+        "price_vs_ema200_pct": 6.52,
         "return_30d_pct": -7.11,
         "max_drawdown_30d_pct": -12.86,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 101.66,
+        "return_5y_cagr_pct": 42.37,
+        "max_drawdown_1y_pct": -35.91,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -26526,13 +26811,26 @@
           "pe_ratio": 1.57,
           "dividend_yield": 0.0,
           "market_cap": 45215100000.0,
-          "change_1y_pct": 100.08,
+          "change_1y_pct": 101.66,
           "average_volume_30d": null,
           "free_float": 252000000.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PRL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -26702,7 +27000,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:46.154Z",
+        "calculated_at": "2026-12-22T03:57:39.984Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -26755,24 +27053,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "pharmaceuticals",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 88.05,
-        "price_vs_ema200_pct": -16.24,
+        "ema200": 86.2705,
+        "price_vs_ema200_pct": -14.51,
         "return_30d_pct": -9.24,
         "max_drawdown_30d_pct": -10.21,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -32.59,
+        "return_5y_cagr_pct": -12.1,
+        "max_drawdown_1y_pct": -45.58,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -27157,13 +27456,26 @@
           "pe_ratio": 11.16,
           "dividend_yield": 0.0,
           "market_cap": 43381121012.5,
-          "change_1y_pct": -33.0,
+          "change_1y_pct": -32.59,
           "average_volume_30d": null,
           "free_float": 294109294.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SEARL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -27333,7 +27645,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:47.714Z",
+        "calculated_at": "2026-12-22T03:57:41.496Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -27386,24 +27698,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 1057.07,
-        "price_vs_ema200_pct": 0.41,
+        "ema200": 1051.9338,
+        "price_vs_ema200_pct": 0.9,
         "return_30d_pct": -15.06,
         "max_drawdown_30d_pct": -17.54,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": 32.55,
+        "return_5y_cagr_pct": 42.46,
+        "max_drawdown_1y_pct": -40.75,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -27788,13 +28101,26 @@
           "pe_ratio": 5.69,
           "dividend_yield": 1.12,
           "market_cap": 45224174844.72,
-          "change_1y_pct": 30.06,
+          "change_1y_pct": 32.55,
           "average_volume_30d": null,
           "free_float": 14913095.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/GHNI/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -27969,7 +28295,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:49.271Z",
+        "calculated_at": "2026-12-22T03:57:43.185Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -28022,7 +28348,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "textile-composite",
@@ -28033,17 +28359,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 140.87,
-        "price_vs_ema200_pct": -15.82,
+        "ema200": 138.3954,
+        "price_vs_ema200_pct": -14.31,
         "return_30d_pct": -13.05,
         "max_drawdown_30d_pct": -13.05,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -35.98,
+        "return_5y_cagr_pct": 8.18,
+        "max_drawdown_1y_pct": -42.33,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -28428,13 +28755,26 @@
           "pe_ratio": 6.64,
           "dividend_yield": 1.51,
           "market_cap": 41696225974.32,
-          "change_1y_pct": -35.86,
+          "change_1y_pct": -35.98,
           "average_volume_30d": null,
           "free_float": 158219932.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NML/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -28609,7 +28949,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:50.830Z",
+        "calculated_at": "2026-12-22T03:57:44.686Z",
         "price_timestamp": "2026-12-21T15:49:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -28662,7 +29002,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -28673,17 +29013,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 132.59,
-        "price_vs_ema200_pct": -28.98,
+        "ema200": 130.9324,
+        "price_vs_ema200_pct": -28.08,
         "return_30d_pct": -17.81,
         "max_drawdown_30d_pct": -18.11,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -44.17,
+        "return_5y_cagr_pct": 10.77,
+        "max_drawdown_1y_pct": -50.89,
+        "observations": 1238,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -28717,13 +29058,26 @@
           "pe_ratio": 7.53,
           "dividend_yield": 0.0,
           "market_cap": 37222503483.270004,
-          "change_1y_pct": -44.46,
+          "change_1y_pct": -44.17,
           "average_volume_30d": null,
           "free_float": 118580769.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1238,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/AIRLINK/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1238,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -28898,7 +29252,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:52.391Z",
+        "calculated_at": "2026-12-22T03:57:46.214Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -28951,7 +29305,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -28964,17 +29318,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 461.24,
-        "price_vs_ema200_pct": -11.86,
+        "ema200": 454.0749,
+        "price_vs_ema200_pct": -10.47,
         "return_30d_pct": -8.21,
         "max_drawdown_30d_pct": -15.16,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -0.31,
+        "return_5y_cagr_pct": 9.3,
+        "max_drawdown_1y_pct": -40.37,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "available",
@@ -30666,13 +31021,26 @@
           "pe_ratio": 1.95,
           "dividend_yield": 0.0,
           "market_cap": 32509605302.4,
-          "change_1y_pct": -2.27,
+          "change_1y_pct": -0.31,
           "average_volume_30d": null,
           "free_float": 38315412.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NRL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -30842,7 +31210,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:53.948Z",
+        "calculated_at": "2026-12-22T03:57:47.803Z",
         "price_timestamp": "2026-12-21T15:47:00+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -30895,24 +31263,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "food-personal-care-products",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 16.0,
-        "price_vs_ema200_pct": -14.38,
+        "ema200": 15.6891,
+        "price_vs_ema200_pct": -12.68,
         "return_30d_pct": -2.21,
         "max_drawdown_30d_pct": -10.4,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -29.45,
+        "return_5y_cagr_pct": 7.24,
+        "max_drawdown_1y_pct": -44.76,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -31297,13 +31666,26 @@
           "pe_ratio": 35.13,
           "dividend_yield": 0.0,
           "market_cap": 34523495004.299995,
-          "change_1y_pct": -30.46,
+          "change_1y_pct": -29.45,
           "average_volume_30d": null,
           "free_float": 503992628.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -31473,7 +31855,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:55.506Z",
+        "calculated_at": "2026-12-22T03:57:49.308Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -31526,24 +31908,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cable-electrical-goods",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 39.73,
-        "price_vs_ema200_pct": -28.34,
+        "ema200": 38.4888,
+        "price_vs_ema200_pct": -26.03,
         "return_30d_pct": -18.07,
         "max_drawdown_30d_pct": -20.47,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -47.73,
+        "return_5y_cagr_pct": 5.83,
+        "max_drawdown_1y_pct": -54.84,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -31928,13 +32311,26 @@
           "pe_ratio": 7.91,
           "dividend_yield": 0.0,
           "market_cap": 26296301293.469997,
-          "change_1y_pct": -47.83,
+          "change_1y_pct": -47.73,
           "average_volume_30d": null,
           "free_float": 508007226.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PAEL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -32109,7 +32505,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:57.070Z",
+        "calculated_at": "2026-12-22T03:57:50.818Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -32162,24 +32558,25 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "transport",
         "metrics": {}
       },
       "long_term_trend": {
-        "ema200": 15.01,
-        "price_vs_ema200_pct": -19.85,
+        "ema200": 14.7761,
+        "price_vs_ema200_pct": -18.58,
         "return_30d_pct": -13.27,
         "max_drawdown_30d_pct": -14.07,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -31.69,
+        "return_5y_cagr_pct": 10.45,
+        "max_drawdown_1y_pct": -46.75,
+        "observations": 1239,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -32389,13 +32786,26 @@
           "pe_ratio": 6.05,
           "dividend_yield": 0.0,
           "market_cap": 21486696047.16,
-          "change_1y_pct": -30.46,
+          "change_1y_pct": -31.69,
           "average_volume_30d": null,
           "free_float": 893046386.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1239,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PIBTL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1239,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
@@ -32565,7 +32975,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-21T18:32:58.652Z",
+        "calculated_at": "2026-12-22T03:57:52.322Z",
         "price_timestamp": "2026-12-21T15:36:08.256+05:00",
         "price_session": "2026-12-21",
         "data_status": "delayed",
@@ -32618,7 +33028,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-21T20:15:34+00:00"
+        "checked_at": "2026-12-22T03:58:14+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -32629,17 +33039,18 @@
         }
       },
       "long_term_trend": {
-        "ema200": 52.52,
-        "price_vs_ema200_pct": -22.73,
+        "ema200": 53.3814,
+        "price_vs_ema200_pct": -23.98,
         "return_30d_pct": -25.87,
         "max_drawdown_30d_pct": -25.87,
-        "return_1y_pct": null,
-        "return_5y_cagr_pct": null,
-        "max_drawdown_1y_pct": null,
-        "observations": 30,
+        "return_1y_pct": -31.16,
+        "return_5y_cagr_pct": 21.93,
+        "max_drawdown_1y_pct": -53.35,
+        "observations": 1238,
         "history_basis": "adjusted_close when supplied; otherwise close",
-        "ema200_source": "Provider technicals; local price bars are shorter than 200 sessions",
-        "trend_context": "Historical price context; not a buy/sell signal"
+        "trend_context": "Five-year daily PSX history from psxdata; raw unadjusted prices, corporate actions may distort returns; context only, not a buy/sell signal",
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_unadjusted"
       },
       "secondary_financials": {
         "status": "no_data",
@@ -32989,13 +33400,26 @@
           "pe_ratio": 5.99,
           "dividend_yield": 4.49,
           "market_cap": 14906938784.619999,
-          "change_1y_pct": -27.74,
+          "change_1y_pct": -31.16,
           "average_volume_30d": null,
           "free_float": 202040816.0
         },
         "reports": [],
+        "history_status": "available",
         "status": "available",
+        "history_count": 1238,
+        "history_first_date": "2021-12-22",
+        "history_last_date": "2026-12-21",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NCPL/historical?start=2021-12-22&end=2026-12-22",
         "kmi30_member": true
+      },
+      "market_history_source": {
+        "name": "psxdata public REST API",
+        "status": "available",
+        "observations": 1238,
+        "first_date": "2021-12-22",
+        "last_date": "2026-12-21",
+        "price_basis": "raw unadjusted; not adjusted for dividends, bonuses or splits"
       },
       "pypsx_financials": {
         "status": "not_configured",
