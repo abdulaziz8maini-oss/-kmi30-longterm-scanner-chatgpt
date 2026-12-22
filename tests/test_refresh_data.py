@@ -77,7 +77,8 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         MOD.score(row)
         self.assertIsNone(row["score"])
         self.assertFalse(row["ranking_eligible"])
-        self.assertIn("specialist model", row["peer_model"])
+        self.assertIn("Specialist investment", row["ranking_block_reason"])
+        self.assertEqual(row["signal"], "MANUAL REVIEW")
 
     def test_sector_relative_pe_replaces_absolute_pe_without_double_counting(self):
         row = {"sector": "CEMENT", "fundamentals": {"pe": 10.0, "pe_sector_premium_pct": -25.0}}
@@ -127,12 +128,14 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         fundamentals = MOD.norm_stock("TEST", {}, {}, records)
         self.assertEqual(fundamentals["dividend_years_5y"], 5)
 
-    def test_low_coverage_has_no_rank_or_quality_score(self):
+    def test_low_coverage_is_scored_without_a_60_percent_cutoff(self):
         row = {"sector": "FERTILIZER", "fundamentals": {"pe": 8.0}}
         MOD.score(row)
-        self.assertFalse(row["ranking_eligible"])
-        self.assertIsNone(row["score"])
-        self.assertEqual(row["signal"], "INSUFFICIENT DATA")
+        self.assertTrue(row["ranking_eligible"])
+        self.assertEqual(row["score"], 100.0)
+        self.assertEqual(row["coverage_pct"], 8)
+        self.assertEqual(row["data_confidence"], "LIMITED")
+        self.assertEqual(row["signal"], "LIMITED DATA WATCH")
 
     def test_provider_ema200_is_used_when_available(self):
         research = {"technicals": {"moving_averages": {"ema": [
