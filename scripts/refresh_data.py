@@ -416,7 +416,9 @@ def score(row):
     if quality_score is None:
         row["signal"]="MANUAL REVIEW"
         row["ranking_block_reason"]="No scored fundamental metrics are available yet."
-    elif coverage<25:
+    elif coverage<40:
+        # Keep the normalized score visible for discovery, but never present
+        # a thin evidence base as a high-quality recommendation.
         row["signal"]="LIMITED DATA WATCH"
     else:
         row["signal"]="HIGH QUALITY CANDIDATE" if quality_score>=75 else ("RESEARCH WATCHLIST" if quality_score>=55 else "WEAK / NOT QUALIFIED")
