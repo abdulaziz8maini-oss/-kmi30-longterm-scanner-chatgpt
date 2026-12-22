@@ -38,7 +38,7 @@ footer{margin-top:20px;color:var(--muted);font-size:11px}.empty{text-align:cente
 </div>
 <section class="grid2" style="margin:14px 0">
 <div class="panel"><b>Top 20 long-term research shortlist</b><p class="note">Best available composite scores across sectors. Companies below 60% financial coverage are marked provisional; they are not confirmed recommendations.</p><div id="top20" class="note">Calculating shortlist…</div></div>
-<div class="panel"><b>Sector-wise Top 3</b><p class="note">Each sector is ranked against its own peers using the same quality, growth, balance-sheet, cash-flow, valuation and dividend framework. Fewer than 3 may appear where data is insufficient.</p><div id="sectorTop3" class="note">Calculating sector leaders…</div></div>
+<div class="panel"><b>Sector-wise Top 3</b><p class="note">Every sector in the universe is listed. Up to 3 companies appear per sector when they meet the 40% minimum observed-data floor. Partial-data leaders are explicitly marked PROVISIONAL; empty sectors mean the available evidence is not enough. This is a research shortlist, not a buy signal.</p><div id="sectorTop3" class="note">Calculating sector leaders…</div></div>
 </section>
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b>Long-term company ranking</b><span class="note">Normalized 100-point score · ranked only when at least 60% of model weights have data</span></div>
 <div class="tablewrap"><table><thead><tr><th>Rank</th><th>Company</th><th>Price (PKR)</th><th>ROE</th><th>Revenue CAGR (3Y/5Y)</th><th>Debt / Equity / Bank Risk</th><th>P/E</th><th>Financial coverage</th><th>Quality score</th><th>Research label</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">Fetching data…</td></tr></tbody></table></div></div>
@@ -136,8 +136,13 @@ function render(){
    .filter(x=>Number.isFinite(x._rankScore)&&Number(x.coverage_pct)>=40)
    .sort((a,b)=>b._rankScore-a._rankScore);
  $('top20').innerHTML=ranked.slice(0,20).map((x,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24483b"><span><b>'+(i+1)+'. '+esc(x.symbol)+'</b> · '+esc(x.name||'')+'</span><span>'+fmt(x._rankScore,0)+'/100 · '+fmt(x.coverage_pct,0)+'% '+(x.ranking_eligible?'':'<b class="gold">provisional</b>')+'</span></div>').join('')||'<div>No company currently has the minimum 40% observed metric coverage for a provisional shortlist.</div>';
+ const allSectors=[...new Set(DATA.stocks.map(x=>x.sector||'Sector unavailable'))].sort((a,b)=>a.localeCompare(b));
  const bySector={};ranked.forEach(x=>(bySector[x.sector||'Sector unavailable']??=[]).push(x));
- $('sectorTop3').innerHTML=Object.entries(bySector).sort((a,b)=>a[0].localeCompare(b[0])).map(([sector,items])=>'<div style="padding:7px 0;border-bottom:1px solid #24483b"><b>'+esc(sector)+'</b>'+items.slice(0,3).map((x,i)=>'<div style="display:flex;justify-content:space-between;gap:8px"><span>'+(i+1)+'. <b>'+esc(x.symbol)+'</b> · '+esc(x.name||'')+'</span><span>'+fmt(x._rankScore,0)+'/100 · '+fmt(x.coverage_pct,0)+'%</span></div>').join('')+'</div>').join('')||'<div>No sector has enough verified coverage for a provisional top-three list.</div>';
+ $('sectorTop3').innerHTML=allSectors.map(sector=>{
+   const items=(bySector[sector]||[]).slice(0,3);
+   const rows=items.map((x,i)=>'<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>'+(i+1)+'. <b>'+esc(x.symbol)+'</b> · '+esc(x.name||'')+(x.ranking_eligible?'':' <b class="gold">PROVISIONAL</b>')+'</span><span>'+fmt(x._rankScore,0)+'/100 · '+fmt(x.coverage_pct,0)+'% data</span></div>').join('');
+   return '<div style="padding:7px 0;border-bottom:1px solid #24483b"><b>'+esc(sector)+'</b>'+(rows||'<div class="note">Insufficient data — no company currently meets the 40% provisional coverage floor.</div>')+'</div>';
+ }).join('')||'<div>No sector data available.</div>';
  let a=DATA.stocks.map(x=>({...x,signal:signal(x,stale)}));const q=$('search').value.toLowerCase(),sig=$('signal').value,sec=$('sector').value;
  a=a.filter(x=>(x.symbol+' '+x.name).toLowerCase().includes(q)&&(sig==='all'||x.signal===sig)&&(sec==='all'||x.sector===sec));
  const sort=$('sort').value;a.sort((x,y)=>{const eligible=Number(!!y.ranking_eligible)-Number(!!x.ranking_eligible);if(eligible)return eligible;return sort==='roe'?(f(y,'roe')??-Infinity)-(f(x,'roe')??-Infinity):sort==='growth'?((f(y,'revenue_cagr_5y')??f(y,'revenue_cagr_3y'))??-Infinity)-((f(x,'revenue_cagr_5y')??f(x,'revenue_cagr_3y'))??-Infinity):sort==='pe'?(f(x,'pe')??Infinity)-(f(y,'pe')??Infinity):(y.score??-Infinity)-(x.score??-Infinity)});
