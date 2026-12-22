@@ -37,8 +37,8 @@ footer{margin-top:20px;color:var(--muted);font-size:11px}.empty{text-align:cente
 <select id="sort"><option value="score">Sort: Highest quality score</option><option value="roe">Highest ROE</option><option value="growth">Highest 5Y revenue growth</option><option value="pe">Lowest P/E</option></select>
 </div>
 <section class="grid2" style="margin:14px 0">
-<div class="panel"><b>Top 15 long-term shortlist</b><p class="note">Ranked using verified quality, growth, balance-sheet strength, cash flow, valuation and dividends. Each company shows its data-confidence level.</p><div id="top20" class="note">Calculating shortlist…</div></div>
-<div class="panel"><b>Sector-wise Top 3 · KMI-30 sectors</b><p class="note">Every represented sector is listed. Up to 3 companies per sector are ranked using available verified metrics. Data confidence is shown separately; missing values are never guessed.</p><div id="sectorTop3" class="note">Calculating sector leaders…</div></div>
+<div class="panel"><b>Top 15 long-term shortlist</b><p class="note">Sorted by normalized score from available verified metrics. Below 40% coverage is always marked LIMITED DATA WATCH; treat it as research-only, not a buy signal.</p><div id="top20" class="note">Calculating shortlist…</div></div>
+<div class="panel"><b>Sector-wise Top 3 · KMI-30 sectors</b><p class="note">Every represented sector is listed. Up to 3 companies per sector are shown. Limited-coverage names remain visible but are marked for research only; missing values are never guessed.</p><div id="sectorTop3" class="note">Calculating sector leaders…</div></div>
 </section>
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b>Long-term company ranking</b><span class="note">Normalized 100-point observed-metrics score · no minimum coverage cutoff</span></div>
 <div class="tablewrap"><table><thead><tr><th>Rank</th><th>Company</th><th>Price (PKR)</th><th>ROE</th><th>Revenue CAGR (3Y/5Y)</th><th>Debt / Equity / Bank Risk</th><th>P/E</th><th>Financial coverage</th><th>Quality score</th><th>Research label</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">Fetching data…</td></tr></tbody></table></div></div>
@@ -105,9 +105,11 @@ function observedScore(r){return Number.isFinite(r.score)?r.score:(Number(r.avai
 function dataConfidence(r){const c=Number(r.coverage_pct);return r.data_confidence||(c>=70?'STRONG':c>=40?'MODERATE':c>0?'LIMITED':'NO SCORED METRICS')}
 function signal(r,stale){
  const score=observedScore(r);
- if(r.signal&&r.signal!=='INSUFFICIENT DATA')return r.signal;
  if(!Number.isFinite(score))return 'MANUAL REVIEW';
- if(Number(r.coverage_pct||0)<25)return 'LIMITED DATA WATCH';
+ // Confidence takes precedence over a high normalized score. Under 40%
+ // evidence remains visible in rankings but is always a research-only watch.
+ if(Number(r.coverage_pct||0)<40)return 'LIMITED DATA WATCH';
+ if(r.signal&&r.signal!=='INSUFFICIENT DATA'&&r.signal!=='LIMITED DATA WATCH')return r.signal;
  return score>=75?'HIGH QUALITY CANDIDATE':score>=55?'RESEARCH WATCHLIST':'WEAK / NOT QUALIFIED';
 }
 
