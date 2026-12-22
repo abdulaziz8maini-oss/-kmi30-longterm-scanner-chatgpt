@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "scripts/refresh_data.py"
+      - "index.html"
       - "tests/**"
       - ".github/workflows/refresh.yml"
   workflow_dispatch:
