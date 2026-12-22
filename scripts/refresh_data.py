@@ -1049,7 +1049,7 @@ def parse_psxdata_price_history(body):
     for item in source_rows:
         date=str(pick(item,"date","trade_date","session_date","timestamp") or "")[:10]
         close=num(pick(item,"close","closing_price","ldcp","last"))
-        if not re.match(r"^20\\d{2}-\\d{2}-\\d{2}$",date) or close is None or close<=0:
+        if not re.match(r"^20\d{2}-\d{2}-\d{2}$",date) or close is None or close<=0:
             continue
         normalized[date]={
             "date":date,
