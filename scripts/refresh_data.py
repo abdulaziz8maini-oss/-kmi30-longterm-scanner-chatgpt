@@ -1193,6 +1193,7 @@ def load_pypsx_financials(symbols):
 
 
 def main():
+    is_private_repo=os.getenv("REPOSITORY_PRIVATE","false").strip().lower()=="true"
     now=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"); universe=[]; errors=[]
     # Official PSX index feed if exposed by provider; otherwise clearly identify fallback.
     try:
@@ -1340,6 +1341,10 @@ def main():
             psx_trend["price_basis"]="raw_unadjusted"
             row["long_term_trend"]=psx_trend
         row["market_history_source"]={"name":"psxdata public REST API","status":row["psxdata_crosscheck"].get("history_status","not_fetched"),"observations":row["psxdata_crosscheck"].get("history_count",0),"first_date":row["psxdata_crosscheck"].get("history_first_date"),"last_date":row["psxdata_crosscheck"].get("history_last_date"),"price_basis":"raw unadjusted; not adjusted for dividends, bonuses or splits"}
+        # Do not persist raw exchange history in a public repository snapshot.
+        # Keep derived long-term context, but retain the full bars only in private repos.
+        if not is_private_repo:
+            row["psxdata_crosscheck"].pop("price_history",None)
         row["psxdata_crosscheck"]["kmi30_member"]=sym in set(psxdata_market.get("kmi30_symbols",[]))
         row["pypsx_financials"]=pypsx_data.get("companies",{}).get(sym,{"status":"not_configured","record_count":0,"data":None})
         score(row)
