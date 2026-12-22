@@ -144,7 +144,7 @@ function render(){
      const weak=(m.metrics||[]).slice(0,4).map(x=>x.metric.replaceAll('_',' ')+': '+x.available+'/'+x.applicable).join(', ');
      return m.model+' ('+m.companies+' companies) — lowest coverage: '+(weak||'no scored metrics');
    }).join(' | ');
-   $('audit').textContent='Data audit: '+audit.ranking_eligible+'/'+audit.company_count+' ranking-eligible · coverage bands '+bucket+'. '+models;
+   $('audit').textContent='Data audit: '+audit.ranking_eligible+'/'+audit.company_count+' companies scored · coverage bands '+bucket+'. '+models;
    const secondary=DATA.secondary_financials||{}; const derivedCount=DATA.stocks.filter(x=>Object.keys((x.secondary_derived_fundamentals||{}).values||{}).length>0).length; $('audit').textContent+=' · Secondary filing dataset: '+(secondary.available_companies??0)+'/'+(secondary.company_count??DATA.stocks.length)+' companies; '+(secondary.record_count??0)+' source-linked facts; filing-derived ratios for '+derivedCount+' companies';
    const sources=DATA.additional_sources||{},sx=sources.superx||{},od=sources.open_doors||{},pd=sources.psxdata||{},py=sources.pypsx||{};
    $('audit').textContent+=' · SuperX '+(sx.available_companies??0)+'/'+(sx.company_count??0)+' companies · OpenDoors '+(od.available_companies??0)+'/'+(od.company_count??0)+' companies · PSXData screener '+(pd.screener_count??0)+' rows / '+(pd.report_link_companies??0)+' report-link companies';
@@ -155,7 +155,7 @@ function render(){
  const ranked=DATA.stocks.map(x=>({...x,_rankScore:rankScore(x)}))
    .filter(x=>Number.isFinite(x._rankScore))
    .sort((a,b)=>b._rankScore-a._rankScore||Number(b.coverage_pct||0)-Number(a.coverage_pct||0));
- $('top20').innerHTML=ranked.slice(0,15).map((x,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24483b"><span><b>'+(i+1)+'. '+esc(x.symbol)+'</b> · '+esc(x.name||'')+' · '+esc(sectorLabel(x.sector))+'</span><span>'+fmt(x._rankScore,0)+'/100 · '+esc(x.data_confidence||'LIMITED')+'</span></div>').join('')||'<div>No scored fundamental metrics are available in the current snapshot.</div>';
+ $('top20').innerHTML=ranked.slice(0,15).map((x,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24483b"><span><b>'+(i+1)+'. '+esc(x.symbol)+'</b> · '+esc(x.name||'')+' · '+esc(sectorLabel(x.sector))+'</span><span>'+fmt(x._rankScore,0)+'/100 · '+esc(x.signal||'RESEARCH WATCHLIST')+' · '+esc(x.data_confidence||'LIMITED')+'</span></div>').join('')||'<div>No scored fundamental metrics are available in the current snapshot.</div>';
  const allSectors=[...new Set(DATA.stocks.map(x=>x.sector).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  const bySector={};ranked.forEach(x=>(bySector[x.sector||'Sector unavailable']??=[]).push(x));
  $('sectorTop3').innerHTML=allSectors.map(sector=>{
