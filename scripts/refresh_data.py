@@ -166,47 +166,73 @@ def trend_from_bars(bars):
     rows=[]
     for b in bars:
         close=num(pick(b,"close","price"))
-        adj=num(pick(b,"adjusted_close","adj_close")) or close
+        adjusted=num(pick(b,"adjusted_close","adj_close"))
         date=str(pick(b,"date","trade_date","session_date","timestamp") or "")
-        if close is not None and close>0:rows.append((date,close,adj))
+        if close is not None and close>0:
+            rows.append((date,close,adjusted))
     rows.sort(key=lambda x:x[0])
-    if not rows:return {"ema200":None,"price_vs_ema200_pct":None,"return_30d_pct":None,"max_drawdown_30d_pct":None,"return_1y_pct":None,"return_5y_cagr_pct":None,"max_drawdown_1y_pct":None,"observations":0}
+    empty={"ema200":None,"price_vs_ema200_pct":None,"price_change_30d_pct":None,
+           "max_drawdown_30d_pct":None,"price_change_1y_pct":None,
+           "price_cagr_5y_pct":None,"max_drawdown_1y_pct":None,
+           "return_30d_pct":None,"return_1y_pct":None,"return_5y_cagr_pct":None,
+           "observations":0,"performance_basis":"unavailable",
+           "corporate_action_adjusted":False}
+    if not rows:return empty
     closes=[x[1] for x in rows]
+    # Never mix adjusted and unadjusted observations in one performance series.
+    adjusted_complete=all(x[2] is not None and x[2]>0 for x in rows)
+    performance=[x[2] for x in rows] if adjusted_complete else closes
+    basis="adjusted_close" if adjusted_complete else "raw_close_unadjusted"
     ema=None
     if len(closes)>=200:
         alpha=2/(200+1)
         for value in closes:ema=value if ema is None else alpha*value+(1-alpha)*ema
-    latest=rows[-1][1];adj_latest=rows[-1][2]
-    def period_return(days):
+    latest=closes[-1]
+    perf_latest=performance[-1]
+    def period_change(days):
         if len(rows)<2:return None
-        cutoff=(dt.datetime.fromisoformat(rows[-1][0][:10]).date()-dt.timedelta(days=days)).isoformat() if re.match(r"^20\d\d-\d\d-\d\d",rows[-1][0]) else None
-        if not cutoff:return None
-        target=dt.date.fromisoformat(cutoff)
-        first=dt.date.fromisoformat(rows[0][0][:10]) if re.match(r"^20\d\d-\d\d-\d\d",rows[0][0]) else None
-        if first is None or first>target+dt.timedelta(days=30):return None
-        prior=next((x for x in rows if x[0][:10]>=cutoff),None)
-        return (adj_latest/prior[2]-1)*100 if prior and prior[2] and prior[2]>0 else None
-    one=period_return(365);five=period_return(365*5)
-    recent30=[x[2] for x in rows[-30:] if x[2] is not None and x[2]>0]
-    return30=(recent30[-1]/recent30[0]-1)*100 if len(recent30)>=2 else None
-    peak30=None;dd30=None
-    if recent30:
-        dd30=0.0
-        for value in recent30:
-            peak30=value if peak30 is None else max(peak30,value)
-            if peak30:dd30=min(dd30,(value/peak30-1)*100)
-    recent=[]
-    if re.match(r"^20\d\d-\d\d-\d\d",rows[-1][0]) and re.match(r"^20\d\d-\d\d-\d\d",rows[0][0]):
-        last_date=dt.date.fromisoformat(rows[-1][0][:10]);first_date=dt.date.fromisoformat(rows[0][0][:10])
+        if not re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[-1][0]):return None
+        last_date=dt.date.fromisoformat(rows[-1][0][:10])
+        cutoff=(last_date-dt.timedelta(days=days)).isoformat()
+        if not re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[0][0]):return None
+        first_date=dt.date.fromisoformat(rows[0][0][:10])
+        if first_date>last_date-dt.timedelta(days=days-30):return None
+        prior_index=next((i for i,x in enumerate(rows) if x[0][:10]>=cutoff),None)
+        if prior_index is None or performance[prior_index]<=0:return None
+        return (perf_latest/performance[prior_index]-1)*100
+    one=period_change(365)
+    five=period_change(365*5)
+    recent30=performance[-30:]
+    change30=(recent30[-1]/recent30[0]-1)*100 if len(recent30)>=2 and recent30[0]>0 else None
+    def drawdown(values):
+        peak=None;worst=0.0
+        for value in values:
+            peak=value if peak is None else max(peak,value)
+            if peak:worst=min(worst,(value/peak-1)*100)
+        return round(worst,2) if values else None
+    recent_year=[]
+    if re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[-1][0]) and re.match(r"^20\\d{2}-\\d{2}-\\d{2}",rows[0][0]):
+        last_date=dt.date.fromisoformat(rows[-1][0][:10])
+        first_date=dt.date.fromisoformat(rows[0][0][:10])
         if first_date<=last_date-dt.timedelta(days=335):
-            recent=[x[2] for x in rows if x[0][:10]>= (last_date-dt.timedelta(days=365)).isoformat()]
-    peak=None;dd=None
-    if recent:
-        dd=0.0
-        for v in recent:
-            peak=v if peak is None else max(peak,v)
-            if peak:dd=min(dd,(v/peak-1)*100)
-    return {"ema200":round(ema,4) if ema is not None else None,"price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,"return_30d_pct":round(return30,2) if return30 is not None else None,"max_drawdown_30d_pct":round(dd30,2) if dd30 is not None else None,"return_1y_pct":round(one,2) if one is not None else None,"return_5y_cagr_pct":round(((1+five/100)**(1/5)-1)*100,2) if five is not None and five>-100 else None,"max_drawdown_1y_pct":round(dd,2) if dd is not None else None,"observations":len(rows),"history_basis":"adjusted_close when supplied; otherwise close"}
+            cutoff=(last_date-dt.timedelta(days=365)).isoformat()
+            recent_year=[performance[i] for i,x in enumerate(rows) if x[0][:10]>=cutoff]
+    cagr5=((1+five/100)**(1/5)-1)*100 if five is not None and five>-100 else None
+    result={"ema200":round(ema,4) if ema is not None else None,
+            "price_vs_ema200_pct":round((latest/ema-1)*100,2) if ema else None,
+            "price_change_30d_pct":round(change30,2) if change30 is not None else None,
+            "max_drawdown_30d_pct":drawdown(recent30),
+            "price_change_1y_pct":round(one,2) if one is not None else None,
+            "price_cagr_5y_pct":round(cagr5,2) if cagr5 is not None else None,
+            "max_drawdown_1y_pct":drawdown(recent_year),
+            # Deprecated aliases retained for compatibility; UI uses price_* labels.
+            "return_30d_pct":round(change30,2) if change30 is not None else None,
+            "return_1y_pct":round(one,2) if one is not None else None,
+            "return_5y_cagr_pct":round(cagr5,2) if cagr5 is not None else None,
+            "observations":len(rows),"performance_basis":basis,
+            "corporate_action_adjusted":adjusted_complete,
+            "history_basis":"adjusted_close" if adjusted_complete else "raw close; not adjusted for dividends, bonuses or splits"}
+    return result
 
 def cagr(series):
     # Do not skip loss-making years: doing so would manufacture a misleading CAGR.
