@@ -11,6 +11,19 @@ SPEC.loader.exec_module(MOD)
 class ScannerDataTests(unittest.TestCase):
 
 
+    def test_psxdata_history_normalizes_raw_ohlcv_rows(self):
+        body = {"data": [
+            {"date": "2026-01-02", "open": "10.1", "high": "11", "low": "10", "close": "10.5", "volume": "1200"},
+            {"date": "2026-01-01", "open": "9.8", "high": "10.2", "low": "9.7", "close": "10", "volume": "900"},
+            {"date": "bad-date", "close": "99", "volume": "1"},
+            {"date": "2026-01-03", "close": None, "volume": "1"},
+        ]}
+        rows = MOD.parse_psxdata_price_history(body)
+        self.assertEqual([x["date"] for x in rows], ["2026-01-01", "2026-01-02"])
+        self.assertEqual(rows[0]["close"], 10.0)
+        self.assertEqual(rows[1]["volume"], 1200.0)
+        self.assertIsNone(rows[1]["adjusted_close"])
+
     def test_secondary_facts_keep_basis_provenance_and_annual_periods(self):
         csv_text = """symbol,sector,statement,line_item,reported_label,period_end,period_type,fiscal_year,basis,value,unit,currency,status,checks_passed,document_id,source_url,page,published_on,retrieved_on
 FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,consolidated,1000,PKR,PKR,admitted_checked,source_structure,psx:1,https://dps.psx.com.pk/download/document/1.pdf,10,2026-04-01,2026-10-01
