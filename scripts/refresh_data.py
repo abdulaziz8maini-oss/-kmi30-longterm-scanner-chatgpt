@@ -1410,7 +1410,8 @@ def main():
         score(row)
         status_text=str(row.get("source_status","")).lower()
         if any(flag in status_text for flag in ("stale","unverified","rejected","invalid")):
-            row.update(score=None,ranking_eligible=False,signal="INSUFFICIENT DATA")
+            row.update(score=None,ranking_eligible=False,signal="MANUAL REVIEW")
+            row["data_confidence"]="NO SCORED METRICS"
             row["ranking_block_reason"]="Provider marks source data stale or unverified; refresh/verify before ranking."
     data_audit=build_data_audit(stocks)
     payload={"additional_sources":{
