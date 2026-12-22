@@ -137,6 +137,24 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
         self.assertEqual(row["data_confidence"], "LIMITED")
         self.assertEqual(row["signal"], "LIMITED DATA WATCH")
 
+    def test_high_normalized_score_with_under_40_coverage_is_limited_watch(self):
+        row = {"sector": "FERTILIZER", "fundamentals": {"pe": 8.0}}
+        MOD.score(row)
+        self.assertGreater(row["score"], 75)
+        self.assertLess(row["coverage_pct"], 40)
+        self.assertEqual(row["signal"], "LIMITED DATA WATCH")
+
+    def test_40_percent_coverage_can_receive_normal_quality_label(self):
+        row = {"sector": "FERTILIZER", "fundamentals": {
+            "net_margin": 15.0, "revenue_cagr_3y": 15.0,
+            "eps_cagr_3y": 15.0, "positive_eps_years_4y": 4,
+            "debt_to_equity": 0.2, "interest_coverage": 5.0,
+            "current_ratio": 1.5
+        }}
+        MOD.score(row)
+        self.assertGreaterEqual(row["coverage_pct"], 40)
+        self.assertNotEqual(row["signal"], "LIMITED DATA WATCH")
+
     def test_provider_ema200_is_used_when_available(self):
         research = {"technicals": {"moving_averages": {"ema": [
             {"period": 20, "value": 110.0}, {"period": 200, "value": 95.5}
