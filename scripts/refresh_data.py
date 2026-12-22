@@ -1057,6 +1057,7 @@ def parse_psxdata_price_history(body):
             "high":num(pick(item,"high","highest_price")),
             "low":num(pick(item,"low","lowest_price")),
             "close":close,
+            "adjusted_close":None,
             "volume":num(pick(item,"volume","turnover_volume","shares_traded"))
         }
     return [normalized[key] for key in sorted(normalized)]
