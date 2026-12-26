@@ -199,7 +199,7 @@ function renderTechnical(){
  const q=$('search').value.toLowerCase(),sec=$('sector').value,entry=$('entryFilter').value,sort=$('technicalSort').value;
  let rows=(DATA.stocks||[]).filter(x=>(x.symbol+' '+x.name).toLowerCase().includes(q)&&(sec==='all'||x.sector===sec));
  rows=rows.filter(x=>{const t=x.technical_risk||{};return entry==='all'||t.entry_timing===entry});
- const val=(x,k)=>Number.isFinite(Number(x.technical_risk?.[k]))?Number(x.technical_risk[k]):null;
+ const val=(x,k)=>x.technical_risk?.[k]===null||x.technical_risk?.[k]===undefined?null:(Number.isFinite(Number(x.technical_risk[k]))?Number(x.technical_risk[k]):null);
  rows.sort((a,b)=>{
   const key=sort==='score'?'technical_score':sort==='trend'?'distance_from_sma200_pct':sort==='drawdown'?'maximum_drawdown_pct':sort==='volatility'?'volatility_90d_pct':'return_30_sessions_pct';
   const av=val(a,key),bv=val(b,key);
