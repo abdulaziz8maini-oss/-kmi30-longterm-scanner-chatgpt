@@ -5,7 +5,7 @@
       "base_url": "https://psxdata-api.fastapicloud.dev",
       "docs": "https://docs.psxdata.org/rest-api",
       "status": "available",
-      "retrieved_at": "2026-12-25T17:49:12+00:00",
+      "retrieved_at": "2026-12-26T08:20:23+00:00",
       "kmi30_count": 30,
       "screener_count": 760,
       "report_link_companies": 0,
@@ -18,7 +18,7 @@
     "superx": {
       "source": "SuperX",
       "status": "blocked",
-      "retrieved_at": "2026-12-25T17:48:36+00:00",
+      "retrieved_at": "2026-12-26T08:19:50+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -32,7 +32,7 @@
       "source": "Open Doors for All",
       "url": "https://opendoors.pk/company-profiles/",
       "status": "available",
-      "retrieved_at": "2026-12-25T17:48:34+00:00",
+      "retrieved_at": "2026-12-26T08:19:47+00:00",
       "available_companies": 27,
       "company_count": 30,
       "record_count": 252,
@@ -42,7 +42,7 @@
       "source": "pyPSX Trading API",
       "docs": "https://docs.pypsx.com/data-coverage/",
       "status": "requires_credentials",
-      "retrieved_at": "2026-12-25T17:49:12+00:00",
+      "retrieved_at": "2026-12-26T08:20:23+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -54,7 +54,7 @@
     "facts_url": "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv",
     "license_note": "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights",
     "status": "available",
-    "retrieved_at": "2026-12-25T17:47:03+00:00",
+    "retrieved_at": "2026-12-26T08:18:14+00:00",
     "available_companies": 12,
     "company_count": 30,
     "record_count": 752,
@@ -300,8 +300,8 @@
       }
     ]
   },
-  "updated_at": "2026-12-25T17:46:12+00:00",
-  "market_date": "2026-12-25",
+  "updated_at": "2026-12-26T08:17:27+00:00",
+  "market_date": "2026-12-26",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
   "official_kmi30_membership_validation": {
@@ -393,7 +393,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:42.925Z",
+        "calculated_at": "2026-12-26T08:17:54.762Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -446,7 +446,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -864,7 +864,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SAZEW/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SAZEW/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -983,7 +983,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "HIGH QUALITY CANDIDATE"
+      "signal": "HIGH QUALITY CANDIDATE",
+      "technical_risk": {
+        "current_price": 1260.67,
+        "sma200": 1802.9275,
+        "distance_from_sma200_pct": -30.08,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -16.07,
+        "maximum_drawdown_pct": -49.92,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 23.64,
+        "volatility_90d_pct": 28.91,
+        "volatility_category": "Moderate",
+        "technical_score": 27.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 5,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "FFC",
@@ -1050,7 +1093,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:18.600Z",
+        "calculated_at": "2026-12-26T08:17:32.426Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -1103,7 +1146,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -2301,7 +2344,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFC/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFC/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -2420,7 +2463,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "HIGH QUALITY CANDIDATE"
+      "signal": "HIGH QUALITY CANDIDATE",
+      "technical_risk": {
+        "current_price": 575.4,
+        "sma200": 545.0302,
+        "distance_from_sma200_pct": 5.57,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": 0.91,
+        "maximum_drawdown_pct": -29.97,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 5.05,
+        "volatility_90d_pct": 12.85,
+        "volatility_category": "Low",
+        "technical_score": 92.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 25,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 12,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Favourable",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "FCCL",
@@ -2472,7 +2558,7 @@
         "positive_eps_years_4y": 4,
         "pe_sector_premium_pct": -20.64,
         "sector_median_pe": 9.93,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": 33.37,
         "earnings_growth_pct": 21.55,
         "sector_median_earnings_growth_pct": 7.95,
@@ -2487,7 +2573,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:34.815Z",
+        "calculated_at": "2026-12-26T08:17:47.316Z",
         "price_timestamp": "2026-12-24T15:44:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -2501,7 +2587,7 @@
       "sector_valuation": {
         "sector_median_pe": 9.93,
         "pe_premium_pct": -20.64,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": 33.37,
         "earnings_growth_gap_pp": 13.6
       },
@@ -2540,7 +2626,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -2963,7 +3049,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FCCL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FCCL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -3082,7 +3168,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "HIGH QUALITY CANDIDATE"
+      "signal": "HIGH QUALITY CANDIDATE",
+      "technical_risk": {
+        "current_price": 57.36,
+        "sma200": 52.9858,
+        "distance_from_sma200_pct": 8.26,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": -6.79,
+        "maximum_drawdown_pct": -38.46,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 24.77,
+        "volatility_90d_pct": 31.57,
+        "volatility_category": "Moderate",
+        "technical_score": 63.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 13,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "GHNI",
@@ -3149,7 +3278,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:47.677Z",
+        "calculated_at": "2026-12-26T08:17:59.242Z",
         "price_timestamp": "2026-12-24T15:48:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -3202,7 +3331,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -3620,7 +3749,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/GHNI/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/GHNI/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -3739,7 +3868,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 1098.38,
+        "sma200": 1023.0213,
+        "distance_from_sma200_pct": 7.37,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": -14.67,
+        "maximum_drawdown_pct": -40.75,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 26.55,
+        "volatility_90d_pct": 36.88,
+        "volatility_category": "High",
+        "technical_score": 58.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 13,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "PAEL",
@@ -3806,7 +3978,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:58.821Z",
+        "calculated_at": "2026-12-26T08:18:09.626Z",
         "price_timestamp": "2026-12-24T15:48:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -3859,7 +4031,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cable-electrical-goods",
@@ -4277,7 +4449,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PAEL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PAEL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -4396,7 +4568,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 28.25,
+        "sma200": 37.9047,
+        "distance_from_sma200_pct": -25.47,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -21.09,
+        "maximum_drawdown_pct": -55.19,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 22.95,
+        "volatility_90d_pct": 26.57,
+        "volatility_category": "Moderate",
+        "technical_score": 27.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 5,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "EFERT",
@@ -4463,7 +4678,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:28.406Z",
+        "calculated_at": "2026-12-26T08:17:41.371Z",
         "price_timestamp": "2026-12-24T15:42:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -4516,7 +4731,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -4798,7 +5013,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/EFERT/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/EFERT/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -4917,7 +5132,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 224.02,
+        "sma200": 199.7377,
+        "distance_from_sma200_pct": 12.16,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": 6.59,
+        "maximum_drawdown_pct": -28.9,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 18.19,
+        "volatility_90d_pct": 17.69,
+        "volatility_category": "Low",
+        "technical_score": 92.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 25,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 12,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Favourable",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "PRL",
@@ -4984,7 +5242,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:49.244Z",
+        "calculated_at": "2026-12-26T08:18:00.723Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -5037,7 +5295,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -6969,7 +7227,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PRL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PRL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -7083,7 +7341,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 72.29,
+        "sma200": 61.4883,
+        "distance_from_sma200_pct": 17.57,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": -8.59,
+        "maximum_drawdown_pct": -35.91,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 36.14,
+        "volatility_90d_pct": 61.99,
+        "volatility_category": "Very High",
+        "technical_score": 47.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 28,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 4,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "AIRLINK",
@@ -7150,7 +7451,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:53.949Z",
+        "calculated_at": "2026-12-26T08:18:05.169Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -7203,7 +7504,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -7274,7 +7575,7 @@
         "history_count": 1238,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/AIRLINK/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/AIRLINK/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -7393,7 +7694,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 95.3,
+        "sma200": 131.8012,
+        "distance_from_sma200_pct": -27.69,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -16.41,
+        "maximum_drawdown_pct": -50.89,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 21.94,
+        "volatility_90d_pct": 25.43,
+        "volatility_category": "Moderate",
+        "technical_score": 27.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 5,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1238,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "HUBC",
@@ -7444,7 +7788,7 @@
         "positive_eps_years_4y": 4,
         "revenue_cagr_3y": null,
         "pe_sector_premium_pct": 5.93,
-        "sector_median_pe": 10.280000000000001,
+        "sector_median_pe": 10.28,
         "sector_median_dividend_yield": 6.521545471811964,
         "dividend_yield_premium_pct": 10.95,
         "earnings_growth_pct": 28.21,
@@ -7460,7 +7804,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:29.991Z",
+        "calculated_at": "2026-12-26T08:17:42.858Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -7472,7 +7816,7 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 10.280000000000001,
+        "sector_median_pe": 10.28,
         "pe_premium_pct": 5.93,
         "sector_median_dividend_yield": 6.521545471811964,
         "dividend_yield_premium_pct": 10.95,
@@ -7513,7 +7857,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -9618,7 +9962,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/HUBC/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/HUBC/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -9732,7 +10076,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 207.3,
+        "sma200": 210.5332,
+        "distance_from_sma200_pct": -1.54,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": 0.96,
+        "maximum_drawdown_pct": -23.07,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 10.89,
+        "volatility_90d_pct": 18.5,
+        "volatility_category": "Low",
+        "technical_score": 82.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 25,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 25,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 12,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Watchlist",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "PPL",
@@ -9784,7 +10171,7 @@
         "positive_eps_years_4y": 4,
         "pe_sector_premium_pct": -4.64,
         "sector_median_pe": 5.495,
-        "sector_median_dividend_yield": 4.2474513826054245,
+        "sector_median_dividend_yield": 4.247451382605424,
         "dividend_yield_premium_pct": -52.8,
         "earnings_growth_pct": 7.07,
         "sector_median_earnings_growth_pct": 33.68,
@@ -9799,7 +10186,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:23.645Z",
+        "calculated_at": "2026-12-26T08:17:36.895Z",
         "price_timestamp": "2026-12-24T15:48:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -9813,7 +10200,7 @@
       "sector_valuation": {
         "sector_median_pe": 5.495,
         "pe_premium_pct": -4.64,
-        "sector_median_dividend_yield": 4.2474513826054245,
+        "sector_median_dividend_yield": 4.247451382605424,
         "dividend_yield_premium_pct": -52.8,
         "earnings_growth_gap_pp": -26.61
       },
@@ -9852,7 +10239,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -10321,7 +10708,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PPL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PPL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -10440,7 +10827,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 199.51,
+        "sma200": 222.985,
+        "distance_from_sma200_pct": -10.53,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -10.05,
+        "maximum_drawdown_pct": -30.7,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 19.75,
+        "volatility_90d_pct": 22.28,
+        "volatility_category": "Moderate",
+        "technical_score": 39.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "FATIMA",
@@ -10507,7 +10937,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:26.828Z",
+        "calculated_at": "2026-12-26T08:17:39.871Z",
         "price_timestamp": "2026-12-24T15:41:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -10560,7 +10990,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -10982,7 +11412,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FATIMA/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FATIMA/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -11101,7 +11531,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 146.87,
+        "sma200": 145.8771,
+        "distance_from_sma200_pct": 0.68,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": 0.37,
+        "maximum_drawdown_pct": -34.17,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 23.23,
+        "volatility_90d_pct": 26.43,
+        "volatility_category": "Moderate",
+        "technical_score": 84.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 25,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "DGKC",
@@ -11153,7 +11626,7 @@
         "positive_eps_years_4y": 3,
         "pe_sector_premium_pct": -27.29,
         "sector_median_pe": 9.93,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": -73.3,
         "earnings_growth_pct": 31.72,
         "sector_median_earnings_growth_pct": 7.95,
@@ -11168,7 +11641,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:41.357Z",
+        "calculated_at": "2026-12-26T08:17:53.267Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -11182,7 +11655,7 @@
       "sector_valuation": {
         "sector_median_pe": 9.93,
         "pe_premium_pct": -27.29,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": -73.3,
         "earnings_growth_gap_pp": 23.77
       },
@@ -11221,7 +11694,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -11777,7 +12250,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/DGKC/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/DGKC/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -11891,7 +12364,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 191.02,
+        "sma200": 194.8929,
+        "distance_from_sma200_pct": -1.99,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -7.44,
+        "maximum_drawdown_pct": -39.85,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 16.5,
+        "volatility_90d_pct": 28.0,
+        "volatility_category": "Moderate",
+        "technical_score": 57.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 25,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "MEBL",
@@ -11958,7 +12474,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:16.966Z",
+        "calculated_at": "2026-12-26T08:17:30.937Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -12011,7 +12527,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "commercial-banks",
@@ -12430,7 +12946,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MEBL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MEBL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -12549,7 +13065,50 @@
       },
       "peer_model": "Bank-specific",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 535.67,
+        "sma200": 525.5716,
+        "distance_from_sma200_pct": 1.92,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": -4.03,
+        "maximum_drawdown_pct": -19.1,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 14.55,
+        "volatility_90d_pct": 18.09,
+        "volatility_category": "Low",
+        "technical_score": 86.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 15,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 16,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Watchlist",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "OGDC",
@@ -12601,7 +13160,7 @@
         "positive_eps_years_4y": 4,
         "pe_sector_premium_pct": -16.83,
         "sector_median_pe": 5.495,
-        "sector_median_dividend_yield": 4.2474513826054245,
+        "sector_median_dividend_yield": 4.247451382605424,
         "dividend_yield_premium_pct": 5.44,
         "earnings_growth_pct": 42.66,
         "sector_median_earnings_growth_pct": 32.0,
@@ -12616,7 +13175,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:15.354Z",
+        "calculated_at": "2026-12-26T08:17:29.440Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -12630,7 +13189,7 @@
       "sector_valuation": {
         "sector_median_pe": 5.495,
         "pe_premium_pct": -16.83,
-        "sector_median_dividend_yield": 4.2474513826054245,
+        "sector_median_dividend_yield": 4.247451382605424,
         "dividend_yield_premium_pct": 5.44,
         "earnings_growth_gap_pp": 10.66
       },
@@ -12669,7 +13228,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -14159,7 +14718,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/OGDC/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/OGDC/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -14278,7 +14837,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 279.12,
+        "sma200": 310.7857,
+        "distance_from_sma200_pct": -10.19,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -10.94,
+        "maximum_drawdown_pct": -23.59,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 14.67,
+        "volatility_90d_pct": 16.89,
+        "volatility_category": "Low",
+        "technical_score": 47.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 12,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Watchlist",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "SNGP",
@@ -14345,7 +14947,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:46.109Z",
+        "calculated_at": "2026-12-26T08:17:57.760Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -14398,7 +15000,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -14752,7 +15354,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SNGP/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SNGP/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -14871,7 +15473,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 79.66,
+        "sma200": 97.4483,
+        "distance_from_sma200_pct": -18.25,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -14.97,
+        "maximum_drawdown_pct": -36.61,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 15.59,
+        "volatility_90d_pct": 22.4,
+        "volatility_category": "Moderate",
+        "technical_score": 39.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "MLCF",
@@ -14923,7 +15568,7 @@
         "positive_eps_years_4y": 4,
         "pe_sector_premium_pct": 30.01,
         "sector_median_pe": 9.93,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": null,
         "earnings_growth_pct": -50.43,
         "sector_median_earnings_growth_pct": 8.9,
@@ -14938,7 +15583,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:38.193Z",
+        "calculated_at": "2026-12-26T08:17:50.293Z",
         "price_timestamp": "2026-12-24T15:44:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -14952,7 +15597,7 @@
       "sector_valuation": {
         "sector_median_pe": 9.93,
         "pe_premium_pct": 30.01,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": null,
         "earnings_growth_gap_pp": -59.33
       },
@@ -14991,7 +15636,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -21236,7 +21881,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MLCF/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MLCF/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -21355,7 +22000,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "RESEARCH WATCHLIST"
+      "signal": "RESEARCH WATCHLIST",
+      "technical_risk": {
+        "current_price": 98.24,
+        "sma200": 93.723,
+        "distance_from_sma200_pct": 4.82,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": -5.61,
+        "maximum_drawdown_pct": -40.5,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 26.22,
+        "volatility_90d_pct": 30.94,
+        "volatility_category": "Moderate",
+        "technical_score": 63.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 13,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "NML",
@@ -21422,7 +22110,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:52.381Z",
+        "calculated_at": "2026-12-26T08:18:03.685Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -21475,7 +22163,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "textile-composite",
@@ -21897,7 +22585,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NML/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NML/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -22016,7 +22704,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 120.28,
+        "sma200": 139.4228,
+        "distance_from_sma200_pct": -13.73,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -8.98,
+        "maximum_drawdown_pct": -42.33,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 20.63,
+        "volatility_90d_pct": 27.09,
+        "volatility_category": "Moderate",
+        "technical_score": 44.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "LUCK",
@@ -22068,7 +22799,7 @@
         "positive_eps_years_4y": 4,
         "pe_sector_premium_pct": 20.85,
         "sector_median_pe": 9.93,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": -36.62,
         "earnings_growth_pct": 40.9,
         "sector_median_earnings_growth_pct": 7.95,
@@ -22083,7 +22814,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:22.059Z",
+        "calculated_at": "2026-12-26T08:17:35.412Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -22097,7 +22828,7 @@
       "sector_valuation": {
         "sector_median_pe": 9.93,
         "pe_premium_pct": 20.85,
-        "sector_median_dividend_yield": 1.96078431372549,
+        "sector_median_dividend_yield": 1.9607843137254894,
         "dividend_yield_premium_pct": -36.62,
         "earnings_growth_gap_pp": 32.95
       },
@@ -22136,7 +22867,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -22559,7 +23290,7 @@
         "history_count": 1234,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/LUCK/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/LUCK/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -22678,7 +23409,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "WEAK / NOT QUALIFIED"
+      "signal": "WEAK / NOT QUALIFIED",
+      "technical_risk": {
+        "current_price": 402.33,
+        "sma200": 423.1669,
+        "distance_from_sma200_pct": -4.92,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -7.8,
+        "maximum_drawdown_pct": -33.12,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 13.38,
+        "volatility_90d_pct": 21.83,
+        "volatility_category": "Moderate",
+        "technical_score": 57.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 25,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1234,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "SYS",
@@ -22745,7 +23519,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:31.594Z",
+        "calculated_at": "2026-12-26T08:17:44.341Z",
         "price_timestamp": "2026-12-24T15:48:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -22798,7 +23572,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -23010,7 +23784,7 @@
         "history_count": 1237,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SYS/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SYS/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -23129,7 +23903,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "WEAK / NOT QUALIFIED"
+      "signal": "WEAK / NOT QUALIFIED",
+      "technical_risk": {
+        "current_price": 114.04,
+        "sma200": 131.31,
+        "distance_from_sma200_pct": -13.15,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -1.94,
+        "maximum_drawdown_pct": -37.69,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 21.82,
+        "volatility_90d_pct": 25.73,
+        "volatility_category": "Moderate",
+        "technical_score": 51.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 15,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1237,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "NCPL",
@@ -23180,7 +23997,7 @@
         "eps_cagr_3y": null,
         "positive_eps_years_4y": 3,
         "pe_sector_premium_pct": -42.12,
-        "sector_median_pe": 10.280000000000001,
+        "sector_median_pe": 10.28,
         "sector_median_dividend_yield": 6.521545471811964,
         "dividend_yield_premium_pct": -42.93,
         "earnings_growth_pct": null,
@@ -23196,7 +24013,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:47:01.928Z",
+        "calculated_at": "2026-12-26T08:18:12.588Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -23208,7 +24025,7 @@
       },
       "source_status": "delayed",
       "sector_valuation": {
-        "sector_median_pe": 10.280000000000001,
+        "sector_median_pe": 10.28,
         "pe_premium_pct": -42.12,
         "sector_median_dividend_yield": 6.521545471811964,
         "dividend_yield_premium_pct": -42.93,
@@ -23249,7 +24066,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -23636,7 +24453,7 @@
         "history_count": 1238,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NCPL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NCPL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -23750,7 +24567,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 40.3,
+        "sma200": 58.0646,
+        "distance_from_sma200_pct": -30.59,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -23.63,
+        "maximum_drawdown_pct": -54.17,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 18.86,
+        "volatility_90d_pct": 37.36,
+        "volatility_category": "High",
+        "technical_score": 23.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 5,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 13,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1238,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "MARI",
@@ -23802,7 +24662,7 @@
         "positive_eps_years_4y": 4,
         "pe_sector_premium_pct": 57.6,
         "sector_median_pe": 5.495,
-        "sector_median_dividend_yield": 4.2474513826054245,
+        "sector_median_dividend_yield": 4.247451382605424,
         "dividend_yield_premium_pct": -5.44,
         "earnings_growth_pct": 33.68,
         "sector_median_earnings_growth_pct": 32.0,
@@ -23817,7 +24677,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:20.447Z",
+        "calculated_at": "2026-12-26T08:17:33.921Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -23831,7 +24691,7 @@
       "sector_valuation": {
         "sector_median_pe": 5.495,
         "pe_premium_pct": 57.6,
-        "sector_median_dividend_yield": 4.2474513826054245,
+        "sector_median_dividend_yield": 4.247451382605424,
         "dividend_yield_premium_pct": -5.44,
         "earnings_growth_gap_pp": 1.68
       },
@@ -23870,7 +24730,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -24319,7 +25179,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MARI/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MARI/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -24438,7 +25298,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "WEAK / NOT QUALIFIED"
+      "signal": "WEAK / NOT QUALIFIED",
+      "technical_risk": {
+        "current_price": 672.22,
+        "sma200": 658.1801,
+        "distance_from_sma200_pct": 2.13,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": -1.15,
+        "maximum_drawdown_pct": -26.33,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 22.58,
+        "volatility_90d_pct": 18.92,
+        "volatility_category": "Low",
+        "technical_score": 82.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 15,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 12,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "CNERGY",
@@ -24505,7 +25408,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:44.541Z",
+        "calculated_at": "2026-12-26T08:17:56.257Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -24558,7 +25461,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -24798,7 +25701,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/CNERGY/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/CNERGY/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -24912,7 +25815,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 10.33,
+        "sma200": 10.4039,
+        "distance_from_sma200_pct": -0.71,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -10.87,
+        "maximum_drawdown_pct": -33.18,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 25.33,
+        "volatility_90d_pct": 51.42,
+        "volatility_category": "High",
+        "technical_score": 43.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 25,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 8,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "ATRL",
@@ -24979,7 +25925,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:39.782Z",
+        "calculated_at": "2026-12-26T08:17:51.782Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -25032,7 +25978,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -27139,7 +28085,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ATRL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ATRL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -27258,7 +28204,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "WEAK / NOT QUALIFIED"
+      "signal": "WEAK / NOT QUALIFIED",
+      "technical_risk": {
+        "current_price": 826.0,
+        "sma200": 960.4433,
+        "distance_from_sma200_pct": -14.0,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -13.42,
+        "maximum_drawdown_pct": -33.59,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 11.59,
+        "volatility_90d_pct": 35.71,
+        "volatility_category": "High",
+        "technical_score": 35.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 3,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 13,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "PSO",
@@ -27325,7 +28314,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:33.229Z",
+        "calculated_at": "2026-12-26T08:17:45.836Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -27378,7 +28367,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -29006,7 +29995,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PSO/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PSO/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -29125,7 +30114,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 342.24,
+        "sma200": 356.1812,
+        "distance_from_sma200_pct": -3.91,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -7.06,
+        "maximum_drawdown_pct": -34.68,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 8.26,
+        "volatility_90d_pct": 18.87,
+        "volatility_category": "Low",
+        "technical_score": 60.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 25,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "NRL",
@@ -29192,7 +30224,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:57.268Z",
+        "calculated_at": "2026-12-26T08:18:08.148Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -29245,7 +30277,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -30976,7 +32008,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NRL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NRL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -31090,7 +32122,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "WEAK / NOT QUALIFIED"
+      "signal": "WEAK / NOT QUALIFIED",
+      "technical_risk": {
+        "current_price": 400.8,
+        "sma200": 439.1324,
+        "distance_from_sma200_pct": -8.73,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -9.5,
+        "maximum_drawdown_pct": -40.71,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 31.27,
+        "volatility_90d_pct": 52.33,
+        "volatility_category": "High",
+        "technical_score": 42.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 19,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 8,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "MTL",
@@ -31157,7 +32232,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:36.422Z",
+        "calculated_at": "2026-12-26T08:17:48.799Z",
         "price_timestamp": "2026-12-24T15:47:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -31210,7 +32285,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -31628,7 +32703,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MTL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MTL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -31747,7 +32822,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "MODERATE",
-      "signal": "WEAK / NOT QUALIFIED"
+      "signal": "WEAK / NOT QUALIFIED",
+      "technical_risk": {
+        "current_price": 295.9,
+        "sma200": 381.0515,
+        "distance_from_sma200_pct": -22.35,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -2.06,
+        "maximum_drawdown_pct": -55.49,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 9.07,
+        "volatility_90d_pct": 13.88,
+        "volatility_category": "Low",
+        "technical_score": 42.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 5,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 15,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 20,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "FFL",
@@ -31814,7 +32932,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:55.525Z",
+        "calculated_at": "2026-12-26T08:18:06.659Z",
         "price_timestamp": "2026-12-24T15:48:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -31867,7 +32985,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "food-personal-care-products",
@@ -32285,7 +33403,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -32399,7 +33517,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 14.06,
+        "sma200": 15.7665,
+        "distance_from_sma200_pct": -10.82,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -6.39,
+        "maximum_drawdown_pct": -44.76,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 24.61,
+        "volatility_90d_pct": 24.74,
+        "volatility_category": "Moderate",
+        "technical_score": 44.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 7,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "SEARL",
@@ -32466,7 +33627,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:50.811Z",
+        "calculated_at": "2026-12-26T08:18:02.202Z",
         "price_timestamp": "2026-12-24T15:49:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -32519,7 +33680,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "pharmaceuticals",
@@ -32937,7 +34098,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SEARL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SEARL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -33051,7 +34212,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 73.22,
+        "sma200": 85.3643,
+        "distance_from_sma200_pct": -14.23,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -7.93,
+        "maximum_drawdown_pct": -45.79,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 16.08,
+        "volatility_90d_pct": 23.19,
+        "volatility_category": "Moderate",
+        "technical_score": 39.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 12,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "PIBTL",
@@ -33118,7 +34322,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:47:00.378Z",
+        "calculated_at": "2026-12-26T08:18:11.107Z",
         "price_timestamp": "2026-12-24T15:45:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -33171,7 +34375,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "transport",
@@ -33414,7 +34618,7 @@
         "history_count": 1239,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PIBTL/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PIBTL/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -33528,7 +34732,50 @@
       },
       "peer_model": "Non-bank industrial/general",
       "data_confidence": "LIMITED",
-      "signal": "LIMITED DATA WATCH"
+      "signal": "LIMITED DATA WATCH",
+      "technical_risk": {
+        "current_price": 12.15,
+        "sma200": 15.3303,
+        "distance_from_sma200_pct": -20.75,
+        "trend_status": "Below 200 DMA",
+        "return_30_sessions_pct": -9.8,
+        "maximum_drawdown_pct": -46.75,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 21.61,
+        "volatility_90d_pct": 29.96,
+        "volatility_category": "Moderate",
+        "technical_score": 32.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 5,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 8,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 2,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Caution",
+        "observations": 1239,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     },
     {
       "symbol": "ENGROH",
@@ -33595,7 +34842,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-25T17:46:25.226Z",
+        "calculated_at": "2026-12-26T08:17:38.379Z",
         "price_timestamp": "2026-12-24T15:46:00+05:00",
         "price_session": "2026-12-24",
         "data_status": "delayed",
@@ -33648,7 +34895,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-25T17:46:12+00:00"
+        "checked_at": "2026-12-26T08:17:27+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "inv-banks-inv-cos-securities-cos",
@@ -33719,7 +34966,7 @@
         "history_count": 1222,
         "history_first_date": "2021-12-27",
         "history_last_date": "2026-12-24",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ENGROH/historical?start=2021-12-25&end=2026-12-25",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ENGROH/historical?start=2021-12-26&end=2026-12-26",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -33745,7 +34992,50 @@
       "metric_details": {},
       "peer_model": "Investment / holding company \u2014 specialist model required",
       "signal": "MANUAL REVIEW",
-      "ranking_block_reason": "Specialist investment / holding-company model required; not ranked with industrial-company ratios."
+      "ranking_block_reason": "Specialist investment / holding-company model required; not ranked with industrial-company ratios.",
+      "technical_risk": {
+        "current_price": 296.91,
+        "sma200": 274.2724,
+        "distance_from_sma200_pct": 8.25,
+        "trend_status": "Above 200 DMA",
+        "return_30_sessions_pct": 7.23,
+        "maximum_drawdown_pct": -20.73,
+        "maximum_drawdown_period": "1Y (252 sessions)",
+        "volatility_30d_pct": 26.6,
+        "volatility_90d_pct": 21.2,
+        "volatility_category": "Moderate",
+        "technical_score": 89.0,
+        "technical_score_available_weight": 100,
+        "technical_score_components": {
+          "200_dma_trend": {
+            "points": 35,
+            "max": 35
+          },
+          "30_session_momentum": {
+            "points": 25,
+            "max": 25
+          },
+          "maximum_drawdown": {
+            "points": 12,
+            "max": 20
+          },
+          "historical_volatility": {
+            "points": 17,
+            "max": 20
+          }
+        },
+        "entry_timing": "Favourable",
+        "observations": 1222,
+        "history_source": "psxdata public REST API",
+        "price_basis": "raw_close_unadjusted",
+        "corporate_action_adjusted": false,
+        "data_note": "Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison": {
+          "kse100": null,
+          "sector": null,
+          "status": "Unavailable: no reliable aligned free daily benchmark series."
+        }
+      }
     }
   ]
 }
