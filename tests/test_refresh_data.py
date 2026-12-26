@@ -560,5 +560,47 @@ FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,120,PKR,PKR,adm
         self.assertIn("roe", result["scoring_values"])
         self.assertNotIn("Pioneer Cement", " ".join(result["data_quality_warnings"]))
 
+
+    def test_technical_module_uses_sma200_and_exact_30_session_return(self):
+        import datetime
+        start=datetime.date(2025,1,1)
+        bars=[{"date":(start+datetime.timedelta(days=i)).isoformat(),"close":100+i,"adjusted_close":100+i}
+              for i in range(300)]
+        result=MOD.technical_risk_analysis(bars,current_price=399,fundamental_signal="HIGH QUALITY CANDIDATE")
+        self.assertAlmostEqual(result["sma200"],(200+399)/2,places=6)
+        self.assertAlmostEqual(result["return_30_sessions_pct"],((399/369)-1)*100,places=6)
+        self.assertEqual(result["trend_status"],"Above 200 DMA")
+
+    def test_technical_module_drawdown_and_volatility_and_missing_history(self):
+        import datetime
+        start=datetime.date(2025,1,1)
+        closes=[100+i*0.5 for i in range(260)]
+        closes[-30:]=[closes[-31]-i*2 for i in range(30)]
+        bars=[{"date":(start+datetime.timedelta(days=i)).isoformat(),"close":v,"adjusted_close":v}
+              for i,v in enumerate(closes)]
+        result=MOD.technical_risk_analysis(bars)
+        self.assertIsNotNone(result["maximum_drawdown_pct"])
+        self.assertIsNotNone(result["volatility_30d_pct"])
+        self.assertIsNotNone(result["volatility_90d_pct"])
+        self.assertTrue(result["corporate_action_adjusted"])
+        short=MOD.technical_risk_analysis(bars[:25])
+        self.assertIsNone(short["sma200"])
+        self.assertIsNone(short["return_30_sessions_pct"])
+        self.assertIsNone(short["volatility_30d_pct"])
+        self.assertIsNone(short["technical_score"])
+
+    def test_technical_module_flags_raw_price_basis_and_separate_score(self):
+        import datetime
+        start=datetime.date(2025,1,1)
+        bars=[{"date":(start+datetime.timedelta(days=i)).isoformat(),"close":100+i*0.2,"adjusted_close":None}
+              for i in range(300)]
+        result=MOD.technical_risk_analysis(bars,fundamental_signal="HIGH QUALITY CANDIDATE")
+        self.assertEqual(result["price_basis"],"raw_close_unadjusted")
+        self.assertFalse(result["corporate_action_adjusted"])
+        self.assertGreaterEqual(result["technical_score"],0)
+        self.assertLessEqual(result["technical_score"],100)
+        self.assertIn(result["entry_timing"],("Favourable","Watchlist","Caution","Overheated"))
+
+
 if __name__ == "__main__":
     unittest.main()
