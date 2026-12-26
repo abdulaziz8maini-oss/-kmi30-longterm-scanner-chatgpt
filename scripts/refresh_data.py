@@ -296,7 +296,7 @@ def technical_risk_analysis(bars, current_price=None, fundamental_signal=None):
         points=20 if selected_vol<20 else 17 if selected_vol<30 else 13 if selected_vol<40 else 8 if selected_vol<55 else 4 if selected_vol<70 else 0
         add("historical_volatility",points,20)
     available=sum(x["max"] for x in components.values())
-    score=round(sum(x["points"] for x in components.values())/available*100,1) if available else None
+    score=round(sum(x["points"] for x in components.values())/available*100,1) if available>=45 else None
     above=distance is not None and distance>=0
     overheated=distance is not None and return30 is not None and distance>20 and return30>20
     weak_risk=(mdd is not None and mdd<=-30) or vol_category=="Very High"
