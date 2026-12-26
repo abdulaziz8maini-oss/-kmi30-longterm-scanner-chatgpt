@@ -106,3 +106,33 @@ Sector-specific metrics are display-only unless explicitly included in the core 
 
 This is an independent research utility, not affiliated with PSX or any listed company. Data may be delayed, incomplete, revised or subject to third-party terms. It is not personalized investment advice.
 \n\n## Free PSX daily market-history integration\n\nThe refresh job now calls the public psxdata REST API (no API key) for up to five years of daily OHLCV history for each current KMI-30 company, in addition to its KMI-30 constituents and screener cross-check. The API documents a 60-requests/minute limit; the job makes one history request per company with a delay between requests. It records history availability, observation count, first/last dates and source URL. The scanner uses the returned history for long-term price context when at least 30 observations are returned. Full raw OHLCV bars are retained in the snapshot only when the GitHub repository is private; for a public repository, the raw bars are discarded after calculating context metrics so the full history is not republished in the public JSON. These are **raw, unadjusted** prices: returns and drawdowns can be distorted by dividends, bonus issues and splits, so they are context only and do not affect the fundamental quality score. The psxdata API is an independent open-source wrapper over PSX public data, not an official PSX API; it is not an independent source of the underlying exchange data.\n\nThe psxdata `/stocks/{symbol}/fundamentals` endpoint provides filing links, not normalized historical statement line items. The free integration therefore does not pretend to have obtained full financial statements from that endpoint. Existing source-linked PSX filing facts remain the only secondary inputs allowed to fill missing scoring metrics. Capital Stake and pyPSX authenticated APIs are not enabled because no credentials were supplied.\n\n**Personal-use/privacy note:** this repository currently serves a GitHub Pages dashboard and commits `data/market.json`; if the repository or Pages site is public, its snapshot and any stored market history are publicly viewable even if the owner uses it personally. For genuinely private use, make the repository private and disable public Pages or move the snapshot to a private/local workflow. Personal use does not automatically override source-provider terms or PSX data-use restrictions.
+
+## Technical & risk analysis module
+
+This module is separate from fundamental quality and Shariah screening. It does not alter the long-term fundamental ranking.
+
+### Indicators
+- **200 DMA:** simple arithmetic mean of the latest 200 daily closing prices. The displayed distance uses the latest available share price. Fewer than 200 valid closes means the value is unavailable.
+- **30-session return:** latest price / price 30 trading sessions earlier − 1. Requires 31 valid price observations.
+- **Maximum drawdown:** peak-to-trough decline over the latest 252 observations when available. If fewer observations exist, the dashboard labels the shorter available-history window rather than calling it a full year.
+- **Historical volatility:** sample standard deviation of daily percentage returns, annualised by √252, for the latest 30 and 90 sessions. Requires 31 / 91 price observations.
+- **Volatility bands:** Low <20%; Moderate 20–35%; High 35–55%; Very High ≥55%.
+
+### Technical score (100 points)
+- 200 DMA trend: 35 points. Above the average receives more points; below the average is penalised gradually, not automatically disqualified. A very extended price above the average receives fewer points to avoid rewarding an over-stretched trend.
+- 30-session momentum: 25 points. Best points go to positive but moderate returns (0–10%); very strong returns above 20% are capped lower to avoid chasing overbought moves. Negative momentum is penalised progressively.
+- Maximum drawdown: 20 points. Smaller peak-to-trough losses receive more points; drawdowns worse than 45% receive only 2 points.
+- Volatility: 20 points. Lower annualised volatility receives more points; above 70% receives zero.
+- When an indicator is unavailable, its component is excluded and the remaining available component weights are normalised to a 100-point scale. The dashboard displays the available weight beside the score.
+
+### Entry timing labels
+- **Favourable:** above 200 DMA, positive but not excessive 30-session momentum, drawdown better than −30%, and low/moderate volatility.
+- **Watchlist:** fundamental quality is already marked as a candidate/watchlist, but price is below 200 DMA or recent momentum is negative, without the severe-risk conditions.
+- **Caution:** severe drawdown, very high volatility, or materially weak price trend/momentum.
+- **Overheated:** more than 20% above 200 DMA and more than 20% positive over 30 sessions.
+- **Insufficient history:** no usable technical score can be calculated.
+
+These are research classifications, not buy/sell signals. A technical score never offsets weak earnings, excessive debt, weak cash flow, expensive valuation, or an unverified Shariah status.
+
+### Data limitations and benchmark comparison
+The existing free psxdata integration supplies five-year daily OHLCV history for the KMI-30 universe, but its current price-history endpoint returns raw unadjusted closes. The module uses a complete adjusted-close series from the PSX Lens research package when one is available; otherwise it explicitly marks the raw-price basis. Corporate actions may therefore distort raw-price returns, drawdown and volatility. No synthetic adjusted prices are generated. KSE-100 and sector-relative comparisons are left unavailable until reliable, aligned daily benchmark histories can be sourced without paid APIs. The automated refresh continues through the existing GitHub Actions workflow and has no minimum company-coverage gate.
