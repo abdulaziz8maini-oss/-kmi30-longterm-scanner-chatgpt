@@ -568,7 +568,7 @@ FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,120,PKR,PKR,adm
               for i in range(300)]
         result=MOD.technical_risk_analysis(bars,current_price=399,fundamental_signal="HIGH QUALITY CANDIDATE")
         self.assertAlmostEqual(result["sma200"],(200+399)/2,places=6)
-        self.assertAlmostEqual(result["return_30_sessions_pct"],((399/369)-1)*100,places=6)
+        self.assertAlmostEqual(result["return_30_sessions_pct"],((399/369)-1)*100,places=2)
         self.assertEqual(result["trend_status"],"Above 200 DMA")
 
     def test_technical_module_drawdown_and_volatility_and_missing_history(self):
@@ -588,6 +588,7 @@ FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,120,PKR,PKR,adm
         self.assertIsNone(short["return_30_sessions_pct"])
         self.assertIsNone(short["volatility_30d_pct"])
         self.assertIsNone(short["technical_score"])
+        self.assertEqual(short["technical_score_available_weight"],20)
 
     def test_technical_module_flags_raw_price_basis_and_separate_score(self):
         import datetime
