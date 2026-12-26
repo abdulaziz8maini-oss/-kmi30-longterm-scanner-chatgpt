@@ -244,6 +244,86 @@ def trend_from_bars(bars):
             "history_basis":"adjusted_close" if adjusted_complete else "raw close; not adjusted for dividends, bonuses or splits"}
     return result
 
+
+def technical_risk_analysis(bars, current_price=None, fundamental_signal=None):
+    """Separate technical/risk module; adjusted prices only when a complete series is supplied."""
+    by_date={}
+    for bar in bars or []:
+        close=num(pick(bar,"close","price")); adjusted=num(pick(bar,"adjusted_close","adj_close"))
+        date=str(pick(bar,"date","trade_date","session_date","timestamp") or "")[:10]
+        if re.match(r"^20\d{2}-\d{2}-\d{2}$",date) and close is not None and close>0:
+            by_date[date]={"date":date,"close":close,"adjusted_close":adjusted}
+    rows=[by_date[k] for k in sorted(by_date)]; closes=[x["close"] for x in rows]
+    adjusted_complete=bool(rows) and all(x["adjusted_close"] is not None and x["adjusted_close"]>0 for x in rows)
+    performance=[x["adjusted_close"] for x in rows] if adjusted_complete else closes[:]
+    basis="adjusted_close" if adjusted_complete else ("raw_close_unadjusted" if rows else "unavailable")
+    latest=num(current_price) or (closes[-1] if closes else None)
+    sma200=sum(closes[-200:])/200 if len(closes)>=200 else None
+    distance=((latest/sma200)-1)*100 if latest is not None and sma200 else None
+    return30=((performance[-1]/performance[-31])-1)*100 if len(performance)>=31 and performance[-31]>0 else None
+    def max_drawdown(values):
+        if len(values)<2:return None
+        peak=values[0];worst=0.0
+        for value in values:
+            peak=max(peak,value)
+            if peak>0:worst=min(worst,(value/peak-1)*100)
+        return round(worst,2)
+    mdd_window=performance[-252:] if len(performance)>=252 else performance
+    mdd=max_drawdown(mdd_window)
+    def annualized_vol(values,sessions):
+        if len(values)<sessions+1:return None
+        returns=[values[i]/values[i-1]-1 for i in range(len(values)-sessions,len(values)) if values[i-1]>0]
+        if len(returns)!=sessions:return None
+        mean=sum(returns)/len(returns)
+        variance=sum((x-mean)**2 for x in returns)/(len(returns)-1)
+        return variance**0.5*(252**0.5)*100
+    vol30=annualized_vol(performance,30); vol90=annualized_vol(performance,90)
+    selected_vol=vol90 if vol90 is not None else vol30
+    vol_category=("Low" if selected_vol<20 else "Moderate" if selected_vol<35 else "High" if selected_vol<55 else "Very High") if selected_vol is not None else None
+    components={}
+    def add(name,points,maximum):
+        if points is not None:components[name]={"points":round(points,2),"max":maximum}
+    if distance is not None:
+        points=(35 if distance<=15 else 28 if distance<=25 else 20) if distance>=0 else (25 if distance>=-5 else 19 if distance>=-10 else 12 if distance>=-20 else 5)
+        add("200_dma_trend",points,35)
+    if return30 is not None:
+        points=25 if 0<=return30<=10 else 22 if 10<return30<=15 else 18 if 15<return30<=20 else 12 if return30>20 else 15 if return30>=-5 else 8 if return30>=-10 else 3
+        add("30_session_momentum",points,25)
+    if mdd is not None:
+        magnitude=abs(mdd); points=20 if magnitude<=10 else 16 if magnitude<=20 else 12 if magnitude<=30 else 7 if magnitude<=45 else 2
+        add("maximum_drawdown",points,20)
+    if selected_vol is not None:
+        points=20 if selected_vol<20 else 17 if selected_vol<30 else 13 if selected_vol<40 else 8 if selected_vol<55 else 4 if selected_vol<70 else 0
+        add("historical_volatility",points,20)
+    available=sum(x["max"] for x in components.values())
+    score=round(sum(x["points"] for x in components.values())/available*100,1) if available else None
+    above=distance is not None and distance>=0
+    overheated=distance is not None and return30 is not None and distance>20 and return30>20
+    weak_risk=(mdd is not None and mdd<=-30) or vol_category=="Very High"
+    if overheated:timing="Overheated"
+    elif weak_risk or (distance is not None and distance<-15 and return30 is not None and return30<-10):timing="Caution"
+    elif fundamental_signal in ("HIGH QUALITY CANDIDATE","RESEARCH WATCHLIST") and (not above or (return30 is not None and return30<0)) and not weak_risk:timing="Watchlist"
+    elif above and return30 is not None and 0<=return30<=15 and mdd is not None and mdd>-30 and vol_category in ("Low","Moderate"):timing="Favourable"
+    else:timing="Caution" if score is not None else "Insufficient history"
+    return {
+        "current_price":round(latest,4) if latest is not None else None,
+        "sma200":round(sma200,4) if sma200 is not None else None,
+        "distance_from_sma200_pct":round(distance,2) if distance is not None else None,
+        "trend_status":"Above 200 DMA" if above else "Below 200 DMA" if distance is not None else None,
+        "return_30_sessions_pct":round(return30,2) if return30 is not None else None,
+        "maximum_drawdown_pct":mdd,
+        "maximum_drawdown_period":"1Y (252 sessions)" if len(performance)>=252 else f"Available history ({len(performance)} sessions)" if len(performance)>=2 else None,
+        "volatility_30d_pct":round(vol30,2) if vol30 is not None else None,
+        "volatility_90d_pct":round(vol90,2) if vol90 is not None else None,
+        "volatility_category":vol_category,"technical_score":score,
+        "technical_score_available_weight":available,"technical_score_components":components,
+        "entry_timing":timing,"observations":len(rows),"history_source":None,
+        "price_basis":basis,"corporate_action_adjusted":adjusted_complete,
+        "data_note":"Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
+        "benchmark_comparison":{"kse100":None,"sector":None,"status":"Unavailable: no reliable aligned free daily benchmark series."}
+    }
+
+
 def cagr(series):
     # Do not skip loss-making years: doing so would manufacture a misleading CAGR.
     vals=[num(x) for x in series if num(x) is not None]
@@ -1312,7 +1392,7 @@ def main():
         current_price=num(deep_find(quote,("price","current_price","close","last_price"))) or num(deep_find(profile,("price","current_price","close","last_price")))
         market_cap=num(deep_find(profile,("market_cap","market_capitalization","market_cap_rs"))) or num(deep_find(research,("market_cap","market_capitalization","market_cap_rs")))
         company_name=deep_find(profile,("name","company_name","company")) or deep_find(research,("name","company_name")) or name
-        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
+        row={"symbol":sym,"name":str(company_name),"sector":sector,"price":current_price,"market_cap":market_cap,"fundamentals":fundamentals,"_research_price_bars":price_bars(research) if research else [],"source_records":{"research_package":bool(research),"profile":bool(profile_data) if research else bool(profile),"financials":bool(financials),"dividends":bool(dividends),"quote":bool(quote),"screener":bool(screen)}}
         freshness=find_section(research,("freshness","data_freshness")) if research else None
         if freshness:row["data_freshness"]=freshness
         status=deep_find(research,("data_status","quote_status")) if research else None
@@ -1410,6 +1490,12 @@ def main():
         row["official_kmi30_member_2026_12_09"]=sym in OFFICIAL_KMI30_SYMBOLS
         row["pypsx_financials"]=pypsx_data.get("companies",{}).get(sym,{"status":"not_configured","record_count":0,"data":None})
         score(row)
+        research_bars=row.pop("_research_price_bars",[])
+        adjusted_research=(len(research_bars)>=252 and all(num(pick(b,"adjusted_close","adj_close")) is not None and num(pick(b,"adjusted_close","adj_close"))>0 for b in research_bars))
+        technical_bars=research_bars if adjusted_research else (psx_history if len(psx_history)>=2 else research_bars)
+        technical=technical_risk_analysis(technical_bars,current_price=row.get("price"),fundamental_signal=row.get("signal"))
+        technical["history_source"]="PSX Lens adjusted research bars" if adjusted_research else ("psxdata public REST API" if len(psx_history)>=2 else "PSX Lens research package" if research_bars else None)
+        row["technical_risk"]=technical
         status_text=str(row.get("source_status","")).lower()
         if any(flag in status_text for flag in ("stale","unverified","rejected","invalid")):
             row.update(score=None,ranking_eligible=False,signal="MANUAL REVIEW")
