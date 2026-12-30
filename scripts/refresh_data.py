@@ -319,6 +319,7 @@ def technical_risk_analysis(bars, current_price=None, fundamental_signal=None):
         "technical_score_available_weight":available,"technical_score_components":components,
         "entry_timing":timing,"observations":len(rows),"history_source":None,
         "price_basis":basis,"corporate_action_adjusted":adjusted_complete,
+        "timing_warning":("Adjusted-close series used for return, drawdown and volatility calculations." if adjusted_complete else "RAW / UNADJUSTED prices — interpret technical signals cautiously; dividends, bonus issues and splits may distort momentum, drawdown and volatility."),
         "data_note":"Adjusted prices are used only when a complete adjusted-close series exists; raw prices can be distorted by corporate actions.",
         "benchmark_comparison":{"kse100":None,"sector":None,"status":"Unavailable: no reliable aligned free daily benchmark series."}
     }
