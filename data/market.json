@@ -5,7 +5,7 @@
       "base_url": "https://psxdata-api.fastapicloud.dev",
       "docs": "https://docs.psxdata.org/rest-api",
       "status": "available",
-      "retrieved_at": "2026-12-30T15:06:37+00:00",
+      "retrieved_at": "2026-12-30T18:30:56+00:00",
       "kmi30_count": 30,
       "screener_count": 763,
       "report_link_companies": 0,
@@ -18,7 +18,7 @@
     "superx": {
       "source": "SuperX",
       "status": "blocked",
-      "retrieved_at": "2026-12-30T15:06:04+00:00",
+      "retrieved_at": "2026-12-30T18:30:20+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -32,17 +32,17 @@
       "source": "Open Doors for All",
       "url": "https://opendoors.pk/company-profiles/",
       "status": "available",
-      "retrieved_at": "2026-12-30T15:06:02+00:00",
-      "available_companies": 27,
+      "retrieved_at": "2026-12-30T18:30:18+00:00",
+      "available_companies": 26,
       "company_count": 30,
-      "record_count": 252,
+      "record_count": 242,
       "error": null
     },
     "pypsx": {
       "source": "pyPSX Trading API",
       "docs": "https://docs.pypsx.com/data-coverage/",
       "status": "requires_credentials",
-      "retrieved_at": "2026-12-30T15:06:37+00:00",
+      "retrieved_at": "2026-12-30T18:30:56+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -54,7 +54,7 @@
     "facts_url": "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv",
     "license_note": "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights",
     "status": "available",
-    "retrieved_at": "2026-12-30T15:04:27+00:00",
+    "retrieved_at": "2026-12-30T18:28:14+00:00",
     "available_companies": 12,
     "company_count": 30,
     "record_count": 752,
@@ -300,7 +300,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-30T15:03:40+00:00",
+  "updated_at": "2026-12-30T18:27:28+00:00",
   "market_date": "2026-12-30",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
@@ -393,7 +393,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.704Z",
+        "calculated_at": "2026-12-30T18:27:55.083Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -446,7 +446,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -1108,7 +1108,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:55.787Z",
+        "calculated_at": "2026-12-30T18:27:59.507Z",
         "price_timestamp": "2026-12-30T15:40:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -1161,7 +1161,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -1823,7 +1823,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:01.759Z",
+        "calculated_at": "2026-12-30T18:28:05.391Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -1876,7 +1876,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -2192,7 +2192,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:28.707Z",
+        "calculated_at": "2026-12-30T18:27:32.940Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -2245,7 +2245,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -3687,7 +3687,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:43.818Z",
+        "calculated_at": "2026-12-30T18:27:47.723Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -3740,7 +3740,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -4407,7 +4407,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:06.214Z",
+        "calculated_at": "2026-12-30T18:28:09.844Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -4460,7 +4460,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cable-electrical-goods",
@@ -5122,7 +5122,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:57.304Z",
+        "calculated_at": "2026-12-30T18:28:00.978Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -5175,7 +5175,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -7345,7 +7345,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.752Z",
+        "calculated_at": "2026-12-30T18:27:43.293Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -7398,7 +7398,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -9741,7 +9741,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:33.297Z",
+        "calculated_at": "2026-12-30T18:27:37.407Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -9794,7 +9794,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -10507,7 +10507,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:36.321Z",
+        "calculated_at": "2026-12-30T18:27:40.345Z",
         "price_timestamp": "2026-12-30T15:47:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -10560,7 +10560,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -11226,7 +11226,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:49.840Z",
+        "calculated_at": "2026-12-30T18:27:53.617Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -11279,7 +11279,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -12074,7 +12074,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.635Z",
+        "calculated_at": "2026-12-30T18:27:31.470Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -12127,7 +12127,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "commercial-banks",
@@ -12791,7 +12791,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:37.826Z",
+        "calculated_at": "2026-12-30T18:27:41.813Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -12844,7 +12844,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -13370,7 +13370,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.653Z",
+        "calculated_at": "2026-12-30T18:27:29.985Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -13423,7 +13423,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -15156,7 +15156,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:54.282Z",
+        "calculated_at": "2026-12-30T18:27:58.021Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -15209,7 +15209,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -15807,7 +15807,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:46.844Z",
+        "calculated_at": "2026-12-30T18:27:50.669Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -15860,7 +15860,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -22345,7 +22345,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.700Z",
+        "calculated_at": "2026-12-30T18:28:02.454Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -22398,7 +22398,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "textile-composite",
@@ -22443,358 +22443,7 @@
         "status": "no_verified_facts",
         "data_quality_warnings": []
       },
-      "open_doors_financials": [
-        {
-          "fiscal_year": 2018,
-          "period_end": "2018-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "75713.14",
-            "assets": "102736.03",
-            "sales": "53729.12",
-            "interest ex": "993.82",
-            "ebt": "4957.13",
-            "net income": "4097.13",
-            "eps": "11.65",
-            "dividend": "47.5"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 75713.14,
-            "assets": 102736.03,
-            "sales": 53729.12,
-            "interest_ex": 993.82,
-            "ebt": 4957.13,
-            "net_income": 4097.13,
-            "eps": 11.65,
-            "dividend": 47.5
-          }
-        },
-        {
-          "fiscal_year": 2017,
-          "period_end": "2017-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "88762.8",
-            "assets": "118725.91",
-            "sales": "49247.66",
-            "interest ex": "915.07",
-            "ebt": "5020.34",
-            "net income": "4262.34",
-            "eps": "12.12",
-            "dividend": "50"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 88762.8,
-            "assets": 118725.91,
-            "sales": 49247.66,
-            "interest_ex": 915.07,
-            "ebt": 5020.34,
-            "net_income": 4262.34,
-            "eps": 12.12,
-            "dividend": 50.0
-          }
-        },
-        {
-          "fiscal_year": 2016,
-          "period_end": "2076-07-01",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "82155.16",
-            "assets": "106599.22",
-            "sales": "47999.18",
-            "interest ex": "1046.22",
-            "ebt": "5725.04",
-            "net income": "4923.04",
-            "eps": "14",
-            "dividend": "50"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 82155.16,
-            "assets": 106599.22,
-            "sales": 47999.18,
-            "interest_ex": 1046.22,
-            "ebt": 5725.04,
-            "net_income": 4923.04,
-            "eps": 14.0,
-            "dividend": 50.0
-          }
-        },
-        {
-          "fiscal_year": 2015,
-          "period_end": "2015-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "76142.82",
-            "assets": "101140",
-            "sales": "51177.58",
-            "interest ex": "1744.77",
-            "ebt": "4389.92",
-            "net income": "3911.92",
-            "eps": "11.13",
-            "dividend": "45"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 76142.82,
-            "assets": 101140.0,
-            "sales": 51177.58,
-            "interest_ex": 1744.77,
-            "ebt": 4389.92,
-            "net_income": 3911.92,
-            "eps": 11.13,
-            "dividend": 45.0
-          }
-        },
-        {
-          "fiscal_year": 2014,
-          "period_end": "2014-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "68589.18",
-            "assets": "97048.58",
-            "sales": "54444.09",
-            "interest ex": "1609.88",
-            "ebt": "5975.55",
-            "net income": "5512.55",
-            "eps": "15.68",
-            "dividend": "40"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 68589.18,
-            "assets": 97048.58,
-            "sales": 54444.09,
-            "interest_ex": 1609.88,
-            "ebt": 5975.55,
-            "net_income": 5512.55,
-            "eps": 15.68,
-            "dividend": 40.0
-          }
-        },
-        {
-          "fiscal_year": 2013,
-          "period_end": "2013-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "58917.04",
-            "assets": "80634.59",
-            "sales": "52426.03",
-            "interest ex": "1617.58",
-            "ebt": "6356.85",
-            "net income": "5846.85",
-            "eps": "16.63",
-            "dividend": "40"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 58917.04,
-            "assets": 80634.59,
-            "sales": 52426.03,
-            "interest_ex": 1617.58,
-            "ebt": 6356.85,
-            "net_income": 5846.85,
-            "eps": 16.63,
-            "dividend": 40.0
-          }
-        },
-        {
-          "fiscal_year": 2012,
-          "period_end": "2012-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "37762.75",
-            "assets": "56626.38",
-            "sales": "44924.1",
-            "interest ex": "1760.54",
-            "ebt": "4081.57",
-            "net income": "3528.57",
-            "eps": "10.04",
-            "dividend": "35"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 37762.75,
-            "assets": 56626.38,
-            "sales": 44924.1,
-            "interest_ex": 1760.54,
-            "ebt": 4081.57,
-            "net_income": 3528.57,
-            "eps": 10.04,
-            "dividend": 35.0
-          }
-        },
-        {
-          "fiscal_year": 2011,
-          "period_end": "2011-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "35393.96",
-            "assets": "54088.9",
-            "sales": "48565.14",
-            "interest ex": "1601.05",
-            "ebt": "5411.91",
-            "net income": "4843.91",
-            "eps": "13.78",
-            "dividend": "33"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 35393.96,
-            "assets": 54088.9,
-            "sales": 48565.14,
-            "interest_ex": 1601.05,
-            "ebt": 5411.91,
-            "net_income": 4843.91,
-            "eps": 13.78,
-            "dividend": 33.0
-          }
-        },
-        {
-          "fiscal_year": 2010,
-          "period_end": "2010-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "3516",
-            "face value": "10",
-            "shares": "351.6",
-            "equity": "31376.31",
-            "assets": "46182.31",
-            "sales": "31535.65",
-            "interest ex": "1126.92",
-            "ebt": "3286.07",
-            "net income": "2915.46",
-            "eps": "8.29",
-            "dividend": "25"
-          },
-          "values": {
-            "share_capital": 3516.0,
-            "face_value": 10.0,
-            "shares": 351.6,
-            "equity": 31376.31,
-            "assets": 46182.31,
-            "sales": 31535.65,
-            "interest_ex": 1126.92,
-            "ebt": 3286.07,
-            "net_income": 2915.46,
-            "eps": 8.29,
-            "dividend": 25.0
-          }
-        },
-        {
-          "fiscal_year": 2009,
-          "period_end": "2009-06-30",
-          "basis": "not stated by source",
-          "unit": "source unit not stated on page",
-          "source": "Open Doors for All \u2014 public Key Financials",
-          "source_url": "https://opendoors.pk/company-profiles/?c=Nishat+Mills+Limited-+OpenDoors.Pk&symbol=NML",
-          "status": "source-published; not independently reconciled",
-          "raw": {
-            "share capital": "2424.83",
-            "face value": "10",
-            "shares": "242.48",
-            "equity": "19330.77",
-            "assets": "31512.69",
-            "sales": "23870.38",
-            "interest ex": "1446.8",
-            "ebt": "1561.5",
-            "net income": "1268",
-            "eps": "5.23",
-            "dividend": "20"
-          },
-          "values": {
-            "share_capital": 2424.83,
-            "face_value": 10.0,
-            "shares": 242.48,
-            "equity": 19330.77,
-            "assets": 31512.69,
-            "sales": 23870.38,
-            "interest_ex": 1446.8,
-            "ebt": 1561.5,
-            "net_income": 1268.0,
-            "eps": 5.23,
-            "dividend": 20.0
-          }
-        }
-      ],
+      "open_doors_financials": [],
       "superx_financials": {
         "status": "skipped_source_unavailable",
         "source": "SuperX",
@@ -23064,7 +22713,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.783Z",
+        "calculated_at": "2026-12-30T18:27:44.762Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -23117,7 +22766,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -23573,7 +23222,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:09.177Z",
+        "calculated_at": "2026-12-30T18:28:12.798Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -23626,7 +23275,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -24252,7 +23901,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.702Z",
+        "calculated_at": "2026-12-30T18:27:35.926Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -24305,7 +23954,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -24972,7 +24621,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:30.247Z",
+        "calculated_at": "2026-12-30T18:27:34.423Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -25025,7 +24674,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -25718,7 +25367,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:42.327Z",
+        "calculated_at": "2026-12-30T18:27:46.229Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -25771,7 +25420,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -27643,7 +27292,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:48.331Z",
+        "calculated_at": "2026-12-30T18:27:52.134Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -27696,7 +27345,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -30047,7 +29696,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:45.339Z",
+        "calculated_at": "2026-12-30T18:27:49.200Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -30100,7 +29749,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -30762,7 +30411,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T14:29:29.717Z",
+        "calculated_at": "2026-12-30T18:27:56.553Z",
         "price_timestamp": "2026-12-30T15:49:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -30815,7 +30464,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -31294,7 +30943,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:03.243Z",
+        "calculated_at": "2026-12-30T18:28:06.861Z",
         "price_timestamp": "2026-12-30T15:48:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -31347,7 +30996,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "food-personal-care-products",
@@ -32004,7 +31653,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:04.729Z",
+        "calculated_at": "2026-12-30T18:28:08.328Z",
         "price_timestamp": "2026-12-30T15:47:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -32057,7 +31706,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -34026,7 +33675,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:00.268Z",
+        "calculated_at": "2026-12-30T18:28:03.924Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -34079,7 +33728,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "pharmaceuticals",
@@ -34736,7 +34385,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:01:07.695Z",
+        "calculated_at": "2026-12-30T18:28:11.310Z",
         "price_timestamp": "2026-12-30T15:41:18.298+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -34789,7 +34438,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "transport",
@@ -35271,7 +34920,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2026-12-30T15:00:34.804Z",
+        "calculated_at": "2026-12-30T18:27:38.878Z",
         "price_timestamp": "2026-12-30T15:47:00+05:00",
         "price_session": "2026-12-30",
         "data_status": "delayed",
@@ -35324,7 +34973,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2026-12-30T15:03:40+00:00"
+        "checked_at": "2026-12-30T18:27:28+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "inv-banks-inv-cos-securities-cos",
