@@ -149,11 +149,25 @@ FFC,Fertilizer,income_statement,revenue,Net sales,2025-12-31,annual,2025,standal
             "net_margin": 15.0, "revenue_cagr_3y": 15.0,
             "eps_cagr_3y": 15.0, "positive_eps_years_4y": 4,
             "debt_to_equity": 0.2, "interest_coverage": 5.0,
-            "current_ratio": 1.5
+            "current_ratio": 1.5, "fcf_positive_years_5y": 4, "pe": 10.0
         }}
         MOD.score(row)
         self.assertGreaterEqual(row["coverage_pct"], 40)
         self.assertNotEqual(row["signal"], "LIMITED DATA WATCH")
+
+    def test_high_score_with_missing_core_financial_groups_stays_limited_watch(self):
+        row = {"sector": "FERTILIZER", "fundamentals": {
+            "net_margin": 15.0, "revenue_cagr_3y": 15.0,
+            "eps_cagr_3y": 15.0, "positive_eps_years_4y": 4,
+            "debt_to_equity": 0.2, "interest_coverage": 5.0,
+            "current_ratio": 1.5, "pe": 10.0
+        }}
+        MOD.score(row)
+        self.assertGreaterEqual(row["coverage_pct"], 40)
+        self.assertFalse(row["core_evidence_complete"])
+        self.assertIn("cash_flow", row["core_evidence_gaps"])
+        self.assertEqual(row["signal"], "LIMITED DATA WATCH")
+        self.assertEqual(row["data_confidence"], "LIMITED")
 
     def test_provider_ema200_is_used_when_available(self):
         research = {"technicals": {"moving_averages": {"ema": [

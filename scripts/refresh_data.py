@@ -439,7 +439,7 @@ def sector_model(sector):
 def score(row):
     f=row["fundamentals"]; model=sector_model(row.get("sector"))
     if model=="investment_company":
-        row.update(score=None,raw_score=None,available_weight=None,coverage_pct=None,ranking_eligible=False,score_breakdown={},metric_details={},peer_model="Investment / holding company — specialist model required")
+        row.update(score=None,raw_score=None,available_weight=None,coverage_pct=None,ranking_eligible=False,score_breakdown={},metric_details={},group_coverage={},core_evidence_gaps=["specialist model"],core_evidence_complete=False,peer_model="Investment / holding company — specialist model required")
         row["signal"]="MANUAL REVIEW"
         row["ranking_block_reason"]="Specialist investment / holding-company model required; not ranked with industrial-company ratios."
         return
@@ -492,15 +492,27 @@ def score(row):
         breakdown[group]=round(g,1)
     coverage=round(available,1)
     quality_score=round((earned/available)*100,1) if available>0 else None
-    row.update(score=quality_score,raw_score=round(earned,1),available_weight=coverage,coverage_pct=coverage,ranking_eligible=quality_score is not None,score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general")
-    row["data_confidence"]="STRONG" if coverage>=70 else ("MODERATE" if coverage>=40 else ("LIMITED" if coverage>0 else "NO SCORED METRICS"))
+    # A high normalized score is not enough: key financial dimensions must
+    # each have at least 25% of their model weight represented by actual data.
+    core_groups=(["profitability","growth","balance_sheet_asset_quality","efficiency_and_deposits","valuation"]
+                 if bank else ["profitability","growth","balance_sheet","cash_flow","valuation"])
+    group_coverage={}
+    for group,items in specs.items():
+        group_max=sum(weight for weight,_ in items.values())
+        group_available=sum(details[key]["max"] for key in items if details[key]["available"])
+        group_coverage[group]=round(group_available/group_max*100,1) if group_max else 0.0
+    evidence_gaps=[group for group in core_groups if group_coverage.get(group,0)<25]
+    core_evidence_complete=not evidence_gaps
+    row.update(score=quality_score,raw_score=round(earned,1),available_weight=coverage,coverage_pct=coverage,ranking_eligible=quality_score is not None,score_breakdown=breakdown,metric_details=details,peer_model="Bank-specific" if bank else "Non-bank industrial/general",group_coverage=group_coverage,core_evidence_gaps=evidence_gaps,core_evidence_complete=core_evidence_complete)
+    row["data_confidence"]="STRONG" if coverage>=70 and core_evidence_complete else ("MODERATE" if coverage>=40 and core_evidence_complete else ("LIMITED" if coverage>0 else "NO SCORED METRICS"))
     if quality_score is None:
         row["signal"]="MANUAL REVIEW"
         row["ranking_block_reason"]="No scored fundamental metrics are available yet."
-    elif coverage<40:
-        # Keep the normalized score visible for discovery, but never present
-        # a thin evidence base as a high-quality recommendation.
+    elif coverage<40 or not core_evidence_complete:
+        # Retain the score for discovery, but do not label incomplete evidence
+        # as a quality candidate or normal research watchlist.
         row["signal"]="LIMITED DATA WATCH"
+        row["ranking_block_reason"]="Core evidence gaps: "+", ".join(evidence_gaps) if evidence_gaps else "Fundamental metric coverage is below 40%."
     else:
         row["signal"]="HIGH QUALITY CANDIDATE" if quality_score>=75 else ("RESEARCH WATCHLIST" if quality_score>=55 else "WEAK / NOT QUALIFIED")
 
