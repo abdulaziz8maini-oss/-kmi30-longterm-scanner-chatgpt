@@ -601,6 +601,7 @@ FFC,income_statement,revenue,2025-12-31,annual,2025,consolidated,120,PKR,PKR,adm
         self.assertGreaterEqual(result["technical_score"],0)
         self.assertLessEqual(result["technical_score"],100)
         self.assertIn(result["entry_timing"],("Favourable","Watchlist","Caution","Overheated"))
+        self.assertIn("RAW / UNADJUSTED",result["timing_warning"])
 
 
 if __name__ == "__main__":
