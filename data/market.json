@@ -5,7 +5,7 @@
       "base_url": "https://psxdata-api.fastapicloud.dev",
       "docs": "https://docs.psxdata.org/rest-api",
       "status": "available",
-      "retrieved_at": "2027-01-01T18:55:14+00:00",
+      "retrieved_at": "2027-01-02T18:32:13+00:00",
       "kmi30_count": 30,
       "screener_count": 763,
       "report_link_companies": 0,
@@ -18,7 +18,7 @@
     "superx": {
       "source": "SuperX",
       "status": "blocked",
-      "retrieved_at": "2027-01-01T18:54:41+00:00",
+      "retrieved_at": "2027-01-02T18:31:36+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -32,7 +32,7 @@
       "source": "Open Doors for All",
       "url": "https://opendoors.pk/company-profiles/",
       "status": "available",
-      "retrieved_at": "2027-01-01T18:54:38+00:00",
+      "retrieved_at": "2027-01-02T18:31:33+00:00",
       "available_companies": 27,
       "company_count": 30,
       "record_count": 252,
@@ -42,7 +42,7 @@
       "source": "pyPSX Trading API",
       "docs": "https://docs.pypsx.com/data-coverage/",
       "status": "requires_credentials",
-      "retrieved_at": "2027-01-01T18:55:14+00:00",
+      "retrieved_at": "2027-01-02T18:32:13+00:00",
       "available_companies": 0,
       "company_count": 30,
       "record_count": 0,
@@ -54,7 +54,7 @@
     "facts_url": "https://raw.githubusercontent.com/wasayijaz/psx-financials/main/data/facts.csv",
     "license_note": "CC BY 4.0 compilation attribution; underlying issuer/PSX filings retain their own rights",
     "status": "available",
-    "retrieved_at": "2027-01-01T18:53:17+00:00",
+    "retrieved_at": "2027-01-02T18:29:42+00:00",
     "available_companies": 12,
     "company_count": 30,
     "record_count": 752,
@@ -300,8 +300,8 @@
       }
     ]
   },
-  "updated_at": "2027-01-01T18:52:30+00:00",
-  "market_date": "2027-01-01",
+  "updated_at": "2027-01-02T18:28:53+00:00",
+  "market_date": "2027-01-02",
   "source": "Data by PSX Lens (psxlens.com); delayed end-of-day data; validate material figures against PSX filings",
   "universe_source": "Provider KMI-30 constituents endpoint",
   "official_kmi30_membership_validation": {
@@ -393,7 +393,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:57.803Z",
+        "calculated_at": "2027-01-02T18:29:21.819Z",
         "price_timestamp": "2027-01-01T16:39:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -446,7 +446,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -864,7 +864,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SAZEW/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SAZEW/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -1108,7 +1108,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:02.242Z",
+        "calculated_at": "2027-01-02T18:29:26.655Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -1161,7 +1161,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -1579,7 +1579,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/GHNI/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/GHNI/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -1823,7 +1823,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:08.189Z",
+        "calculated_at": "2027-01-02T18:29:32.854Z",
         "price_timestamp": "2027-01-01T15:59:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -1876,7 +1876,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -1947,7 +1947,7 @@
         "history_count": 1238,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/AIRLINK/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/AIRLINK/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -2192,7 +2192,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:35.540Z",
+        "calculated_at": "2027-01-02T18:28:58.669Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -2245,7 +2245,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -3443,7 +3443,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFC/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFC/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -3687,7 +3687,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:50.397Z",
+        "calculated_at": "2027-01-02T18:29:14.114Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -3740,7 +3740,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -4163,7 +4163,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FCCL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FCCL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -4407,7 +4407,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:12.653Z",
+        "calculated_at": "2027-01-02T18:29:37.498Z",
         "price_timestamp": "2027-01-01T16:30:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -4460,7 +4460,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cable-electrical-goods",
@@ -4878,7 +4878,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PAEL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PAEL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -5122,7 +5122,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:03.721Z",
+        "calculated_at": "2027-01-02T18:29:28.218Z",
         "price_timestamp": "2027-01-01T16:39:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -5175,7 +5175,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -7107,7 +7107,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PRL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PRL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -7345,7 +7345,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:45.958Z",
+        "calculated_at": "2027-01-02T18:29:09.482Z",
         "price_timestamp": "2027-01-01T16:14:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -7398,7 +7398,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -9503,7 +9503,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/HUBC/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/HUBC/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -9741,7 +9741,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:40.024Z",
+        "calculated_at": "2027-01-02T18:29:03.297Z",
         "price_timestamp": "2027-01-01T16:39:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -9794,7 +9794,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -10263,7 +10263,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PPL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PPL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -10507,7 +10507,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:42.985Z",
+        "calculated_at": "2027-01-02T18:29:06.386Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -10560,7 +10560,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -10982,7 +10982,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FATIMA/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FATIMA/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -11226,7 +11226,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:56.326Z",
+        "calculated_at": "2027-01-02T18:29:20.281Z",
         "price_timestamp": "2027-01-01T16:04:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -11279,7 +11279,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -11835,7 +11835,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/DGKC/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/DGKC/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -12074,7 +12074,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:34.046Z",
+        "calculated_at": "2027-01-02T18:28:57.111Z",
         "price_timestamp": "2027-01-01T16:19:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -12127,7 +12127,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "commercial-banks",
@@ -12546,7 +12546,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MEBL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MEBL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -12791,7 +12791,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:44.465Z",
+        "calculated_at": "2027-01-02T18:29:07.939Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -12844,7 +12844,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "fertilizer",
@@ -13126,7 +13126,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/EFERT/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/EFERT/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -13370,7 +13370,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:32.559Z",
+        "calculated_at": "2027-01-02T18:28:55.379Z",
         "price_timestamp": "2027-01-01T16:24:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -13423,7 +13423,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -14913,7 +14913,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/OGDC/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/OGDC/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -15156,7 +15156,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:00.761Z",
+        "calculated_at": "2027-01-02T18:29:25.103Z",
         "price_timestamp": "2027-01-01T16:44:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -15209,7 +15209,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -15563,7 +15563,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SNGP/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SNGP/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -15807,7 +15807,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:53.368Z",
+        "calculated_at": "2027-01-02T18:29:17.206Z",
         "price_timestamp": "2027-01-01T16:19:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -15860,7 +15860,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -22105,7 +22105,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MLCF/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MLCF/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -22345,7 +22345,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:05.210Z",
+        "calculated_at": "2027-01-02T18:29:29.763Z",
         "price_timestamp": "2027-01-01T16:24:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -22398,7 +22398,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "textile-composite",
@@ -22820,7 +22820,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NML/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NML/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -23064,7 +23064,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:47.441Z",
+        "calculated_at": "2027-01-02T18:29:11.022Z",
         "price_timestamp": "2027-01-01T16:44:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -23117,7 +23117,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "technology-communication",
@@ -23329,7 +23329,7 @@
         "history_count": 1237,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SYS/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SYS/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -23573,7 +23573,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:15.624Z",
+        "calculated_at": "2027-01-02T18:29:40.591Z",
         "price_timestamp": "2027-01-01T16:24:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -23626,7 +23626,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "power-generation-distribution",
@@ -24013,7 +24013,7 @@
         "history_count": 1238,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NCPL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NCPL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -24252,7 +24252,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:38.527Z",
+        "calculated_at": "2027-01-02T18:29:01.757Z",
         "price_timestamp": "2027-01-01T16:19:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -24305,7 +24305,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "cement",
@@ -24728,7 +24728,7 @@
         "history_count": 1234,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/LUCK/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/LUCK/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -24972,7 +24972,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:37.036Z",
+        "calculated_at": "2027-01-02T18:29:00.209Z",
         "price_timestamp": "2027-01-01T16:19:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -25025,7 +25025,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-exploration-companies",
@@ -25474,7 +25474,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MARI/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MARI/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -25718,7 +25718,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:48.918Z",
+        "calculated_at": "2027-01-02T18:29:12.573Z",
         "price_timestamp": "2027-01-01T16:39:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -25771,7 +25771,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "oil-gas-marketing-companies",
@@ -27399,7 +27399,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PSO/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PSO/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -27643,7 +27643,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:54.847Z",
+        "calculated_at": "2027-01-02T18:29:18.744Z",
         "price_timestamp": "2027-01-01T15:59:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -27696,7 +27696,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -29803,7 +29803,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ATRL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ATRL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -30047,7 +30047,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:51.889Z",
+        "calculated_at": "2027-01-02T18:29:15.666Z",
         "price_timestamp": "2027-01-01T16:19:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -30100,7 +30100,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "automobile-assembler",
@@ -30518,7 +30518,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MTL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/MTL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -30762,7 +30762,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:59.284Z",
+        "calculated_at": "2027-01-02T18:29:23.381Z",
         "price_timestamp": "2027-01-01T16:04:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -30815,7 +30815,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -31055,7 +31055,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/CNERGY/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/CNERGY/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -31294,7 +31294,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:09.679Z",
+        "calculated_at": "2027-01-02T18:29:34.399Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -31347,7 +31347,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "food-personal-care-products",
@@ -31765,7 +31765,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/FFL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -32004,7 +32004,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:11.176Z",
+        "calculated_at": "2027-01-02T18:29:35.943Z",
         "price_timestamp": "2027-01-01T16:24:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -32057,7 +32057,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "refinery",
@@ -33788,7 +33788,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NRL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/NRL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -34026,7 +34026,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:06.692Z",
+        "calculated_at": "2027-01-02T18:29:31.307Z",
         "price_timestamp": "2027-01-01T16:37:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -34079,7 +34079,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "pharmaceuticals",
@@ -34497,7 +34497,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SEARL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/SEARL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -34736,7 +34736,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:53:14.128Z",
+        "calculated_at": "2027-01-02T18:29:39.053Z",
         "price_timestamp": "2027-01-01T16:30:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -34789,7 +34789,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "transport",
@@ -35032,7 +35032,7 @@
         "history_count": 1239,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PIBTL/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/PIBTL/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
@@ -35271,7 +35271,7 @@
         "screener": true
       },
       "data_freshness": {
-        "calculated_at": "2027-01-01T18:52:41.507Z",
+        "calculated_at": "2027-01-02T18:29:04.849Z",
         "price_timestamp": "2027-01-01T16:09:00+05:00",
         "price_session": "2027-01-01",
         "data_status": "delayed",
@@ -35324,7 +35324,7 @@
         "basis": "Provider KMI-30 constituents",
         "status": "Index membership is not permanent Shariah certification; verify latest PSX/Meezan notice",
         "universe_source": "Provider KMI-30 constituents endpoint",
-        "checked_at": "2027-01-01T18:52:30+00:00"
+        "checked_at": "2027-01-02T18:28:53+00:00"
       },
       "sector_context_metrics": {
         "peer_group": "inv-banks-inv-cos-securities-cos",
@@ -35395,7 +35395,7 @@
         "history_count": 1222,
         "history_first_date": "2022-01-03",
         "history_last_date": "2027-01-01",
-        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ENGROH/historical?start=2022-01-01&end=2027-01-01",
+        "history_source_url": "https://psxdata-api.fastapicloud.dev/stocks/ENGROH/historical?start=2022-01-02&end=2027-01-02",
         "kmi30_member": true
       },
       "market_history_source": {
